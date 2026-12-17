@@ -4,12 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b85e6">
-<title>K53 Study &amp; Test — South Africa</title>
+<title>K53 Study Guide — South Africa</title>
 <style>
 :root{
-  --blue:#0b85e6; --badge:#1e9bf0; --btn:#0668b3;
-  --bg:#f4f6f9; --panel:#ffffff; --border:#d7dfe8;
-  --text:#14181d; --muted:#586574; --red:#C8102E; --active:#e3f0ff;
+  --blue:#0b85e6;
+  --badge:#1e9bf0;
+  --btn:#0668b3;
+  --bg:#f2f5f9;
+  --panel:#ffffff;
+  --border:#d8e0e8;
+  --text:#14181d;
+  --muted:#5a6675;
+  --red:#C8102E;
+  --active:#e3f0ff;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
@@ -18,153 +25,197 @@ html,body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
 }
 button,select{font-family:inherit}
+
 #app{
   position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
   display:flex;flex-direction:column;overflow:hidden;background:var(--bg);
 }
 
-/* TOP BAR */
+/* TOP BAR — clean, compact, no overflow */
 .topbar{
   flex:0 0 auto;display:flex;align-items:center;gap:6px;
-  height:clamp(52px,6.2vh,78px);padding:0 clamp(6px,1.2vw,20px);
-  background:var(--blue);color:#fff;width:100%;z-index:30;flex-wrap:nowrap;overflow:hidden;
+  height:clamp(52px,6vh,72px);padding:0 clamp(8px,1.2vw,18px);
+  background:var(--blue);color:#fff;width:100%;z-index:30;
 }
 .top-btn{
-  background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);
-  border-radius:8px;padding:7px 10px;font-size:clamp(12px,.45vw + 8px,18px);
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45);
+  border-radius:8px;padding:7px 10px;font-size:clamp(12px,.45vw + 8px,17px);
   font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;
 }
 .top-btn:hover{background:rgba(255,255,255,.26)}
 .top-btn.active{background:#fff;color:#0b5ed7;border-color:#fff}
 .top-btn.muted{background:#b91c1c;border-color:#fecaca;color:#fff}
 .top-title{
-  flex:1;min-width:60px;font-size:clamp(14px,.6vw + 9px,23px);
+  flex:1;min-width:50px;font-size:clamp(14px,.6vw + 9px,22px);
   font-weight:700;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .top-select{
   background:#fff;color:#111;border:1px solid #cbd5e1;border-radius:8px;
-  padding:6px 6px;font-size:clamp(11px,.4vw + 8px,16px);font-weight:700;max-width:210px;
+  padding:6px 6px;font-size:clamp(11px,.38vw + 8px,15px);font-weight:700;max-width:190px;
 }
 
-/* WORKSPACE */
-.workspace{flex:1;display:flex;min-height:0;width:100%;overflow:hidden;position:relative}
+/* MAIN SCROLL AREA — full width, clean white sheet */
+.main-area{
+  flex:1;width:100%;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:center;
+  padding:clamp(14px,2vw,36px) clamp(14px,3vw,48px);
+}
 
-/* SIDEBAR */
-.sidebar{
-  width:clamp(290px,21vw,420px);flex:0 0 auto;background:var(--panel);
-  border-right:1px solid var(--border);overflow-y:auto;overflow-x:hidden;z-index:25;
+/* HOME FOLDERS */
+.home-wrap{width:100%;max-width:1200px;margin:0 auto}
+.home-header{text-align:center;margin:10px 0 28px}
+.home-badge{
+  width:clamp(74px,10vh,100px);height:clamp(74px,10vh,100px);
+  background:var(--badge);color:#fff;display:inline-flex;align-items:center;justify-content:center;
+  font-size:clamp(32px,4.5vh,46px);margin-bottom:8px;border-radius:4px;
 }
-.app.side-hidden .sidebar{display:none}
-.side-head{
-  padding:12px 16px;background:#f8fafc;border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:2;
-}
-.side-head b{display:block;font-size:clamp(15px,.55vw + 9px,21px);color:#0f172a}
-.side-head span{font-size:clamp(11px,.4vw + 8px,15px);color:var(--muted)}
-.toc-group{
-  padding:12px 16px 4px;font-size:clamp(11px,.38vw + 7px,15px);
-  font-weight:800;color:#0b5ed7;text-transform:uppercase;letter-spacing:.5px;
-  background:#f8fafc;border-top:1px solid var(--border);margin-top:4px;
-}
-.toc-item{
-  display:block;width:100%;text-align:left;background:none;border:none;
-  border-left:4px solid transparent;padding:8px 16px;
-  font-size:clamp(13px,.45vw + 8px,18px);line-height:1.35;color:var(--text);cursor:pointer;
-}
-.toc-item:hover{background:#f1f5f9}
-.toc-item.active{background:var(--active);color:#0b5ed7;font-weight:700;border-left-color:#0b5ed7}
-.toc-item .code{color:var(--muted);font-size:.82em;margin-left:4px}
+.home-header h1{margin:4px 0 6px;font-size:clamp(24px,2.4vw + 8px,44px);color:#0f172a}
+.home-header p{margin:0;font-size:clamp(14px,.7vw + 9px,21px);color:var(--muted)}
 
-/* MAIN */
-.main-pane{flex:1;min-width:0;width:100%;display:flex;flex-direction:column;height:100%;background:var(--bg);overflow:hidden}
+.folder-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:18px;width:100%;
+}
+.folder-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  padding:clamp(18px,2vw,30px);cursor:pointer;text-align:left;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);transition:transform .12s ease, border-color .12s ease;
+}
+.folder-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.folder-icon{font-size:clamp(32px,4vw,48px);margin-bottom:10px;display:block}
+.folder-card h2{margin:0 0 8px;font-size:clamp(20px,1.5vw + 9px,32px);color:#0f172a}
+.folder-card p{margin:0;font-size:clamp(14px,.7vw + 9px,20px);color:var(--muted);line-height:1.45}
 
-/* STUDY */
-.study-scroll{flex:1;width:100%;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
-.study-article{
-  width:100%;margin:0;
-  padding:clamp(18px,2.2vw,44px) clamp(18px,3vw,64px) 30px;
+/* FOLDER ITEM LIST */
+.list-wrap{width:100%;max-width:1100px;margin:0 auto}
+.crumb-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;flex-wrap:wrap;gap:10px;
 }
-.study-article h1{margin:0 0 8px;font-size:clamp(25px,2.1vw + 8px,48px);line-height:1.18;color:#0f172a}
-.study-meta{
-  font-size:clamp(13px,.5vw + 8px,20px);color:var(--muted);
-  padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--border);
+.crumb-back{
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  padding:9px 14px;font-size:clamp(14px,.5vw + 9px,19px);font-weight:700;
+  color:#0b5ed7;cursor:pointer;
 }
-.sign-frame,.diagram-frame{
+.crumb-back:hover{background:#eef7ff}
+.folder-heading{margin:0;font-size:clamp(22px,1.8vw + 9px,36px);color:#0f172a}
+
+.item-list{display:flex;flex-direction:column;gap:10px}
+.list-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;text-align:left;background:var(--panel);
+  border:1px solid var(--border);border-radius:10px;
+  padding:clamp(12px,1.2vw,18px) clamp(14px,1.4vw,22px);
+  cursor:pointer;color:var(--text);
+}
+.list-row:hover{border-color:var(--blue);background:#f7fbff}
+.list-row .row-title{
+  font-size:clamp(16px,.95vw + 9px,25px);font-weight:700;line-height:1.3;
+}
+.list-row .row-sub{
+  font-size:clamp(12.5px,.5vw + 8px,18px);color:var(--muted);margin-top:3px;
+}
+.list-row .row-arrow{font-size:clamp(18px,1.2vw,26px);color:var(--blue);flex-shrink:0}
+
+/* READER / STUDY PAGE */
+.reader-wrap{width:100%;max-width:1150px;margin:0 auto}
+.reader-head-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;flex-wrap:wrap;gap:10px;
+}
+.reader-title{
+  margin:0 0 4px;font-size:clamp(23px,1.9vw + 9px,42px);
+  line-height:1.2;color:#0f172a;
+}
+.reader-meta{
+  font-size:clamp(13px,.5vw + 8px,19px);color:var(--muted);
+  margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);
+}
+
+.sign-card,.diagram-card{
   background:var(--panel);border:1px solid var(--border);border-radius:12px;
-  padding:clamp(14px,2vh,26px);display:flex;flex-direction:column;
+  padding:clamp(16px,2vh,30px);display:flex;flex-direction:column;
   align-items:center;justify-content:center;margin:0 0 22px;text-align:center;
 }
-.sign-frame svg{width:min(56vh,50vw,620px);height:auto;max-height:56vh;display:block}
-.diagram-frame svg{width:100%;max-width:1200px;height:auto;max-height:60vh;display:block}
-.sign-cap{
-  font-size:clamp(12.5px,.45vw + 8px,19px);color:var(--muted);
-  font-style:italic;margin-top:10px;line-height:1.45;max-width:1100px;
+.sign-card svg{
+  width:min(56vh,52vw,620px);height:auto;max-height:56vh;display:block;
 }
-.study-body{width:100%;font-size:clamp(15.5px,.72vw + 8.5px,26px);line-height:1.54}
-.study-body p{margin:0 0 13px}
-.study-body h3{font-size:clamp(18px,1vw + 9px,32px);margin:24px 0 8px;color:#0f172a}
-.study-body ul,.study-body ol{margin:0 0 15px;padding-left:1.35em}
-.study-body li{margin-bottom:6px}
-.study-body table{width:100%;border-collapse:collapse;margin:12px 0 20px;background:var(--panel)}
-.study-body th,.study-body td{
-  border:1px solid #cbd5e1;padding:clamp(7px,.6vw,14px) clamp(8px,.7vw,16px);
-  text-align:left;vertical-align:top;font-size:clamp(14.5px,.62vw + 8px,23px);line-height:1.48;
+.diagram-card svg{
+  width:100%;max-width:1050px;height:auto;max-height:58vh;display:block;
 }
-.study-body th{background:#eaf1f8;font-weight:800}
-.note{background:#fff8e1;border-left:6px solid #d97706;padding:12px 16px;margin:13px 0;font-size:clamp(14.5px,.62vw + 8px,23px)}
-.important{background:#fef2f2;border-left:6px solid #dc2626;padding:12px 16px;margin:13px 0;font-size:clamp(14.5px,.62vw + 8px,23px)}
+.sign-caption{
+  font-size:clamp(13px,.45vw + 8px,19px);color:var(--muted);
+  font-style:italic;margin-top:12px;line-height:1.4;max-width:900px;
+}
 
+.reader-body{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:clamp(16px,2vw,30px);
+  font-size:clamp(17px,.85vw + 9px,27px);line-height:1.55;
+}
+.reader-body p{margin:0 0 14px}
+.reader-body ul,.reader-body ol{margin:0 0 14px;padding-left:1.4em}
+.reader-body li{margin-bottom:7px}
+.reader-body table{width:100%;border-collapse:collapse;margin:10px 0 16px;background:#fff}
+.reader-body th,.reader-body td{
+  border:1px solid #cbd5e1;padding:clamp(8px,.65vw,14px) clamp(9px,.75vw,16px);
+  text-align:left;vertical-align:top;font-size:clamp(15px,.68vw + 8px,23px);line-height:1.45;
+}
+.reader-body th{background:#eaf1f8;font-weight:800}
+.note{background:#fff8e1;border-left:6px solid #d97706;padding:12px 16px;margin:13px 0;font-size:clamp(15px,.65vw + 8px,23px)}
+.important{background:#fef2f2;border-left:6px solid #dc2626;padding:12px 16px;margin:13px 0;font-size:clamp(15px,.65vw + 8px,23px)}
+
+/* BOTTOM NAV */
 .bottom-bar{
-  flex:0 0 auto;display:flex;align-items:center;gap:10px;width:100%;
-  padding:9px clamp(9px,1.4vw,22px);background:var(--panel);border-top:1px solid var(--border);
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  padding:10px clamp(10px,1.5vw,22px);background:var(--panel);
+  border-top:1px solid var(--border);
 }
 .nav-btn{
-  flex:1;background:var(--btn);color:#fff;border:none;border-radius:10px;
-  padding:12px 10px;font-size:clamp(13.5px,.5vw + 9px,21px);font-weight:800;
+  flex:1;max-width:340px;background:var(--btn);color:#fff;border:none;border-radius:10px;
+  padding:13px 10px;font-size:clamp(14px,.55vw + 9px,21px);font-weight:800;
   text-transform:uppercase;letter-spacing:.3px;cursor:pointer;
 }
-.nav-btn.read-btn{flex:0 0 auto;min-width:130px;background:#0b85e6}
+.nav-btn.read-btn{flex:0 0 auto;min-width:140px;background:#0b85e6}
+.nav-btn.home-btn{flex:0 0 auto;background:#475569;min-width:110px}
 .nav-btn:disabled{opacity:.35;cursor:default}
 .progress-lbl{
-  font-size:clamp(12.5px,.45vw + 8px,18px);color:var(--muted);
-  min-width:92px;text-align:center;white-space:nowrap;
+  font-size:clamp(13px,.45vw + 8px,18px);color:var(--muted);
+  min-width:90px;text-align:center;white-space:nowrap;
 }
 
-/* TEST */
+/* TEST MODE */
 .test-wrap{
   flex:1;width:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;
   padding:14px 14px 22px;background:#fff;
 }
-.test-inner{width:100%;max-width:1300px;display:flex;flex-direction:column;align-items:center}
+.test-inner{width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center}
 .k53-badge{
-  width:clamp(84px,11.5vh,116px);height:clamp(84px,11.5vh,116px);
+  width:clamp(84px,11vh,112px);height:clamp(84px,11vh,112px);
   background:var(--badge);color:#fff;display:flex;align-items:center;justify-content:center;
-  font-size:clamp(38px,5.2vh,56px);font-weight:400;letter-spacing:1px;margin-bottom:2px;
+  font-size:clamp(38px,5vh,54px);font-weight:400;margin-bottom:4px;
 }
-.q-title{font-size:clamp(20px,1.9vw + 7px,33px);font-weight:800;color:#111;margin:2px 0}
-.timer-row{width:100%;max-width:1100px;text-align:left;font-size:clamp(15px,.9vw + 8px,24px);color:#111;margin:5px 0 8px;padding:0 4px}
-.test-visual{
-  width:100%;max-width:1100px;min-height:170px;display:flex;
-  align-items:center;justify-content:center;padding:6px 0;background:#fff;
-}
-.test-visual svg{width:auto;height:auto;max-width:min(100%,540px);max-height:44vh;display:block}
+.q-title{font-size:clamp(20px,1.8vw + 8px,31px);font-weight:800;color:#111;margin:2px 0}
+.timer-row{width:100%;max-width:950px;text-align:left;font-size:clamp(15px,.85vw + 8px,22px);color:#111;margin:5px 0 8px}
+.test-visual{width:100%;max-width:950px;min-height:180px;display:flex;align-items:center;justify-content:center;padding:6px 0}
+.test-visual svg{width:auto;height:auto;max-width:min(100%,480px);max-height:42vh;display:block}
 .test-qtext{
-  width:100%;max-width:1100px;font-size:clamp(19px,1.4vw + 9px,31px);
-  color:#111;line-height:1.36;margin:10px 0 8px;padding:0 4px;
+  width:100%;max-width:950px;font-size:clamp(19px,1.3vw + 9px,29px);
+  color:#111;line-height:1.36;margin:10px 0 8px;
 }
-.test-divider{width:100%;max-width:1100px;height:2px;background:#222;margin:4px 0 14px}
-.options{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:11px;padding:0 4px}
+.test-divider{width:100%;max-width:950px;height:2px;background:#222;margin:4px 0 14px}
+.options{width:100%;max-width:950px;display:flex;flex-direction:column;gap:10px}
 .option{
-  display:flex;align-items:flex-start;gap:13px;padding:11px 13px;
+  display:flex;align-items:flex-start;gap:12px;padding:11px 13px;
   border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;background:#fff;
-  font-size:clamp(16px,1.05vw + 9px,25px);line-height:1.35;color:#111;
+  font-size:clamp(16px,1vw + 9px,24px);line-height:1.35;color:#111;
 }
 .option:hover{background:#f8fafc}
 .option.selected{border-color:#0b85e6;background:#eef7ff}
 .option.correct{border-color:#16a34a;background:#ecfdf5}
 .option.wrong{border-color:#dc2626;background:#fef2f2}
 .radio{
-  width:clamp(21px,1.5vw,29px);height:clamp(21px,1.5vw,29px);
+  width:clamp(21px,1.4vw,27px);height:clamp(21px,1.4vw,27px);
   border-radius:50%;border:2px solid #475569;flex:0 0 auto;margin-top:3px;
   display:flex;align-items:center;justify-content:center;
 }
@@ -175,9 +226,9 @@ button,select{font-family:inherit}
 .option.wrong .radio{border-color:#dc2626}
 .option.wrong .radio::after{background:#dc2626}
 .explanation{
-  width:100%;max-width:1100px;margin-top:14px;padding:13px 15px;
+  width:100%;max-width:950px;margin-top:14px;padding:13px 15px;
   border-left:6px solid #0b85e6;background:#f0f7ff;border-radius:4px;
-  font-size:clamp(15px,.85vw + 8px,23px);line-height:1.45;
+  font-size:clamp(15px,.8vw + 8px,22px);line-height:1.45;
 }
 .test-bottom{
   flex:0 0 auto;display:flex;gap:9px;padding:9px clamp(9px,1.4vw,22px);
@@ -185,55 +236,35 @@ button,select{font-family:inherit}
 }
 .test-pill{
   flex:1;background:#0668b3;color:#fff;border:none;border-radius:24px;
-  height:50px;font-size:clamp(14px,.55vw + 9px,21px);font-weight:800;
+  height:50px;font-size:clamp(14px,.55vw + 9px,20px);font-weight:800;
   text-transform:uppercase;cursor:pointer;
 }
 .test-pill.submit{background:#15803d}
 .test-pill:disabled{opacity:.4;cursor:default}
 .score-screen{
-  width:100%;max-width:1100px;padding:22px;background:#fff;border:1px solid var(--border);
-  border-radius:12px;font-size:clamp(16px,.95vw + 9px,25px);line-height:1.55;
+  width:100%;max-width:950px;padding:20px;background:#fff;border:1px solid var(--border);
+  border-radius:12px;font-size:clamp(16px,.9vw + 9px,24px);line-height:1.55;
 }
-.score-screen h2{margin:0 0 12px;font-size:clamp(22px,1.9vw + 9px,36px)}
-.test-menu-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:14px;width:100%;max-width:1100px;margin-top:10px;
-}
-.test-card{
-  background:#f8fafc;border:1px solid var(--border);border-radius:12px;
-  padding:18px;text-align:left;cursor:pointer;
-}
-.test-card:hover{background:#eef7ff;border-color:#0b85e6}
-.test-card h3{margin:0 0 7px;font-size:clamp(18px,1.15vw + 9px,27px);color:#0f172a}
-.test-card p{margin:0;font-size:clamp(14px,.75vw + 8px,21px);color:#475569}
 .toast{
   position:fixed;left:50%;bottom:80px;transform:translateX(-50%);
   background:#111;color:#fff;padding:11px 17px;border-radius:8px;
   font-size:15px;z-index:99;display:none;max-width:85vw;text-align:center;
 }
-@media (max-width:860px){
-  .sidebar{
-    position:fixed;top:0;left:-110%;bottom:0;width:88vw;max-width:420px;
-    box-shadow:6px 0 24px rgba(0,0,0,.25);transition:left .2s ease;
-  }
-  .app.side-mobile-open .sidebar{left:0}
+@media (max-width:780px){
   .top-select{display:none}
-  .sign-frame svg{width:min(46vh,84vw,400px)}
+  .sign-card svg{width:min(46vh,84vw,400px)}
 }
 </style>
 </head>
 <body>
-<div id="app" class="app">
+<div id="app">
   <header class="topbar">
-    <button class="top-btn" id="sideBtn" title="Menu (C)">☰</button>
-    <button class="top-btn" id="folderSignsBtn">🚸 Road Signs</button>
-    <button class="top-btn" id="folderControlsBtn">🎛 Controls</button>
-    <button class="top-btn" id="folderRulesBtn">📋 Rules</button>
+    <button class="top-btn" id="homeBtn" title="Folders">☰ Folders</button>
     <button class="top-btn active" id="modeStudyBtn">📖 Study</button>
     <button class="top-btn" id="modeTestBtn">📝 Test</button>
     <div class="top-title" id="topTitle">K53 Study Guide</div>
     <select class="top-select" id="voiceSel" title="English voice"></select>
-    <select class="top-select" id="speedSel" title="Reading speed">
+    <select class="top-select" id="speedSel" title="Speed">
       <option value="0.8">0.8×</option>
       <option value="1" selected>1×</option>
       <option value="1.2">1.2×</option>
@@ -243,35 +274,28 @@ button,select{font-family:inherit}
     <button class="top-btn" id="fsBtn" title="Full Screen (F)">⛶ Full</button>
   </header>
 
-  <div class="workspace">
-    <aside class="sidebar" id="sidebar">
-      <div class="side-head"><b>K53 South Africa</b><span>Signs · Controls · Rules — from the PDF</span></div>
-      <div id="toc"></div>
-    </aside>
+  <!-- STUDY SCREEN (Folders -> Item list -> Reader) -->
+  <main id="studyScreen" style="flex:1;display:flex;flex-direction:column;min-height:0;width:100%">
+    <div class="main-area" id="studyMainArea"></div>
 
-    <main class="main-pane">
-      <div id="studyPane" style="flex:1;display:flex;flex-direction:column;min-height:0;width:100%">
-        <div class="study-scroll" id="studyScroll">
-          <article class="study-article" id="studyArticle"></article>
-        </div>
-        <div class="bottom-bar">
-          <button class="nav-btn" id="prevBtn">◀ Previous</button>
-          <button class="nav-btn read-btn" id="readBtn">▶ Read</button>
-          <button class="nav-btn" id="nextBtn">Next ▶</button>
-          <div class="progress-lbl" id="progressLbl">1 / 1</div>
-        </div>
-      </div>
+    <div class="bottom-bar" id="studyBottomBar" style="display:none">
+      <button class="nav-btn home-btn" id="listBackBtn">◀ List</button>
+      <button class="nav-btn" id="prevBtn">◀ Prev</button>
+      <button class="nav-btn read-btn" id="readBtn">▶ Read</button>
+      <button class="nav-btn" id="nextBtn">Next ▶</button>
+      <div class="progress-lbl" id="progressLbl">1 / 1</div>
+    </div>
+  </main>
 
-      <div id="testPane" style="flex:1;display:none;flex-direction:column;min-height:0;width:100%">
-        <div class="test-wrap" id="testScroll"></div>
-        <div class="test-bottom" id="testBottom" style="display:none">
-          <button class="test-pill" id="testPrevBtn">PREVIOUS</button>
-          <button class="test-pill submit" id="testSubmitBtn">CHECK</button>
-          <button class="test-pill" id="testNextBtn">NEXT</button>
-        </div>
-      </div>
-    </main>
-  </div>
+  <!-- TEST SCREEN -->
+  <main id="testScreen" style="flex:1;display:none;flex-direction:column;min-height:0;width:100%">
+    <div class="test-wrap" id="testScroll"></div>
+    <div class="test-bottom" id="testBottom" style="display:none">
+      <button class="test-pill" id="testPrevBtn">PREVIOUS</button>
+      <button class="test-pill submit" id="testSubmitBtn">CHECK</button>
+      <button class="test-pill" id="testNextBtn">NEXT</button>
+    </div>
+  </main>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -279,7 +303,7 @@ button,select{font-family:inherit}
 (function(){
 "use strict";
 
-/* Remove old service workers + caches so old cached app never loads again */
+/* Unregister old service workers & clear caches */
 try{
   if('serviceWorker' in navigator){
     navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
@@ -290,112 +314,125 @@ try{
 var RED = '#C8102E';
 
 /* =========================================================
-   SIGN DRAWINGS — matching the PDF pages 16–17 exactly
+   EXACT SIGNS FROM PDF PAGES 16–17 + SCREENSHOTS
+   Clean, accurate vector drawings
    ========================================================= */
 
-/* Walking pedestrian (white silhouette, used on R5 diamond and plates) */
-function pedSil(scale, tx, ty){
-  scale = scale || 1; tx = tx || 0; ty = ty || 0;
-  return '<g fill="#fff" transform="translate('+tx+','+ty+') scale('+scale+')">' +
-    '<circle cx="100" cy="44" r="13"/>' +
-    '<path d="M88,62 L112,60 L116,98 L88,100 Z"/>' +
-    '<path d="M110,62 L134,76 L146,82 L142,92 L122,84 L104,74 Z"/>' +
-    '<path d="M90,66 L74,80 L72,98 L64,94 L68,72 L82,60 Z"/>' +
-    '<path d="M94,98 L114,98 L128,142 L140,174 L128,177 L112,144 L102,122 Z"/>' +
-    '<path d="M90,100 L102,100 L88,142 L78,174 L66,171 L76,136 Z"/>' +
+/* Pedestrian plate silhouette (white on red square plate) */
+function pedPlateContent(){
+  return '<g fill="#fff" transform="translate(14,10) scale(0.86)">' +
+    '<circle cx="100" cy="42" r="14"/>' +
+    /* torso */
+    '<path d="M88,60 L112,60 L116,102 L84,102 Z"/>' +
+    /* left arm swinging forward/out */
+    '<path d="M88,62 L72,86 L64,104 L73,108 L82,90 L92,72 Z"/>' +
+    /* right arm */
+    '<path d="M112,62 L130,80 L144,88 L148,98 L132,92 L108,74 Z"/>' +
+    /* left leg forward */
+    '<path d="M86,100 L102,100 L90,142 L80,174 L69,171 L78,138 Z"/>' +
+    /* right leg back */
+    '<path d="M98,100 L116,100 L130,144 L142,176 L131,179 L116,146 L104,122 Z"/>' +
     '</g>';
 }
 
-/* Horse + rider (white silhouette, used on red plates) */
-function horseRiderSil(scale, tx, ty){
-  scale = scale || 1; tx = tx || 0; ty = ty || 0;
-  return '<g fill="#fff" transform="translate('+tx+','+ty+') scale('+scale+')">' +
-    /* horse body */
-    '<path d="M60,96 Q60,84 76,82 L108,82 Q118,82 122,90 L134,74 Q140,68 142,74 L136,90 L130,98 L128,120 L120,120 L123,98 L84,98 L82,120 L74,120 L78,96 Q64,98 60,96 Z"/>' +
+/* Horse-rider plate silhouette (white horse and rider on red square plate) */
+function horseRiderPlateContent(){
+  return '<g fill="#fff" transform="translate(6,10) scale(0.88)">' +
+    /* horse body and neck */
+    '<path d="M52,102 Q52,88 68,86 L102,86 Q114,86 118,94 L132,76 Q138,70 142,76 L138,94 L134,102 L130,126 L122,126 L124,104 L78,104 L76,128 L68,128 L72,100 Q60,102 52,102 Z"/>' +
     /* ear */
-    '<polygon points="134,76 138,62 144,74"/>' +
+    '<polygon points="134,78 138,62 145,74"/>' +
     /* tail */
-    '<path d="M60,90 Q48,94 46,108 L52,110 Q56,98 64,96 Z"/>' +
+    '<path d="M52,96 Q40,100 38,114 L45,116 Q49,104 58,102 Z"/>' +
     /* rider head */
-    '<circle cx="98" cy="58" r="7"/>' +
-    /* rider torso */
-    '<path d="M92,68 L106,68 L108,90 L90,90 Z"/>' +
-    /* rider arm to reins */
-    '<path d="M106,72 L122,80 L119,86 L104,79 Z"/>' +
+    '<circle cx="94" cy="56" r="7.5"/>' +
+    /* rider body */
+    '<path d="M87,67 L102,67 L105,90 L84,90 Z"/>' +
+    /* rider arm holding reins */
+    '<path d="M102,70 L120,80 L117,86 L99,77 Z"/>' +
     /* rider leg */
-    '<path d="M90,88 L82,106 L88,109 L98,91 Z"/>' +
+    '<path d="M85,88 L76,108 L83,111 L94,91 Z"/>' +
     '</g>';
 }
 
-/* 1. STOP octagon (R1.1) with optional plate 3 / 4 */
+/* Inverted Yield triangle base (used in multiple signs) */
+function yieldTriangle(cy){
+  cy = cy || 0;
+  return '<g transform="translate(0,'+cy+')">' +
+    '<path d="M14,14 L186,14 Q193,14 190,21 L104,168 Q100,176 96,168 L10,21 Q7,14 14,14 Z" fill="'+RED+'"/>' +
+    '<path d="M40,34 L160,34 L100,140 Z" fill="#fff"/>' +
+    '</g>';
+}
+
+/* 1. STOP octagon (R1.1) */
 function svgStop(plate){
-  var H = plate ? 272 : 202;
+  var H = plate ? 268 : 200;
   var s = '<svg viewBox="0 0 200 '+H+'" xmlns="http://www.w3.org/2000/svg">';
   s += '<polygon points="62,10 138,10 190,62 190,138 138,190 62,190 10,138 10,62" fill="'+RED+'"/>';
-  s += '<polygon points="67,19 133,19 181,67 181,133 133,181 67,181 19,133 19,67" fill="none" stroke="#fff" stroke-width="3"/>';
+  s += '<polygon points="68,20 132,20 180,68 180,132 132,180 68,180 20,132 20,68" fill="none" stroke="#fff" stroke-width="3"/>';
   s += '<text x="100" y="121" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" fill="#fff">STOP</text>';
   if(plate){
-    s += '<rect x="74" y="206" width="52" height="52" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>';
-    s += '<text x="100" y="245" text-anchor="middle" font-family="Arial" font-size="38" font-weight="900" fill="'+RED+'">'+plate+'</text>';
+    s += '<rect x="74" y="204" width="52" height="52" fill="#fff" stroke="#111" stroke-width="3"/>';
+    s += '<text x="100" y="243" text-anchor="middle" font-family="Arial" font-size="38" font-weight="900" fill="'+RED+'">'+plate+'</text>';
   }
   s += '</svg>';
   return s;
 }
 
-/* 2. YIELD inverted triangle (R2) */
-function yieldTriBase(){
-  return '<path d="M14,16 L186,16 Q192,16 189,23 L104,172 Q100,179 96,172 L11,23 Q8,16 14,16 Z" fill="'+RED+'"/>' +
-         '<path d="M42,36 L158,36 L100,144 Z" fill="#fff"/>';
-}
-function svgYield(){ return '<svg viewBox="0 0 200 186" xmlns="http://www.w3.org/2000/svg">'+yieldTriBase()+'</svg>'; }
-
-/* 3. Yield + one red plate (pedestrian or horse rider) — R2.1 / overview plate */
-function svgYieldWithPlate(sil){
-  var s = '<svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">';
-  s += '<g transform="translate(100,92) scale(1.02) translate(-100,-96)">'+yieldTriBase()+'</g>';
-  s += '<rect x="56" y="196" width="88" height="88" rx="8" fill="'+RED+'"/>';
-  s += sil;
-  s += '</svg>';
-  return s;
+/* 2. Plain Yield (R2) */
+function svgYield(){
+  return '<svg viewBox="0 0 200 182" xmlns="http://www.w3.org/2000/svg">'+yieldTriangle(0)+'</svg>';
 }
 
-/* 4. Regulatory overview: yield + pedestrian plate + horse-rider plate */
+/* 3. Overview: Yield + Pedestrian plate + Horse-rider plate (page 16) */
 function svgOverview(){
-  var s = '<svg viewBox="0 0 200 370" xmlns="http://www.w3.org/2000/svg">';
-  s += '<g transform="translate(100,84) scale(.98) translate(-100,-96)">'+yieldTriBase()+'</g>';
-  s += '<rect x="56" y="180" width="88" height="88" rx="8" fill="'+RED+'"/>';
-  s += '<g transform="translate(0,176) scale(.92) translate(8,0)">'+pedSil(0.82, 14, 0)+'</g>';
-  s += '<rect x="56" y="274" width="88" height="88" rx="8" fill="'+RED+'"/>';
-  s += '<g transform="translate(-1,278) scale(.88) translate(12,0)">'+horseRiderSil(0.86, 14, 0)+'</g>';
+  var s = '<svg viewBox="0 0 200 360" xmlns="http://www.w3.org/2000/svg">';
+  s += yieldTriangle(0);
+  s += '<rect x="56" y="180" width="88" height="88" rx="6" fill="'+RED+'"/>';
+  s += '<g transform="translate(58,186) scale(0.74)">'+pedPlateContent()+'</g>';
+  s += '<rect x="56" y="274" width="88" height="88" rx="6" fill="'+RED+'"/>';
+  s += '<g transform="translate(54,280) scale(0.78)">'+horseRiderPlateContent()+'</g>';
   s += '</svg>';
   return s;
 }
 
-/* 5. Pedestrian Priority (R5) — red diamond, white walking pedestrian */
-function svgPedDiamond(){
-  return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
-    '<polygon points="100,6 194,100 100,194 6,100" fill="'+RED+'"/>' +
-    pedSil(0.95, 5, 4) +
-    '</svg>';
+/* 4. Yield + Pedestrian plate (R2.1) */
+function svgYieldPed(){
+  var s = '<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">';
+  s += yieldTriangle(0);
+  s += '<rect x="56" y="184" width="88" height="88" rx="6" fill="'+RED+'"/>';
+  s += '<g transform="translate(58,190) scale(0.74)">'+pedPlateContent()+'</g>';
+  s += '</svg>';
+  return s;
 }
 
-/* 6. Yield at Traffic Circle (R2.2) — triangle with three circular arrows */
+/* 5. Yield + Horse-rider plate (page 16 image 4) */
+function svgYieldHorse(){
+  var s = '<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">';
+  s += yieldTriangle(0);
+  s += '<rect x="56" y="184" width="88" height="88" rx="6" fill="'+RED+'"/>';
+  s += '<g transform="translate(54,190) scale(0.78)">'+horseRiderPlateContent()+'</g>';
+  s += '</svg>';
+  return s;
+}
+
+/* 6. Yield at Traffic Circle (R2.2) — triangle with 3 circular arrows */
 function svgYieldCircle(){
-  var s = '<svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">';
-  s += yieldTriBase();
-  s += '<g transform="translate(100,93)">';
-  s += '<g id="tcArc">' +
-       '<path d="M0,-27 A27,27 0 0 1 23.4,-13.5" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>' +
-       '<polygon points="23.4,-13.5 33,-10 22,-2" fill="#111"/>' +
-       '</g>';
-  s += '<use href="#tcArc" transform="rotate(120)"/>';
-  s += '<use href="#tcArc" transform="rotate(240)"/>';
-  s += '</g>';
-  s += '</svg>';
+  var s = '<svg viewBox="0 0 200 186" xmlns="http://www.w3.org/2000/svg">';
+  s += yieldTriangle(0);
+  s += '<g transform="translate(100,86)">';
+  for(var i=0;i<3;i++){
+    var rot = i * 120;
+    s += '<g transform="rotate('+rot+')">' +
+      '<path d="M0,-22 A22,22 0 0 1 19,-11" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>' +
+      '<polygon points="19,-11 29,-8 19,0" fill="#111"/>' +
+      '</g>';
+  }
+  s += '</g></svg>';
   return s;
 }
 
-/* 7. Yield to Oncoming Traffic (R6) — circle, red up arrow, black down arrow */
+/* 7. Yield to Oncoming Traffic (R6) */
 function svgYieldOncoming(){
   return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
     '<circle cx="100" cy="100" r="86" fill="#fff" stroke="'+RED+'" stroke-width="16"/>' +
@@ -404,25 +441,24 @@ function svgYieldOncoming(){
     '</svg>';
 }
 
-/* 8. Stop/Yield (R1.2) — STOP octagon above yield triangle */
+/* 8. Stop/Yield (R1.2) */
 function svgStopYield(){
-  var s = '<svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg">';
+  var s = '<svg viewBox="0 0 200 330" xmlns="http://www.w3.org/2000/svg">';
   s += '<polygon points="62,8 138,8 188,58 188,128 138,178 62,178 12,128 12,58" fill="'+RED+'"/>';
-  s += '<polygon points="67,17 133,17 179,63 179,123 133,169 67,169 21,123 21,63" fill="none" stroke="#fff" stroke-width="3"/>';
+  s += '<polygon points="68,18 132,18 178,64 178,122 132,168 68,168 22,122 22,64" fill="none" stroke="#fff" stroke-width="3"/>';
   s += '<text x="100" y="110" text-anchor="middle" font-family="Arial" font-size="40" font-weight="900" fill="#fff">STOP</text>';
-  s += '<polygon points="10,186 190,186 100,330" fill="'+RED+'"/>';
-  s += '<polygon points="42,206 158,206 100,302" fill="#fff"/>';
+  s += '<g transform="translate(0,138)">'+yieldTriangle(0)+'</g>';
   s += '</svg>';
   return s;
 }
 
-/* 9. Stop/Go (R1.5) — manual sign: STOP side and GO side */
+/* 9. Stop/Go (R1.5) */
 function svgStopGo(){
-  return '<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect x="8" y="16" width="146" height="128" rx="6" fill="'+RED+'" stroke="#fff" stroke-width="4"/>' +
-    '<text x="81" y="98" text-anchor="middle" font-family="Arial" font-size="36" font-weight="900" fill="#fff">STOP</text>' +
-    '<rect x="166" y="16" width="146" height="128" rx="6" fill="#15803d" stroke="#fff" stroke-width="4"/>' +
-    '<text x="239" y="102" text-anchor="middle" font-family="Arial" font-size="44" font-weight="900" fill="#fff">GO</text>' +
+  return '<svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect x="8" y="14" width="146" height="122" rx="6" fill="'+RED+'" stroke="#fff" stroke-width="4"/>' +
+    '<text x="81" y="92" text-anchor="middle" font-family="Arial" font-size="36" font-weight="900" fill="#fff">STOP</text>' +
+    '<rect x="166" y="14" width="146" height="122" rx="6" fill="#15803d" stroke="#fff" stroke-width="4"/>' +
+    '<text x="239" y="96" text-anchor="middle" font-family="Arial" font-size="44" font-weight="900" fill="#fff">GO</text>' +
     '</svg>';
 }
 
@@ -436,14 +472,22 @@ function svgNoEntry(){
 
 /* 11. One-Way Roadway (R4) */
 function svgOneWay(){
-  return '<svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect x="6" y="12" width="308" height="126" rx="6" fill="#1d4ed8" stroke="#fff" stroke-width="6"/>' +
-    '<path d="M56,75 H236" stroke="#fff" stroke-width="24"/>' +
-    '<polygon points="236,40 302,75 236,110" fill="#fff"/>' +
+  return '<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect x="6" y="12" width="308" height="116" rx="6" fill="#1d4ed8" stroke="#fff" stroke-width="6"/>' +
+    '<path d="M54,70 H236" stroke="#fff" stroke-width="22"/>' +
+    '<polygon points="236,38 300,70 236,102" fill="#fff"/>' +
     '</svg>';
 }
 
-/* 12. No Parking (from your test screenshot) */
+/* 12. Pedestrian Priority (R5) */
+function svgPedDiamond(){
+  return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
+    '<polygon points="100,6 194,100 100,194 6,100" fill="'+RED+'"/>' +
+    '<g transform="translate(12,10) scale(0.88)">'+pedPlateContent()+'</g>' +
+    '</svg>';
+}
+
+/* 13. No Parking (from test screenshot) */
 function svgNoParking(){
   return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
     '<circle cx="100" cy="100" r="90" fill="#fff" stroke="'+RED+'" stroke-width="18"/>' +
@@ -452,69 +496,133 @@ function svgNoParking(){
     '</svg>';
 }
 
-/* 13. Dashboard A–G layout (page 15 photo) */
-var DASH_AG = '<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">' +
-  '<rect width="640" height="400" fill="#e8edf2"/>' +
-  /* windshield */
-  '<path d="M70,26 Q320,8 570,26 L596,148 L44,148 Z" fill="#cfe3f5" stroke="#94a3b8" stroke-width="3"/>' +
-  /* E rear-view mirror */
-  '<rect x="290" y="40" width="60" height="15" rx="5" fill="#334155"/>' +
-  '<circle cx="320" cy="84" r="17" fill="#1e9bf0"/><text x="320" y="90" text-anchor="middle" font-family="Arial" font-size="20" font-weight="800" fill="#fff">E</text>' +
-  /* F left side mirror */
-  '<rect x="26" y="150" width="26" height="72" rx="8" fill="#334155"/>' +
-  '<circle cx="44" cy="134" r="17" fill="#1e9bf0"/><text x="44" y="140" text-anchor="middle" font-family="Arial" font-size="20" font-weight="800" fill="#fff">F</text>' +
-  /* G right side mirror */
-  '<rect x="588" y="150" width="26" height="72" rx="8" fill="#334155"/>' +
-  '<circle cx="596" cy="134" r="17" fill="#1e9bf0"/><text x="596" y="140" text-anchor="middle" font-family="Arial" font-size="20" font-weight="800" fill="#fff">G</text>' +
+/* 14. Dashboard numbered 1–11 (from screenshot 1) */
+var DASHBOARD_1_11 =
+  '<svg viewBox="0 0 520 270" xmlns="http://www.w3.org/2000/svg">' +
+  '<rect width="520" height="270" fill="#fff"/>' +
+  '<path d="M42,28 Q260,10 478,28 L492,132 L28,132 Z" fill="none" stroke="#4b5563" stroke-width="2.5"/>' +
+  /* 1 rearview mirror */
+  '<rect x="235" y="12" width="52" height="10" rx="4" fill="#e5e7eb" stroke="#333" stroke-width="2"/>' +
+  '<circle cx="261" cy="38" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="261" y="43" text-anchor="middle" font-size="14" font-weight="700">1</text>' +
+  /* 3 side mirrors */
+  '<rect x="8" y="80" width="14" height="44" rx="4" fill="#e5e7eb" stroke="#333" stroke-width="2"/>' +
+  '<rect x="498" y="80" width="14" height="44" rx="4" fill="#e5e7eb" stroke="#333" stroke-width="2"/>' +
+  '<circle cx="501" cy="68" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="501" y="73" text-anchor="middle" font-size="14" font-weight="700">3</text>' +
   /* dashboard body */
-  '<path d="M48,148 L592,148 L614,300 L26,300 Z" fill="#3b4654"/>' +
-  /* instrument cluster */
-  '<rect x="130" y="166" width="170" height="58" rx="8" fill="#1f2937" stroke="#64748b" stroke-width="2"/>' +
-  '<circle cx="178" cy="195" r="18" fill="none" stroke="#94a3b8" stroke-width="5"/>' +
-  '<circle cx="252" cy="195" r="18" fill="none" stroke="#94a3b8" stroke-width="5"/>' +
-  /* steering wheel A */
-  '<circle cx="215" cy="248" r="80" fill="none" stroke="#111827" stroke-width="14"/>' +
-  '<line x1="142" y1="248" x2="288" y2="248" stroke="#111827" stroke-width="12"/>' +
-  '<circle cx="215" cy="248" r="25" fill="#1e9bf0"/>' +
-  '<text x="215" y="256" text-anchor="middle" font-family="Arial" font-size="27" font-weight="800" fill="#fff">A</text>' +
+  '<rect x="28" y="132" width="464" height="98" rx="8" fill="#2d3748" stroke="#111" stroke-width="2"/>' +
+  /* 2 left stalk/lever */
+  '<rect x="46" y="152" width="100" height="52" rx="4" fill="#1a202c" stroke="#718096"/>' +
+  '<circle cx="150" cy="138" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="150" y="143" text-anchor="middle" font-size="14" font-weight="700">2</text>' +
+  /* 11 instrument cluster */
+  '<rect x="275" y="144" width="90" height="44" rx="4" fill="#cbd5e1" stroke="#334155"/>' +
+  '<circle cx="300" cy="166" r="12" fill="#334155" stroke="#fff"/><circle cx="338" cy="166" r="11" fill="#334155" stroke="#fff"/>' +
+  '<circle cx="272" cy="208" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="272" y="213" text-anchor="middle" font-size="13" font-weight="700">11</text>' +
+  /* steering wheel */
+  '<circle cx="382" cy="154" r="54" fill="none" stroke="#111" stroke-width="8"/>' +
+  '<line x1="328" y1="154" x2="436" y2="154" stroke="#111" stroke-width="6"/>' +
+  /* 4 indicator stalk */
+  '<circle cx="426" cy="174" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="426" y="179" text-anchor="middle" font-size="14" font-weight="700">4</text>' +
+  /* 5 stalk */
+  '<circle cx="462" cy="186" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="462" y="191" text-anchor="middle" font-size="14" font-weight="700">5</text>' +
   /* center console */
-  '<rect x="330" y="176" width="130" height="204" rx="10" fill="#2b3440"/>' +
-  '<rect x="346" y="190" width="98" height="46" rx="6" fill="#111827"/>' +
-  /* gear lever B */
-  '<line x1="366" y1="236" x2="366" y2="322" stroke="#0f172a" stroke-width="13" stroke-linecap="round"/>' +
-  '<circle cx="366" cy="236" r="21" fill="#1e9bf0"/>' +
-  '<text x="366" y="243" text-anchor="middle" font-family="Arial" font-size="24" font-weight="800" fill="#fff">B</text>' +
-  /* pedals C and D under steering wheel footwell */
-  '<rect x="152" y="322" width="34" height="50" rx="5" fill="#111827"/>' +
-  '<rect x="222" y="322" width="34" height="50" rx="5" fill="#111827"/>' +
-  '<circle cx="169" cy="348" r="18" fill="#1e9bf0"/><text x="169" y="355" text-anchor="middle" font-family="Arial" font-size="20" font-weight="800" fill="#fff">D</text>' +
-  '<circle cx="239" cy="348" r="18" fill="#1e9bf0"/><text x="239" y="355" text-anchor="middle" font-family="Arial" font-size="20" font-weight="800" fill="#fff">C</text>' +
-  /* seats */
-  '<rect x="36" y="330" width="180" height="70" rx="18" fill="#4b5563"/>' +
-  '<rect x="424" y="330" width="180" height="70" rx="18" fill="#4b5563"/>' +
+  '<rect x="200" y="148" width="58" height="78" fill="#1a202c" stroke="#718096"/>' +
+  /* 6 gear lever */
+  '<line x1="229" y1="168" x2="229" y2="218" stroke="#111" stroke-width="6"/>' +
+  '<circle cx="229" cy="224" r="14" fill="#111"/>' +
+  '<circle cx="250" cy="186" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="250" y="191" text-anchor="middle" font-size="14" font-weight="700">6</text>' +
+  /* 7 handbrake */
+  '<path d="M218,240 L238,240 L231,222" stroke="#111" stroke-width="5" fill="none"/>' +
+  '<circle cx="229" cy="252" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="229" y="257" text-anchor="middle" font-size="13" font-weight="700">7</text>' +
+  /* pedals 8, 9, 10 */
+  '<line x1="282" y1="226" x2="270" y2="256" stroke="#111" stroke-width="4"/><circle cx="268" cy="230" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="268" y="235" text-anchor="middle" font-size="13" font-weight="700">8</text>' +
+  '<line x1="310" y1="226" x2="310" y2="256" stroke="#111" stroke-width="4"/><circle cx="310" cy="230" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="310" y="235" text-anchor="middle" font-size="13" font-weight="700">9</text>' +
+  '<line x1="338" y1="226" x2="348" y2="256" stroke="#111" stroke-width="4"/><circle cx="348" cy="230" r="13" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="348" y="235" text-anchor="middle" font-size="13" font-weight="700">10</text>' +
   '</svg>';
 
-/* 14. Alcohol badge (from screenshot 3) */
-var ALCOHOL_BADGE = '<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg">' +
-  '<rect x="8" y="8" width="404" height="164" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="5"/>' +
-  '<text x="210" y="66" text-anchor="middle" font-family="Arial" font-size="28" font-weight="800" fill="#1e3a8a">ALCOHOL LIMIT</text>' +
-  '<text x="210" y="118" text-anchor="middle" font-family="Arial" font-size="26" font-weight="900" fill="#dc2626">0,05 grams per 100 ml of blood or more</text>' +
-  '<text x="210" y="150" text-anchor="middle" font-family="Arial" font-size="18" font-weight="600" fill="#475569">You may not drive on a public road at or above this concentration</text>' +
+/* 15. Clean Dashboard A–G layout (page 15) */
+var DASHBOARD_AG =
+  '<svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">' +
+  '<rect width="700" height="400" fill="#eef2f6"/>' +
+  /* windshield */
+  '<path d="M70,28 Q350,10 630,28 L656,156 L44,156 Z" fill="#d8e9f8" stroke="#94a3b8" stroke-width="3"/>' +
+  /* rearview mirror E */
+  '<rect x="315" y="46" width="70" height="15" rx="5" fill="#334155"/>' +
+  '<circle cx="350" cy="92" r="19" fill="#1e9bf0"/><text x="350" y="99" text-anchor="middle" font-family="Arial" font-size="22" font-weight="800" fill="#fff">E</text>' +
+  /* left mirror F */
+  '<rect x="26" y="156" width="28" height="76" rx="8" fill="#334155"/>' +
+  '<circle cx="46" cy="140" r="19" fill="#1e9bf0"/><text x="46" y="147" text-anchor="middle" font-family="Arial" font-size="22" font-weight="800" fill="#fff">F</text>' +
+  /* right mirror G */
+  '<rect x="646" y="156" width="28" height="76" rx="8" fill="#334155"/>' +
+  '<circle cx="654" cy="140" r="19" fill="#1e9bf0"/><text x="654" y="147" text-anchor="middle" font-family="Arial" font-size="22" font-weight="800" fill="#fff">G</text>' +
+  /* dashboard panel */
+  '<path d="M48,156 L652,156 L674,300 L26,300 Z" fill="#3b4654"/>' +
+  /* instrument cluster */
+  '<rect x="130" y="172" width="180" height="60" rx="8" fill="#1f2937" stroke="#64748b" stroke-width="2"/>' +
+  '<circle cx="180" cy="202" r="19" fill="none" stroke="#94a3b8" stroke-width="5"/>' +
+  '<circle cx="260" cy="202" r="19" fill="none" stroke="#94a3b8" stroke-width="5"/>' +
+  /* steering wheel A */
+  '<circle cx="220" cy="252" r="82" fill="none" stroke="#111827" stroke-width="14"/>' +
+  '<line x1="144" y1="252" x2="296" y2="252" stroke="#111827" stroke-width="12"/>' +
+  '<circle cx="220" cy="252" r="26" fill="#1e9bf0"/>' +
+  '<text x="220" y="261" text-anchor="middle" font-family="Arial" font-size="28" font-weight="800" fill="#fff">A</text>' +
+  /* center console */
+  '<rect x="350" y="180" width="140" height="210" rx="10" fill="#2b3440"/>' +
+  '<rect x="368" y="194" width="104" height="48" rx="6" fill="#111827"/>' +
+  /* gear lever B */
+  '<line x1="388" y1="242" x2="388" y2="326" stroke="#0f172a" stroke-width="13" stroke-linecap="round"/>' +
+  '<circle cx="388" cy="242" r="22" fill="#1e9bf0"/>' +
+  '<text x="388" y="250" text-anchor="middle" font-family="Arial" font-size="25" font-weight="800" fill="#fff">B</text>' +
+  /* pedals D (left) and C (right) under steering wheel */
+  '<rect x="150" y="328" width="36" height="52" rx="5" fill="#111827"/>' +
+  '<rect x="228" y="328" width="36" height="52" rx="5" fill="#111827"/>' +
+  '<circle cx="168" cy="354" r="19" fill="#1e9bf0"/><text x="168" y="361" text-anchor="middle" font-family="Arial" font-size="21" font-weight="800" fill="#fff">D</text>' +
+  '<circle cx="246" cy="354" r="19" fill="#1e9bf0"/><text x="246" y="361" text-anchor="middle" font-family="Arial" font-size="21" font-weight="800" fill="#fff">C</text>' +
+  /* seats */
+  '<rect x="34" y="332" width="190" height="68" rx="18" fill="#4b5563"/>' +
+  '<rect x="460" y="332" width="190" height="68" rx="18" fill="#4b5563"/>' +
+  '</svg>';
+
+/* 16. Alcohol badge (screenshot 3) */
+var ALCOHOL_BADGE =
+  '<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg">' +
+  '<rect x="8" y="8" width="424" height="164" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="5"/>' +
+  '<text x="220" y="64" text-anchor="middle" font-family="Arial" font-size="28" font-weight="800" fill="#1e3a8a">ALCOHOL LIMIT</text>' +
+  '<text x="220" y="114" text-anchor="middle" font-family="Arial" font-size="25" font-weight="900" fill="#dc2626">0,05 grams per 100 ml of blood or more</text>' +
+  '<text x="220" y="148" text-anchor="middle" font-family="Arial" font-size="17" font-weight="600" fill="#475569">You may not drive a motor vehicle on a public road at or above this concentration</text>' +
   '</svg>';
 
 /* =========================================================
-   CONTENT — exactly from the uploaded PDF (pages 1–17)
-   organized into folders, not chapters
+   CONTENT — STRICTLY FROM PDF PAGES 1–17 + SCREENSHOTS
    ========================================================= */
-var FOLDERS = ['Road Signs', 'Vehicle Controls', 'Rules & General Info'];
-var SECTIONS = [];
+var FOLDERS = [
+  {
+    id: 'signs',
+    title: 'Road Signs',
+    icon: '🚸',
+    desc: 'Regulatory and control signs from PDF pages 16–17 (R1.1–R6) plus No Parking.'
+  },
+  {
+    id: 'controls',
+    title: 'Vehicle Controls',
+    icon: '🎛',
+    desc: 'Steering, pedals, mirrors, motorcycle, dashboard, heavy vehicle controls (pages 8–15).'
+  },
+  {
+    id: 'rules',
+    title: 'Rules & Exam Info',
+    icon: '📋',
+    desc: 'Test structure, pass marks, licence codes, how to apply, tips, alcohol limit (pages 5–7).'
+  }
+];
 
-function add(folder, title, html, o){
+var ITEMS = [];
+
+function addItem(folder, title, sub, html, o){
   o = o || {};
-  SECTIONS.push({
+  ITEMS.push({
     folder: folder,
     title: title,
-    code: o.code || '',
+    sub: sub || '',
     html: html || '',
     sign: o.sign || '',
     diagram: o.diagram || '',
@@ -524,93 +632,87 @@ function add(folder, title, html, o){
   });
 }
 
-/* ---------- FOLDER 1: ROAD SIGNS ---------- */
-add('Road Signs', 'Regulatory Signs Overview',
+/* ---------- ROAD SIGNS (PDF pages 16–17 + No Parking screenshot) ---------- */
+addItem('signs', 'Regulatory Signs Overview', 'PDF page 16',
   '<p>Regulatory signs regulate and control the actions of road users. They prohibit or command road users to perform certain actions. Failure to obey a regulatory sign is a <strong>criminal offence</strong> punishable by a fine, imprisonment, or both.</p>' +
   '<p>Regulatory signs are generally round in shape, with exceptions including the octagonal stop sign, the triangular yield sign, and the diamond-shaped pedestrian priority sign.</p>' +
   '<div class="note">A sign with a <strong>yellow background</strong> is a temporary sign, used to indicate a change in normal circumstances such as roadworks, collision scenes, or temporary traffic accommodation.</div>',
-  {sign: svgOverview(), caption:'Regulatory signs overview — yield sign with pedestrian and horse-rider plates (page 16).', page:'16',
-   narration:'Regulatory signs regulate and control the actions of road users. They prohibit or command road users to perform certain actions. Failure to obey a regulatory sign is a criminal offence punishable by a fine, imprisonment, or both. Regulatory signs are generally round in shape, with exceptions including the octagonal stop sign, the triangular yield sign, and the diamond shaped pedestrian priority sign. A sign with a yellow background is a temporary sign, used to indicate a change in normal circumstances such as roadworks, collision scenes, or temporary traffic accommodation.'});
+  {sign: svgOverview(), caption: 'Regulatory signs overview — yield triangle with pedestrian and horse-rider plates (PDF page 16).', page: '16',
+   narration: 'Regulatory signs regulate and control the actions of road users. They prohibit or command road users to perform certain actions. Failure to obey a regulatory sign is a criminal offence punishable by a fine, imprisonment, or both. Regulatory signs are generally round in shape, with exceptions including the octagonal stop sign, the triangular yield sign, and the diamond shaped pedestrian priority sign. A sign with a yellow background is a temporary sign, used to indicate a change in normal circumstances such as roadworks, collision scenes, or temporary traffic accommodation.'});
 
-add('Road Signs', 'Stop (R1.1)',
-  '<p><strong>Stop (R1.1):</strong> Octagonal red sign. Bring your vehicle to a complete stop behind the stop line. If no stop line, stop in line with the sign. At a 3-way or 4-way stop, the vehicle that stopped first moves off first. Proceed only when safe.</p>',
-  {sign: svgStop(), code:'R1.1', caption:'Regulatory sign — Stop (R1.1). Octagonal red sign with STOP.', page:'17',
-   narration:'Stop, R 1.1. Octagonal red sign. Bring your vehicle to a complete stop behind the stop line. If no stop line, stop in line with the sign. At a 3 way or 4 way stop, the vehicle that stopped first moves off first. Proceed only when safe.'});
+addItem('signs', 'Stop (R1.1)', 'PDF page 17',
+  '<p><strong>Octagonal red sign.</strong> Bring your vehicle to a complete stop behind the stop line. If no stop line, stop in line with the sign. At a 3-way or 4-way stop, the vehicle that stopped first moves off first. Proceed only when safe.</p>',
+  {sign: svgStop(), caption: 'Stop (R1.1) — octagonal red sign.', page: '17',
+   narration: 'Stop, R 1 point 1. Octagonal red sign. Bring your vehicle to a complete stop behind the stop line. If no stop line, stop in line with the sign. At a 3 way or 4 way stop, the vehicle that stopped first moves off first. Proceed only when safe.'});
 
-add('Road Signs', 'Stop/Yield (R1.2)',
-  '<p><strong>Stop/Yield (R1.2):</strong> If proceeding straight or turning right, stop. You may turn left without stopping if it is safe and does not interfere with cross traffic.</p>',
-  {sign: svgStopYield(), code:'R1.2', caption:'Regulatory sign — Stop/Yield (R1.2). STOP octagon above yield triangle.', page:'17',
-   narration:'Stop/Yield, R 1.2. If proceeding straight or turning right, stop. You may turn left without stopping if it is safe and does not interfere with cross traffic.'});
+addItem('signs', 'Stop/Yield (R1.2)', 'PDF page 17',
+  '<p>If proceeding straight or turning right, <strong>stop</strong>. You may turn left without stopping if it is safe and does not interfere with cross traffic.</p>',
+  {sign: svgStopYield(), caption: 'Stop/Yield (R1.2) — stop when going straight or turning right; may turn left without stopping if safe.', page: '17',
+   narration: 'Stop/Yield, R 1 point 2. If proceeding straight or turning right, stop. You may turn left without stopping if it is safe and does not interfere with cross traffic.'});
 
-add('Road Signs', '3-Way Stop (R1.3)',
-  '<p><strong>3-Way Stop (R1.3):</strong> Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.</p>',
-  {sign: svgStop('3'), code:'R1.3', caption:'Regulatory sign — 3-Way Stop (R1.3). STOP octagon with 3 plate.', page:'17',
-   narration:'3 Way Stop, R 1.3. Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.'});
+addItem('signs', '3-Way Stop (R1.3)', 'PDF page 17',
+  '<p>Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.</p>',
+  {sign: svgStop('3'), caption: '3-Way Stop (R1.3) — octagonal STOP sign with 3 plate (PDF page 16).', page: '17',
+   narration: '3 Way Stop, R 1 point 3. Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.'});
 
-add('Road Signs', '4-Way Stop (R1.4)',
-  '<p><strong>4-Way Stop (R1.4):</strong> Brings traffic from all four directions to a stop. Bring your vehicle to a standstill behind the stop line. The vehicle that stopped first moves off first.</p>',
-  {sign: svgStop('4'), code:'R1.4', caption:'Regulatory sign — 4-Way Stop (R1.4). STOP octagon with 4 plate.', page:'17',
-   narration:'4 Way Stop, R 1.4. Brings traffic from all four directions to a stop. Bring your vehicle to a standstill behind the stop line. The vehicle that stopped first moves off first.'});
+addItem('signs', '4-Way Stop (R1.4)', 'PDF page 17',
+  '<p>Brings traffic from all four directions to a stop. Bring your vehicle to a standstill behind the stop line. The vehicle that stopped first moves off first.</p>',
+  {sign: svgStop('4'), caption: '4-Way Stop (R1.4) — octagonal STOP sign with 4 plate.', page: '17',
+   narration: '4 Way Stop, R 1 point 4. Brings traffic from all four directions to a stop. Bring your vehicle to a standstill behind the stop line. The vehicle that stopped first moves off first.'});
 
-add('Road Signs', 'Stop/Go (R1.5)',
-  '<p><strong>Stop/Go (R1.5):</strong> Manually operated sign at roadworks. STOP on one side and GO on the other. Stop when STOP is displayed; proceed cautiously when GO is shown.</p>',
-  {sign: svgStopGo(), code:'R1.5', caption:'Regulatory sign — Stop/Go (R1.5). Manually operated sign at roadworks.', page:'17',
-   narration:'Stop/Go, R 1.5. Manually operated sign at roadworks. STOP on one side and GO on the other. Stop when STOP is displayed; proceed cautiously when GO is shown.'});
+addItem('signs', 'Stop/Go (R1.5)', 'PDF page 17',
+  '<p>Manually operated sign at roadworks. STOP on one side and GO on the other. Stop when STOP is displayed; proceed cautiously when GO is shown.</p>',
+  {sign: svgStopGo(), caption: 'Stop/Go (R1.5) — manually operated sign at roadworks.', page: '17',
+   narration: 'Stop/Go, R 1 point 5. Manually operated sign at roadworks. STOP on one side and GO on the other. Stop when STOP is displayed; proceed cautiously when GO is shown.'});
 
-add('Road Signs', 'Yield (R2)',
-  '<p><strong>Yield (R2):</strong> Inverted triangle. Indicates you must yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.</p>',
-  {sign: svgYield(), code:'R2', caption:'Regulatory sign — Yield (R2). Inverted red triangle with white centre.', page:'17',
-   narration:'Yield, R 2. Inverted triangle. Indicates you must yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.'});
+addItem('signs', 'Yield (R2)', 'PDF page 17',
+  '<p>Inverted triangle. Indicates you must yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.</p>',
+  {sign: svgYield(), caption: 'Yield (R2) — inverted red triangle with white centre.', page: '17',
+   narration: 'Yield, R 2. Inverted triangle. Indicates you must yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.'});
 
-add('Road Signs', 'Yield to Pedestrians (R2.1)',
-  '<p><strong>Yield to Pedestrians (R2.1):</strong> Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.</p>',
-  {sign: svgYieldWithPlate(pedSil(0.82, 12, 208)), code:'R2.1', caption:'Regulatory sign — Yield to Pedestrians (R2.1). Yield triangle with pedestrian plate.', page:'17',
-   narration:'Yield to Pedestrians, R 2.1. Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.'});
+addItem('signs', 'Yield to Pedestrians (R2.1)', 'PDF page 17',
+  '<p>Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.</p>',
+  {sign: svgYieldPed(), caption: 'Yield to Pedestrians (R2.1) — yield triangle with red pedestrian plate.', page: '17',
+   narration: 'Yield to Pedestrians, R 2 point 1. Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.'});
 
-add('Road Signs', 'Yield with Horse-Rider Plate',
-  '<p>Shown in the Regulatory Signs overview image (page 16): a yield triangle with a red horse-rider plate below it.</p>' +
-  '<p><strong>Action:</strong> Yield to other traffic. Reduce speed and stop if necessary. Be ready for horse riders and animals crossing.</p>',
-  {sign: svgYieldWithPlate(horseRiderSil(0.86, 12, 194)), code:'', caption:'Regulatory sign as shown on page 16 — yield triangle with horse-rider plate.', page:'16',
-   narration:'Yield triangle with horse rider plate, as shown in the regulatory signs overview on page 16. Reduce speed and stop if necessary. Yield to horse riders and animals crossing.'});
+addItem('signs', 'Yield with Horse-Rider Plate', 'PDF page 16',
+  '<p>As shown in the Regulatory signs overview image on page 16: a yield triangle with a red plate showing a horse rider.</p>' +
+  '<p>Reduce speed and stop if necessary. Yield to other traffic, including horse riders.</p>',
+  {sign: svgYieldHorse(), caption: 'Regulatory sign shown on page 16 — yield triangle with horse-rider plate.', page: '16',
+   narration: 'Yield triangle with horse rider plate, as shown on page 16. Reduce speed and stop if necessary. Yield to other traffic, including horse riders.'});
 
-add('Road Signs', 'Yield at Traffic Circle (R2.2)',
-  '<p><strong>Yield at Traffic Circle (R2.2):</strong> Yield to vehicles already in the circle or that will cross their yield line before you cross yours. The driver who reaches the yield line first may proceed first.</p>',
-  {sign: svgYieldCircle(), code:'R2.2', caption:'Regulatory sign — Yield at Traffic Circle (R2.2). Yield triangle with circular arrows.', page:'17',
-   narration:'Yield at Traffic Circle, R 2.2. Yield to vehicles already in the circle or that will cross their yield line before you cross yours. The driver who reaches the yield line first may proceed first.'});
+addItem('signs', 'Yield at Traffic Circle (R2.2)', 'PDF page 17',
+  '<p>Yield to vehicles already in the circle or that will cross their yield line before you cross yours. The driver who reaches the yield line first may proceed first.</p>',
+  {sign: svgYieldCircle(), caption: 'Yield at Traffic Circle (R2.2) — yield triangle with circular arrows.', page: '17',
+   narration: 'Yield at Traffic Circle, R 2 point 2. Yield to vehicles already in the circle or that will cross their yield line before you cross yours. The driver who reaches the yield line first may proceed first.'});
 
-add('Road Signs', 'No Entry (R3)',
-  '<p><strong>No Entry (R3):</strong> Round red sign with white horizontal bar. No traffic may proceed past this sign. Usually found at the end of a one-way street or off-ramp.</p>',
-  {sign: svgNoEntry(), code:'R3', caption:'Regulatory sign — No Entry (R3). Round red sign with white horizontal bar.', page:'17',
-   narration:'No Entry, R 3. Round red sign with white horizontal bar. No traffic may proceed past this sign. Usually found at the end of a one way street or off ramp.'});
+addItem('signs', 'No Entry (R3)', 'PDF page 17',
+  '<p>Round red sign with white horizontal bar. No traffic may proceed past this sign. Usually found at the end of a one-way street or off-ramp.</p>',
+  {sign: svgNoEntry(), caption: 'No Entry (R3) — round red sign with white horizontal bar.', page: '17',
+   narration: 'No Entry, R 3. Round red sign with white horizontal bar. No traffic may proceed past this sign. Usually found at the end of a one way street or off ramp.'});
 
-add('Road Signs', 'One-Way Roadway (R4)',
-  '<p><strong>One-Way Roadway (R4):</strong> Arrow indicating direction of one-way traffic to the left, right, or straight ahead. Proceed only in the direction of the arrow.</p>',
-  {sign: svgOneWay(), code:'R4', caption:'Regulatory sign — One-Way Roadway (R4). Blue rectangle with white arrow.', page:'17',
-   narration:'One Way Roadway, R 4. Arrow indicating direction of one way traffic to the left, right, or straight ahead. Proceed only in the direction of the arrow.'});
+addItem('signs', 'One-Way Roadway (R4)', 'PDF page 17',
+  '<p>Arrow indicating direction of one-way traffic to the left, right, or straight ahead. Proceed only in the direction of the arrow.</p>',
+  {sign: svgOneWay(), caption: 'One-Way Roadway (R4) — blue rectangle with white arrow.', page: '17',
+   narration: 'One Way Roadway, R 4. Arrow indicating direction of one way traffic to the left, right, or straight ahead. Proceed only in the direction of the arrow.'});
 
-add('Road Signs', 'Pedestrian Priority (R5)',
-  '<p><strong>Pedestrian Priority (R5):</strong> Diamond shape. Area set aside for pedestrians. Vehicles may only enter to deliver goods, perform work, or attend emergencies. Maximum speed 15 km/h. Yield right of way to all pedestrians.</p>',
-  {sign: svgPedDiamond(), code:'R5', caption:'Regulatory sign — Pedestrian Priority (R5). Red diamond with white walking pedestrian.', page:'17',
-   narration:'Pedestrian Priority, R 5. Diamond shape. Area set aside for pedestrians. Vehicles may only enter to deliver goods, perform work, or attend emergencies. Maximum speed 15 km per hour. Yield right of way to all pedestrians.'});
+addItem('signs', 'Pedestrian Priority (R5)', 'PDF page 17',
+  '<p>Diamond shape. Area set aside for pedestrians. Vehicles may only enter to deliver goods, perform work, or attend emergencies. Maximum speed 15 km/h. Yield right of way to all pedestrians.</p>',
+  {sign: svgPedDiamond(), caption: 'Pedestrian Priority (R5) — red diamond with white walking pedestrian.', page: '17',
+   narration: 'Pedestrian Priority, R 5. Diamond shape. Area set aside for pedestrians. Vehicles may only enter to deliver goods, perform work, or attend emergencies. Maximum speed 15 kilometres per hour. Yield right of way to all pedestrians.'});
 
-add('Road Signs', 'Yield to Oncoming Traffic (R6)',
-  '<p><strong>Yield to Oncoming Traffic (R6):</strong> Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.</p>',
-  {sign: svgYieldOncoming(), code:'R6', caption:'Regulatory sign — Yield to Oncoming Traffic (R6). Red-bordered white circle with red up arrow and black down arrow.', page:'17',
-   narration:'Yield to Oncoming Traffic, R 6. Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.'});
+addItem('signs', 'Yield to Oncoming Traffic (R6)', 'PDF page 17',
+  '<p>Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.</p>',
+  {sign: svgYieldOncoming(), caption: 'Yield to Oncoming Traffic (R6) — white circle with red border, red up arrow and black down arrow.', page: '17',
+   narration: 'Yield to Oncoming Traffic, R 6. Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.'});
 
-add('Road Signs', 'No Parking (Prohibition Sign)',
-  '<p><strong>No Parking:</strong> This road sign forbids you from parking your vehicle in that area on a public road.</p>',
-  {sign: svgNoParking(), code:'', caption:'Prohibition sign — No Parking (from your test screenshot). Red circle with red diagonal slash over black P.', page:'Screenshot',
-   narration:'No Parking. This road sign forbids you from parking your vehicle in that area on a public road.'});
+addItem('signs', 'No Parking', 'From test screenshot',
+  '<p>This road sign forbids you from parking your vehicle in that area on a public road.</p>',
+  {sign: svgNoParking(), caption: 'No Parking — red circle with red diagonal slash over black P.', page: 'Screenshot',
+   narration: 'This road sign forbids you from parking your vehicle in that area on a public road.'});
 
-/* ---------- FOLDER 2: VEHICLE CONTROLS ---------- */
-add('Vehicle Controls', 'Vehicle Controls Overview',
-  '<p>The vehicle controls section of the learner\'s test has <strong>8 questions</strong>, and you need <strong>6 correct</strong> to pass. You must know the function of every vehicle control and the correct combinations for different driving actions.</p>' +
-  '<p><em>Dashboard layout (A–G): A Steering wheel · B Gear lever · C Foot pedal (right) · D Foot pedal (left) · E Rear-view mirror · F Left side mirror · G Right side mirror.</em></p>',
-  {diagram: DASH_AG, page:'8, 15',
-   narration:'The vehicle controls section of the learner\'s test has 8 questions, and you need 6 correct to pass. You must know the function of every vehicle control and the correct combinations for different driving actions. Dashboard layout: A steering wheel, B gear lever, C foot pedal right, D foot pedal left, E rear view mirror, F left side mirror, G right side mirror.'});
-
-add('Vehicle Controls', 'Light Motor Vehicle Controls',
+/* ---------- VEHICLE CONTROLS (PDF pages 8–15 + screenshot 1) ---------- */
+addItem('controls', 'Light Motor Vehicle Controls', 'PDF pages 9–11',
   '<p><strong>Code B / old Code 7 &amp; Code EB / old Code 8</strong></p>' +
   '<table><tr><th>Control</th><th>Function</th></tr>' +
   '<tr><td>Steering Wheel</td><td>Used to maintain or change direction. Keep both hands on the wheel in the ten-to-two or quarter-to-three position, except when changing gears or giving hand signals. To turn left, turn the wheel anti-clockwise; to turn right, turn the wheel clockwise.</td></tr>' +
@@ -626,11 +728,12 @@ add('Vehicle Controls', 'Light Motor Vehicle Controls',
   '<tr><td>Windscreen Wipers</td><td>Used to clear the windscreen for clear vision while driving in rain or other conditions affecting visibility.</td></tr>' +
   '<tr><td>Headlight Switch</td><td>Controls parking lights, dipped beam (low beam), and main beam (high beam). Must be switched on between sunset and sunrise, or when visibility is less than 150 metres.</td></tr>' +
   '<tr><td>Hazard Warning Lights</td><td>Used only in an emergency or when the vehicle is standing in a hazardous position.</td></tr>' +
-  '</table>',
-  {page:'9–11',
-   narration:'Light Motor Vehicle Controls. Code B, old Code 7, and Code E B, old Code 8. Steering Wheel: Used to maintain or change direction. Keep both hands on the wheel in the ten to two or quarter to three position, except when changing gears or giving hand signals. To turn left, turn the wheel anti clockwise. To turn right, turn the wheel clockwise. Clutch Pedal: Used to disengage the drive between the engine and the gearbox in order to change gears. Automatic vehicles do not have a clutch pedal. Foot Brake Pedal: Used to slow down or stop the vehicle. Apply timeously, smoothly and progressively using the right foot, without locking the wheels. Accelerator Pedal: Push down to increase speed; release to reduce speed. Gear Lever: Used to select or change gears. Works with the clutch pedal in manual vehicles. Parking Brake, handbrake: Used to keep the vehicle stationary when parked or stopped. Always depress the ratchet release button when applying the handbrake. Must be applied whenever the vehicle is parked or stopped for any length of time. Direction Indicators: Used to signal your intention to turn left or right. Shift the lever in the same direction you intend to turn the steering wheel. Always ensure the indicator cancels after completing a manoeuvre. Hooter, horn: Used to warn other road users in an emergency. Not to be used unnecessarily or within 100 metres of a no noise sign. Rear view mirror: Look in the mirror to check that it is safe behind your vehicle. Must be checked every 5 to 8 seconds while driving. Exterior, side mirrors: Used to check that it is safe behind and to the sides of your vehicle. Windscreen Wipers: Used to clear the windscreen for clear vision while driving in rain or other conditions affecting visibility. Headlight Switch: Controls parking lights, dipped beam, low beam, and main beam, high beam. Must be switched on between sunset and sunrise, or when visibility is less than 150 metres. Hazard Warning Lights: Used only in an emergency or when the vehicle is standing in a hazardous position.'});
+  '</table>' +
+  '<div class="note"><strong>Gear change:</strong> Which control assists the driver to change gears? The <strong>clutch pedal (8)</strong> and <strong>gear lever (6)</strong> work together in a manual vehicle.</div>',
+  {diagram: DASHBOARD_1_11, caption: 'Numbered dashboard layout (1–11) — 1 Rear-view mirror, 2 Dashboard stalk, 3 Side mirror, 4–5 Column stalks, 6 Gear lever, 7 Handbrake, 8 Clutch, 9 Foot brake, 10 Accelerator, 11 Instrument cluster.', page: '9–11',
+   narration: 'Light Motor Vehicle Controls, Code B old Code 7 and Code E B old Code 8. Steering Wheel: Used to maintain or change direction. Keep both hands on the wheel in the ten to two or quarter to three position, except when changing gears or giving hand signals. To turn left, turn the wheel anti clockwise; to turn right, turn the wheel clockwise. Clutch Pedal: Used to disengage the drive between the engine and the gearbox in order to change gears. Automatic vehicles do not have a clutch pedal. Foot Brake Pedal: Used to slow down or stop the vehicle. Apply timeously, smoothly and progressively using the right foot, without locking the wheels. Accelerator Pedal: Push down to increase speed; release to reduce speed. Gear Lever: Used to select or change gears. Works with the clutch pedal in manual vehicles. Parking Brake (Handbrake): Used to keep the vehicle stationary when parked or stopped. Always depress the ratchet release button when applying the handbrake. Must be applied whenever the vehicle is parked or stopped for any length of time. Direction Indicators: Used to signal your intention to turn left or right. Shift the lever in the same direction you intend to turn the steering wheel. Always ensure the indicator cancels after completing a manoeuvre. Hooter (Horn): Used to warn other road users in an emergency. Not to be used unnecessarily or within 100 metres of a no noise sign. Rear-view Mirror: Look in the mirror to check that it is safe behind your vehicle. Must be checked every 5 to 8 seconds while driving. Exterior (Side) Mirrors: Used to check that it is safe behind and to the sides of your vehicle. Windscreen Wipers: Used to clear the windscreen for clear vision while driving in rain or other conditions affecting visibility. Headlight Switch: Controls parking lights, dipped beam (low beam), and main beam (high beam). Must be switched on between sunset and sunrise, or when visibility is less than 150 metres. Hazard Warning Lights: Used only in an emergency or when the vehicle is standing in a hazardous position.'});
 
-add('Vehicle Controls', 'Motorcycle Controls',
+addItem('controls', 'Motorcycle Controls', 'PDF page 11',
   '<p><strong>Code A1/A / old Code 1/2</strong></p>' +
   '<table><tr><th>Control</th><th>Function</th></tr>' +
   '<tr><td>Handlebars</td><td>Used to maintain or change direction (equivalent of the steering wheel).</td></tr>' +
@@ -644,10 +747,10 @@ add('Vehicle Controls', 'Motorcycle Controls',
   '<tr><td>Speedometer</td><td>Used to ensure compliance with the speed limit.</td></tr>' +
   '</table>' +
   '<div class="important"><strong>Motorcycle Safety Rule:</strong> The handbrake and handlebars must never be used together on a motorcycle, as this can result in skidding.</div>',
-  {page:'11',
-   narration:'Motorcycle Controls, Code A 1 or A, old Code 1 or 2. Handlebars: Used to maintain or change direction, equivalent of the steering wheel. Gear Selector: Used to select or change gears, foot operated. Clutch Lever: Used to disengage the drive between the engine and the gearbox to select or change gears, hand operated. Handbrake, front brake: Used to reduce speed and to keep the motorcycle stationary, hand operated. Foot Brake, rear brake: Used to slow down or stop the motorcycle, foot operated. Accelerator Throttle: Turn towards you to increase speed; turn away from you to reduce speed. Direction Indicators: Used to indicate intention to turn left or right. Mirrors: Used to check behind and to the sides of the motorcycle. Speedometer: Used to ensure compliance with the speed limit. Motorcycle Safety Rule: The handbrake and handlebars must never be used together on a motorcycle, as this can result in skidding.'});
+  {page: '11',
+   narration: 'Motorcycle Controls, Code A 1 or A, old Code 1 or 2. Handlebars: Used to maintain or change direction, equivalent of the steering wheel. Gear Selector: Used to select or change gears, foot operated. Clutch Lever: Used to disengage the drive between the engine and the gearbox to select or change gears, hand operated. Handbrake (Front Brake): Used to reduce speed and to keep the motorcycle stationary, hand operated. Foot Brake (Rear Brake): Used to slow down or stop the motorcycle, foot operated. Accelerator Throttle: Turn towards you to increase speed; turn away from you to reduce speed. Direction Indicators: Used to indicate intention to turn left or right. Mirrors: Used to check behind and to the sides of the motorcycle. Speedometer: Used to ensure compliance with the speed limit. Motorcycle Safety Rule: The handbrake and handlebars must never be used together on a motorcycle, as this can result in skidding.'});
 
-add('Vehicle Controls', 'Control Combinations',
+addItem('controls', 'Control Combinations', 'PDF page 12',
   '<p>You must know which controls are used together for common driving actions:</p>' +
   '<table><tr><th>Action</th><th>Controls Used</th></tr>' +
   '<tr><td>Make the vehicle move</td><td>Accelerator, clutch, gear lever, release handbrake</td></tr>' +
@@ -661,10 +764,10 @@ add('Vehicle Controls', 'Control Combinations',
   '<tr><td>Check if safe to move</td><td>Mirrors (rear-view and exterior)</td></tr>' +
   '<tr><td>Hold the parked vehicle stationary</td><td>Parking brake (handbrake)</td></tr>' +
   '</table>',
-  {page:'11–12',
-   narration:'Control Combinations. You must know which controls are used together for common driving actions. Make the vehicle move: Accelerator, clutch, gear lever, release handbrake. Increase speed: Accelerator. Select gears: Clutch, gear lever. Stop or reduce speed: Foot brake. Turn or change direction: Direction indicator, steering wheel. Move off on an incline: Clutch, gear lever, accelerator, handbrake. Overtake another vehicle: Direction indicator, steering wheel, accelerator. Negotiate a sharp turn: Rear view mirror, side mirrors, indicator, brake pedal, clutch, gear lever, steering wheel, accelerator. Check if safe to move: Mirrors, rear view and exterior. Hold the parked vehicle stationary: Parking brake, handbrake.'});
+  {page: '12',
+   narration: 'Control Combinations. You must know which controls are used together for common driving actions. Make the vehicle move: Accelerator, clutch, gear lever, release handbrake. Increase speed: Accelerator. Select gears: Clutch, gear lever. Stop or reduce speed: Foot brake. Turn or change direction: Direction indicator, steering wheel. Move off on an incline: Clutch, gear lever, accelerator, handbrake. Overtake another vehicle: Direction indicator, steering wheel, accelerator. Negotiate a sharp turn: Rear view mirror, side mirrors, indicator, brake pedal, clutch, gear lever, steering wheel, accelerator. Check if safe to move: Mirrors, rear view and exterior. Hold the parked vehicle stationary: Parking brake, handbrake.'});
 
-add('Vehicle Controls', 'Dashboard Instruments and Warning Lights',
+addItem('controls', 'Dashboard Instruments and Warning Lights', 'PDF page 13',
   '<table><tr><th>Instrument / Light</th><th>Function</th></tr>' +
   '<tr><td>Speedometer</td><td>Shows the speed at which the vehicle is travelling. Check regularly to ensure you comply with speed limits.</td></tr>' +
   '<tr><td>Tachometer (Rev Counter)</td><td>Shows the engine speed in revolutions per minute (RPM). Helps determine when to change gears.</td></tr>' +
@@ -678,10 +781,10 @@ add('Vehicle Controls', 'Dashboard Instruments and Warning Lights',
   '<tr><td>Engine Warning Light</td><td>Indicates an engine management fault. Have the vehicle checked as soon as possible.</td></tr>' +
   '<tr><td>Temperature Warning Light</td><td>Illuminates when the engine is overheating. Stop safely as soon as possible.</td></tr>' +
   '</table>',
-  {page:'13',
-   narration:'Dashboard Instruments and Warning Lights. Speedometer: Shows the speed at which the vehicle is travelling. Check regularly to ensure you comply with speed limits. Tachometer, rev counter: Shows the engine speed in revolutions per minute, R P M. Helps determine when to change gears. Fuel Gauge: Shows the amount of fuel in the tank. Never allow the tank to run completely empty. Temperature Gauge: Shows the engine coolant temperature. If the needle moves into the red zone, stop safely and switch off the engine to prevent overheating damage. Odometer: Shows the total distance the vehicle has travelled. Oil Pressure Warning Light: Illuminates when oil pressure is critically low. Stop immediately and check oil level. Battery or Charge Warning Light: Indicates the battery is not charging. May indicate a faulty alternator or broken fan belt. Brake Warning Light: Illuminates when the parking brake is engaged or when there is a brake system fault. A B S Warning Light: Indicates a fault in the anti lock braking system. Engine Warning Light: Indicates an engine management fault. Have the vehicle checked as soon as possible. Temperature Warning Light: Illuminates when the engine is overheating. Stop safely as soon as possible.'});
+  {page: '13',
+   narration: 'Dashboard Instruments and Warning Lights. Speedometer: Shows the speed at which the vehicle is travelling. Check regularly to ensure you comply with speed limits. Tachometer (Rev Counter): Shows the engine speed in revolutions per minute (RPM). Helps determine when to change gears. Fuel Gauge: Shows the amount of fuel in the tank. Never allow the tank to run completely empty. Temperature Gauge: Shows the engine coolant temperature. If the needle moves into the red zone, stop safely and switch off the engine to prevent overheating damage. Odometer: Shows the total distance the vehicle has travelled. Oil Pressure Warning Light: Illuminates when oil pressure is critically low. Stop immediately and check oil level. Battery/Charge Warning Light: Indicates the battery is not charging. May indicate a faulty alternator or broken fan belt. Brake Warning Light: Illuminates when the parking brake is engaged or when there is a brake system fault. ABS Warning Light: Indicates a fault in the Anti-lock Braking System. Engine Warning Light: Indicates an engine management fault. Have the vehicle checked as soon as possible. Temperature Warning Light: Illuminates when the engine is overheating. Stop safely as soon as possible.'});
 
-add('Vehicle Controls', 'Heavy Vehicle Additional Controls',
+addItem('controls', 'Heavy Vehicle Additional Controls', 'PDF pages 13–15',
   '<p><strong>Code C1/C / old Code 10/13</strong></p>' +
   '<p>Heavy vehicles have additional controls not found in light motor vehicles. You must know these for the Learner Code 3 test and for the practical driving licence tests for Code C1, C, EC1, and EC.</p>' +
   '<table><tr><th>Control</th><th>Function</th></tr>' +
@@ -697,17 +800,17 @@ add('Vehicle Controls', 'Heavy Vehicle Additional Controls',
   '<tr><td>Trailer Air Line Connections (Glad Hands)</td><td>Red (emergency/supply) and blue (service/control) couplings that connect the tractor\'s air brake system to the trailer. Must be correctly coupled before moving. The red line must be connected before the blue line.</td></tr>' +
   '</table>' +
   '<div class="important"><strong>Heavy Vehicle Safety Note:</strong> Before moving a heavy vehicle, always build up adequate air pressure and check that all mirror systems are properly adjusted. Never release the park brake if air pressure is below the minimum safe level.</div>',
-  {page:'13–15',
-   narration:'Heavy Vehicle Additional Controls, Code C 1 or C, old Code 10 or 13. Heavy vehicles have additional controls not found in light motor vehicles. Air Brake Service Brake: The primary foot operated brake system on heavy vehicles. Uses compressed air to actuate brake chambers at each wheel. Apply progressively and release smoothly. Air Brake Park, spring brake: The parking brake on heavy vehicles, operated by a yellow diamond shaped control valve. Holds the vehicle stationary by spring pressure. Must always be applied when the vehicle is parked. Air Brake Emergency Brake: Activates automatically if air pressure drops below a safe level, causing the spring brakes to engage. Prevents the vehicle from being driven with insufficient air pressure. Air Pressure Gauge: Displays the air pressure in the primary and secondary air reservoirs. The vehicle should not be moved until air pressure is within the safe operating range, typically 690 to 830 kilopascals, or 100 to 120 P S I. Differential Lock: Locks the rear axle differentials together to prevent wheel spin on slippery or off road surfaces. Must be disengaged before returning to normal road driving. Exhaust Brake or Retarder: An engine braking device that slows the vehicle by restricting exhaust gas flow or using a hydraulic or electromagnetic retarder. Used on long downhill gradients to reduce wear on service brakes. Wide Angle, convex mirrors: Fitted to detect vehicles and objects in the wide blind spot areas alongside the truck. Must be checked before any lane change or turn. Kerb Mirror, cross view mirror: A convex mirror on the left side near the A pillar, used to see the kerb and pedestrians directly alongside and in front of the cab when turning left. Front, cab mirror: Positioned to allow the driver to see directly in front of and below the cab bumper, a critical blind spot for heavy vehicles. Trailer Air Line Connections, glad hands: Red, emergency or supply, and blue, service or control, couplings that connect the tractor\'s air brake system to the trailer. Must be correctly coupled before moving. The red line must be connected before the blue line. Heavy Vehicle Safety Note: Before moving a heavy vehicle, always build up adequate air pressure and check that all mirror systems are properly adjusted. Never release the park brake if air pressure is below the minimum safe level.'});
+  {page: '13–15',
+   narration: 'Heavy Vehicle Additional Controls, Code C 1 or C, old Code 10 or 13. Heavy vehicles have additional controls not found in light motor vehicles. Air Brake Service Brake: The primary foot operated brake system on heavy vehicles. Uses compressed air to actuate brake chambers at each wheel. Apply progressively and release smoothly. Air Brake Park (Spring) Brake: The parking brake on heavy vehicles, operated by a yellow diamond shaped control valve. Holds the vehicle stationary by spring pressure. Must always be applied when the vehicle is parked. Air Brake Emergency Brake: Activates automatically if air pressure drops below a safe level, causing the spring brakes to engage. Prevents the vehicle from being driven with insufficient air pressure. Air Pressure Gauge: Displays the air pressure in the primary and secondary air reservoirs. The vehicle should not be moved until air pressure is within the safe operating range, typically 690 to 830 kilopascals, or 100 to 120 P S I. Differential Lock: Locks the rear axle differentials together to prevent wheel spin on slippery or off road surfaces. Must be disengaged before returning to normal road driving. Exhaust Brake or Retarder: An engine braking device that slows the vehicle by restricting exhaust gas flow or using a hydraulic or electromagnetic retarder. Used on long downhill gradients to reduce wear on service brakes. Wide Angle (Convex) Mirrors: Fitted to detect vehicles and objects in the wide blind spot areas alongside the truck. Must be checked before any lane change or turn. Kerb Mirror (Cross View Mirror): A convex mirror on the left side near the A pillar, used to see the kerb and pedestrians directly alongside and in front of the cab when turning left. Front (Cab) Mirror: Positioned to allow the driver to see directly in front of and below the cab bumper, a critical blind spot for heavy vehicles. Trailer Air Line Connections (Glad Hands): Red (emergency/supply) and blue (service/control) couplings that connect the tractor air brake system to the trailer. Must be correctly coupled before moving. The red line must be connected before the blue line. Heavy Vehicle Safety Note: Before moving a heavy vehicle, always build up adequate air pressure and check that all mirror systems are properly adjusted. Never release the park brake if air pressure is below the minimum safe level.'});
 
-add('Vehicle Controls', 'Dashboard Layout (A–G)',
+addItem('controls', 'Dashboard Layout (A–G)', 'PDF page 15',
   '<p><em>Dashboard instruments and warning lights — study this layout carefully for the vehicle controls section of your test.</em></p>' +
   '<p><strong>A</strong> Steering wheel · <strong>B</strong> Gear lever · <strong>C</strong> Foot pedal (right) · <strong>D</strong> Foot pedal (left) · <strong>E</strong> Rear-view mirror · <strong>F</strong> Left side mirror · <strong>G</strong> Right side mirror.</p>',
-  {diagram: DASH_AG, caption:'Dashboard instruments and warning lights — study this layout carefully for the vehicle controls section of your test (page 15).', page:'15',
-   narration:'Dashboard instruments and warning lights. Study this layout carefully for the vehicle controls section of your test. A steering wheel. B gear lever. C foot pedal right. D foot pedal left. E rear view mirror. F left side mirror. G right side mirror.'});
+  {diagram: DASHBOARD_AG, caption: 'Dashboard instruments and warning lights — study this layout carefully for the vehicle controls section of your test (page 15).', page: '15',
+   narration: 'Dashboard instruments and warning lights. Study this layout carefully for the vehicle controls section of your test. A steering wheel. B gear lever. C foot pedal right. D foot pedal left. E rear view mirror. F left side mirror. G right side mirror.'});
 
-/* ---------- FOLDER 3: RULES & GENERAL INFO ---------- */
-add('Rules & General Info', "What Is the K53 Learner's Licence Test?",
+/* ---------- RULES & EXAM INFO (PDF pages 5–7 + screenshot 3) ---------- */
+addItem('rules', "What Is the K53 Learner's Licence Test?", 'PDF page 5',
   '<p>Before you can drive on South African public roads, you must first obtain a learner\'s licence by passing a theory test at a <strong>Driving Licence Testing Centre (DLTC)</strong>. The test is based on the <strong>K53 standard</strong>, which has been validated over many years in many countries and is considered excellent for evaluating a driver\'s knowledge and ability.</p>' +
   '<p>A learner\'s licence is valid for <strong>18 months</strong> from the date of issue. During this time, you may drive on public roads, including freeways, but only under the supervision of a person who holds a valid driving licence for the same class of vehicle. This supervisor must be seated next to you (or directly behind if they cannot sit next to you).</p>' +
   '<p>The K53 system is not just a test — it is a <strong>defensive driving methodology</strong>. The basic elements are:</p>' +
@@ -716,10 +819,10 @@ add('Rules & General Info', "What Is the K53 Learner's Licence Test?",
   '<li><strong>Predict:</strong> Determine the dangers associated with the hazard.</li>' +
   '<li><strong>Decide:</strong> Choose a reaction that ensures the safety of all road users.</li>' +
   '<li><strong>Execute:</strong> Perform the decided action in a calm, controlled and decisive manner.</li></ol>',
-  {page:'5',
-   narration:'Before you can drive on South African public roads, you must first obtain a learner\'s licence by passing a theory test at a Driving Licence Testing Centre, D L T C. The test is based on the K 53 standard, which has been validated over many years in many countries and is considered excellent for evaluating a driver\'s knowledge and ability. A learner\'s licence is valid for 18 months from the date of issue. During this time, you may drive on public roads, including freeways, but only under the supervision of a person who holds a valid driving licence for the same class of vehicle. This supervisor must be seated next to you, or directly behind if they cannot sit next to you. The K 53 system is not just a test, it is a defensive driving methodology. The basic elements are: 1 Search: Keep a constant lookout in all directions for possible hazards. 2 Identify: Classify the type of hazard and how it may affect your speed or direction. 3 Predict: Determine the dangers associated with the hazard. 4 Decide: Choose a reaction that ensures the safety of all road users. 5 Execute: Perform the decided action in a calm, controlled and decisive manner.'});
+  {page: '5',
+   narration: 'Before you can drive on South African public roads, you must first obtain a learner\'s licence by passing a theory test at a Driving Licence Testing Centre (DLTC). The test is based on the K53 standard, which has been validated over many years in many countries and is considered excellent for evaluating a driver\'s knowledge and ability. A learner\'s licence is valid for 18 months from the date of issue. During this time, you may drive on public roads, including freeways, but only under the supervision of a person who holds a valid driving licence for the same class of vehicle. This supervisor must be seated next to you, or directly behind if they cannot sit next to you. The K53 system is not just a test, it is a defensive driving methodology. The basic elements are: 1 Search: Keep a constant lookout in all directions for possible hazards. 2 Identify: Classify the type of hazard and how it may affect your speed or direction. 3 Predict: Determine the dangers associated with the hazard. 4 Decide: Choose a reaction that ensures the safety of all road users. 5 Execute: Perform the decided action in a calm, controlled and decisive manner.'});
 
-add('Rules & General Info', 'Test Structure and Pass Marks',
+addItem('rules', 'Test Structure and Pass Marks', 'PDF pages 5–6',
   '<p>The learner\'s licence theory test is a multiple-choice test consisting of <strong>64 questions</strong> spread across three sections. At some testing centres you complete this test on a computer; at others it is a pen-and-paper test.</p>' +
   '<table><tr><th>Section</th><th>Number of Questions</th><th>Pass Mark</th><th>Pass Percentage</th></tr>' +
   '<tr><td>Rules of the Road</td><td>28</td><td>22 correct</td><td>79%</td></tr>' +
@@ -727,45 +830,45 @@ add('Rules & General Info', 'Test Structure and Pass Marks',
   '<tr><td>Vehicle Controls</td><td>8</td><td>6 correct</td><td>75%</td></tr>' +
   '<tr><td><strong>Total</strong></td><td><strong>64</strong></td><td><strong>51 correct</strong></td><td><strong>~80%</strong></td></tr></table>' +
   '<div class="important"><strong>Important:</strong> You must pass each section individually. Even if your total score is high, failing any single section means you fail the entire test.</div>',
-  {page:'5–6',
-   narration:'The learner\'s licence theory test is a multiple choice test consisting of 64 questions spread across three sections. At some testing centres you complete this test on a computer; at others it is a pen and paper test. Rules of the Road: 28 questions, pass mark 22 correct, 79 percent. Road Signs, Signals and Markings: 28 questions, pass mark 23 correct, 82 percent. Vehicle Controls: 8 questions, pass mark 6 correct, 75 percent. Total: 64 questions, 51 correct, approximately 80 percent. Important: You must pass each section individually. Even if your total score is high, failing any single section means you fail the entire test.'});
+  {page: '5–6',
+   narration: 'The learner\'s licence theory test is a multiple choice test consisting of 64 questions spread across three sections. At some testing centres you complete this test on a computer; at others it is a pen and paper test. Rules of the Road: 28 questions, pass mark 22 correct, 79 percent. Road Signs, Signals and Markings: 28 questions, pass mark 23 correct, 82 percent. Vehicle Controls: 8 questions, pass mark 6 correct, 75 percent. Total: 64 questions, 51 correct, approximately 80 percent. Important: You must pass each section individually. Even if your total score is high, failing any single section means you fail the entire test.'});
 
-add('Rules & General Info', "Which Learner's Licence Code Does the Test Cover?",
+addItem('rules', "Which Learner's Licence Code Does the Test Cover?", 'PDF page 6',
   '<p>When you apply for a learner\'s licence, you must specify which code you are testing for. The questions are tailored to that code:</p>' +
   '<ul><li><strong>Learner Code 1 (Motorcycles):</strong> Questions focus on motorcycle-specific rules and controls.</li>' +
   '<li><strong>Learner Code 2 (Light Vehicles):</strong> The most common test — covers light motor vehicles up to 3 500 kg. This is what most people take before getting a Code B (old Code 7) or Code EB (old Code 8) driving licence.</li>' +
   '<li><strong>Learner Code 3 (Heavy Vehicles):</strong> Questions cover heavy vehicles, trucks, and articulated vehicles.</li></ul>' +
   '<p>All learner codes test: rules of the road, road signs and markings, and vehicle controls specific to that code.</p>',
-  {page:'6',
-   narration:'When you apply for a learner\'s licence, you must specify which code you are testing for. The questions are tailored to that code. Learner Code 1, motorcycles: Questions focus on motorcycle specific rules and controls. Learner Code 2, light vehicles: The most common test, covers light motor vehicles up to 3,500 kilograms. This is what most people take before getting a Code B, old Code 7, or Code E B, old Code 8 driving licence. Learner Code 3, heavy vehicles: Questions cover heavy vehicles, trucks, and articulated vehicles. All learner codes test rules of the road, road signs and markings, and vehicle controls specific to that code.'});
+  {page: '6',
+   narration: 'When you apply for a learner\'s licence, you must specify which code you are testing for. The questions are tailored to that code. Learner Code 1 (Motorcycles): Questions focus on motorcycle specific rules and controls. Learner Code 2 (Light Vehicles): The most common test, covers light motor vehicles up to 3 500 kilograms. This is what most people take before getting a Code B (old Code 7) or Code E B (old Code 8) driving licence. Learner Code 3 (Heavy Vehicles): Questions cover heavy vehicles, trucks, and articulated vehicles. All learner codes test: rules of the road, road signs and markings, and vehicle controls specific to that code.'});
 
-add('Rules & General Info', 'How to Apply: Minimum Age Requirements',
+addItem('rules', 'How to Apply: Minimum Age Requirements', 'PDF page 6',
   '<ul><li><strong>16 years:</strong> Motorcycle without a sidecar, engine capacity not exceeding 125 cc.</li>' +
   '<li><strong>17 years:</strong> Light motor vehicles with a mass not exceeding 3 500 kg.</li>' +
   '<li><strong>18 years:</strong> All other vehicles, including motorcycles exceeding 125 cc.</li></ul>',
-  {page:'6',
-   narration:'Minimum age requirements. 16 years: Motorcycle without a sidecar, engine capacity not exceeding 125 cubic centimetres. 17 years: Light motor vehicles with a mass not exceeding 3,500 kilograms. 18 years: All other vehicles, including motorcycles exceeding 125 cubic centimetres.'});
+  {page: '6',
+   narration: 'Minimum age requirements. 16 years: Motorcycle without a sidecar, engine capacity not exceeding 125 cubic centimetres. 17 years: Light motor vehicles with a mass not exceeding 3 500 kilograms. 18 years: All other vehicles, including motorcycles exceeding 125 cubic centimetres.'});
 
-add('Rules & General Info', 'What You Need When You Apply',
+addItem('rules', 'What You Need When You Apply', 'PDF page 6',
   '<ul><li>A valid South African ID book, ID card, or valid passport.</li>' +
   '<li>Two recent passport-sized photographs (black-and-white or colour).</li>' +
   '<li>Pass the eye test conducted at the testing centre (or bring a valid eye test from your optometrist).</li>' +
   '<li>The applicable testing fee (varies by province and testing centre).</li>' +
   '<li>Complete the application on <strong>form LL1</strong>.</li></ul>',
-  {page:'6',
-   narration:'What you need when you apply. A valid South African I D book, I D card, or valid passport. Two recent passport sized photographs, black and white or colour. Pass the eye test conducted at the testing centre, or bring a valid eye test from your optometrist. The applicable testing fee, which varies by province and testing centre. Complete the application on form L L 1.'});
+  {page: '6',
+   narration: 'What you need when you apply. A valid South African ID book, ID card, or valid passport. Two recent passport sized photographs, black and white or colour. Pass the eye test conducted at the testing centre, or bring a valid eye test from your optometrist. The applicable testing fee, which varies by province and testing centre. Complete the application on form LL1.'});
 
-add('Rules & General Info', 'Disqualifying Factors',
+addItem('rules', 'Disqualifying Factors', 'PDF pages 6–7',
   '<p>You will not be able to obtain a learner\'s licence if:</p>' +
   '<ul><li>You have been disqualified by a court of law and that order is still in force.</li>' +
   '<li>You already hold a valid licence for the same class of vehicle.</li>' +
   '<li>Your licence has been suspended or cancelled and that period has not expired.</li>' +
   '<li>You are addicted to narcotic drugs or the excessive use of intoxicating liquor.</li>' +
   '<li>You have uncontrollable epilepsy, uncontrolled diabetes mellitus, or any condition causing muscular incoordination that prevents safe control of a vehicle.</li></ul>',
-  {page:'6–7',
-   narration:'You will not be able to obtain a learner\'s licence if: You have been disqualified by a court of law and that order is still in force. You already hold a valid licence for the same class of vehicle. Your licence has been suspended or cancelled and that period has not expired. You are addicted to narcotic drugs or the excessive use of intoxicating liquor. You have uncontrollable epilepsy, uncontrolled diabetes mellitus, or any condition causing muscular incoordination that prevents safe control of a vehicle.'});
+  {page: '6–7',
+   narration: 'You will not be able to obtain a learner\'s licence if: You have been disqualified by a court of law and that order is still in force. You already hold a valid licence for the same class of vehicle. Your licence has been suspended or cancelled and that period has not expired. You are addicted to narcotic drugs or the excessive use of intoxicating liquor. You have uncontrollable epilepsy, uncontrolled diabetes mellitus, or any condition causing muscular incoordination that prevents safe control of a vehicle.'});
 
-add('Rules & General Info', 'Tips for Passing First Time',
+addItem('rules', 'Tips for Passing First Time', 'PDF page 7',
   '<ol><li><strong>Study daily for at least two weeks.</strong> Set aside 30–60 minutes each day. Consistent study is far more effective than cramming.</li>' +
   '<li><strong>Understand the rules, don\'t just memorise.</strong> Questions can be worded differently from what you expect. If you understand the reason behind a rule, you will answer correctly regardless of phrasing.</li>' +
   '<li><strong>Focus heavily on road signs.</strong> With 28 questions and a pass mark of 23, road signs is the strictest section. Learn all regulatory signs first as they carry legal force.</li>' +
@@ -773,149 +876,118 @@ add('Rules & General Info', 'Tips for Passing First Time',
   '<li><strong>Learn signs in context.</strong> When you are a passenger, look at road signs and mentally recite their meaning.</li>' +
   '<li><strong>On test day, read every question carefully.</strong> Some answer choices look similar but differ in one key detail such as a distance or specific condition. Do not rush.</li>' +
   '<li><strong>Get enough sleep the night before</strong> and arrive at the testing centre early.</li></ol>',
-  {page:'7',
-   narration:'Tips for passing first time. 1 Study daily for at least two weeks. Set aside 30 to 60 minutes each day. Consistent study is far more effective than cramming. 2 Understand the rules, don\'t just memorise. Questions can be worded differently from what you expect. If you understand the reason behind a rule, you will answer correctly regardless of phrasing. 3 Focus heavily on road signs. With 28 questions and a pass mark of 23, road signs is the strictest section. Learn all regulatory signs first as they carry legal force. 4 Practice with mock tests. Use online practice tests at k 53 dot co dot z a to simulate real test conditions. Track your weak areas and revisit them. 5 Learn signs in context. When you are a passenger, look at road signs and mentally recite their meaning. 6 On test day, read every question carefully. Some answer choices look similar but differ in one key detail such as a distance or specific condition. Do not rush. 7 Get enough sleep the night before and arrive at the testing centre early.'});
+  {page: '7',
+   narration: 'Tips for passing first time. 1 Study daily for at least two weeks. Set aside 30 to 60 minutes each day. Consistent study is far more effective than cramming. 2 Understand the rules, do not just memorise. Questions can be worded differently from what you expect. If you understand the reason behind a rule, you will answer correctly regardless of phrasing. 3 Focus heavily on road signs. With 28 questions and a pass mark of 23, road signs is the strictest section. Learn all regulatory signs first as they carry legal force. 4 Practice with mock tests. Use online practice tests at k 53 dot co dot za to simulate real test conditions. Track your weak areas and revisit them. 5 Learn signs in context. When you are a passenger, look at road signs and mentally recite their meaning. 6 On test day, read every question carefully. Some answer choices look similar but differ in one key detail such as a distance or specific condition. Do not rush. 7 Get enough sleep the night before and arrive at the testing centre early.'});
 
-add('Rules & General Info', 'Blood Alcohol Concentration Limit',
+addItem('rules', 'Blood Alcohol Limit', 'From test screenshot',
   '<p>You may not drive a motor vehicle on a public road meanwhile the concentration of alcohol in your body is <strong>0,05 grams per 100 ml of blood or more</strong>.</p>',
-  {diagram: ALCOHOL_BADGE, page:'Screenshot',
-   narration:'You may not drive a motor vehicle on a public road meanwhile the concentration of alcohol in your body is 0,05 grams per 100 millilitres of blood or more.'});
-
-add('Rules & General Info', 'Source Note — Uploaded PDF Pages',
-  '<div class="note"><strong>Source note:</strong> The uploaded PDF (<em>k53-study-guide-2026.pdf</em>) contains pages 1–17: Chapter 1, Chapter 2, and Chapter 3 up to the Control Signs table (R1.1–R6). Chapters 4–10 (Warning Signs, Information Signs, Road Markings, Rules of the Road, Practical Test, Licence Codes, Quick Reference) are listed in the Table of Contents, but their pages were not included in the uploaded file.</div>' +
-  '<p>To keep the app 100% faithful, no content has been invented to fill those chapters. If you upload pages 18 onward, they can be added in the same format.</p>',
-  {page:'2–4',
-   narration:'Source note. The uploaded PDF contains pages 1 to 17. Chapters 4 to 10 are listed in the table of contents, but their pages were not included in the uploaded file. No content has been invented to fill those chapters.'});
+  {diagram: ALCOHOL_BADGE, page: 'Screenshot',
+   narration: 'You may not drive a motor vehicle on a public road meanwhile the concentration of alcohol in your body is 0,05 grams per 100 millilitres of blood or more.'});
 
 /* =========================================================
-   TEST QUESTIONS — strictly from the PDF content
+   TEST QUESTIONS — strictly from PDF pages 1–17 + screenshots
    ========================================================= */
 var TEST_QUESTIONS = [
-  /* Signs */
-  {cat:'signs', sign:svgStop(), q:'What must you do at this sign?',
-   opts:['Bring your vehicle to a complete stop behind the stop line; if no stop line, stop in line with the sign.','Reduce speed and proceed without stopping.','Stop only if another vehicle is approaching.','Turn left without stopping.'],
-   ans:0, exp:'Stop (R1.1): Bring your vehicle to a complete stop behind the stop line. If no stop line, stop in line with the sign. At a 3-way or 4-way stop, the vehicle that stopped first moves off first.'},
-  {cat:'signs', sign:svgStopYield(), q:'What does this sign require (R1.2 Stop/Yield)?',
-   opts:['If proceeding straight or turning right, stop. You may turn left without stopping if it is safe and does not interfere with cross traffic.','Always stop and wait for traffic lights.','No entry for all vehicles.','Yield to pedestrians only.'],
-   ans:0, exp:'Stop/Yield (R1.2): If proceeding straight or turning right, stop. You may turn left without stopping if it is safe and does not interfere with cross traffic.'},
-  {cat:'signs', sign:svgStop('3'), q:'What does this sign mean?',
-   opts:['Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.','Only three vehicles may enter at a time.','Stop for three seconds only.','Three-way yield — no stopping required.'],
+  {sign: svgStop(), q:'What must you do at this sign (Stop R1.1)?',
+   opts:['Bring your vehicle to a complete stop behind the stop line; if no stop line, stop in line with the sign.','Reduce speed and proceed.','Stop only if another vehicle is approaching.','Turn left without stopping.'],
+   ans:0, exp:'Stop (R1.1): Bring your vehicle to a complete stop behind the stop line. If no stop line, stop in line with the sign.'},
+  {sign: svgStopYield(), q:'What does this sign require (Stop/Yield R1.2)?',
+   opts:['If proceeding straight or turning right, stop. You may turn left without stopping if it is safe and does not interfere with cross traffic.','Always stop and wait.','No entry.','Yield to pedestrians only.'],
+   ans:0, exp:'Stop/Yield (R1.2): If proceeding straight or turning right, stop. You may turn left without stopping if it is safe.'},
+  {sign: svgStop('3'), q:'What does this sign mean (3-Way Stop R1.3)?',
+   opts:['Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.','Only three vehicles may enter.','Stop for three seconds.','No stopping required.'],
    ans:0, exp:'3-Way Stop (R1.3): Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.'},
-  {cat:'signs', sign:svgStop('4'), q:'What does this sign mean?',
-   opts:['Brings traffic from all four directions to a stop; the vehicle that stopped first moves off first.','Stop for four seconds.','Only four vehicles allowed per lane.','No entry after four vehicles.'],
-   ans:0, exp:'4-Way Stop (R1.4): Brings traffic from all four directions to a stop. Bring your vehicle to a standstill behind the stop line. The vehicle that stopped first moves off first.'},
-  {cat:'signs', sign:svgStopGo(), q:'What does this sign mean?',
-   opts:['Manually operated sign at roadworks: STOP on one side and GO on the other. Stop when STOP is displayed; proceed cautiously when GO is shown.','Green means speed up.','Red means yield.','It marks a bus stop.'],
-   ans:0, exp:'Stop/Go (R1.5): Manually operated sign at roadworks. STOP on one side and GO on the other.'},
-  {cat:'signs', sign:svgYield(), q:'What does this sign mean?',
-   opts:['Inverted triangle — yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.','Stop completely at all times.','No entry.','One-way traffic only.'],
-   ans:0, exp:'Yield (R2): Inverted triangle. Indicates you must yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.'},
-  {cat:'signs', sign:svgYieldWithPlate(pedSil(0.82, 12, 208)), q:'What does this sign require?',
-   opts:['Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.','Pedestrians must stop for vehicles.','No pedestrians allowed.','Parking for pedestrians only.'],
+  {sign: svgStop('4'), q:'What does this sign mean (4-Way Stop R1.4)?',
+   opts:['Brings traffic from all four directions to a stop; the vehicle that stopped first moves off first.','Stop for four seconds.','Only four vehicles allowed.','No entry.'],
+   ans:0, exp:'4-Way Stop (R1.4): Brings traffic from all four directions to a stop. The vehicle that stopped first moves off first.'},
+  {sign: svgStopGo(), q:'What does this sign mean (Stop/Go R1.5)?',
+   opts:['Manually operated sign at roadworks. STOP on one side and GO on the other.','Speed up on green.','Yield to all traffic.','Bus stop.'],
+   ans:0, exp:'Stop/Go (R1.5): Manually operated sign at roadworks. Stop when STOP is displayed; proceed cautiously when GO is shown.'},
+  {sign: svgYield(), q:'What does this sign mean (Yield R2)?',
+   opts:['Inverted triangle — yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.','Stop completely at all times.','No entry.','One-way only.'],
+   ans:0, exp:'Yield (R2): Inverted triangle. Indicates you must yield to other traffic. Reduce speed and stop if necessary.'},
+  {sign: svgYieldPed(), q:'What does this sign require (Yield to Pedestrians R2.1)?',
+   opts:['Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.','Pedestrians must stop for vehicles.','No pedestrians allowed.','Parking for pedestrians.'],
    ans:0, exp:'Yield to Pedestrians (R2.1): Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.'},
-  {cat:'signs', sign:svgYieldCircle(), q:'What does this sign require?',
-   opts:['Yield to vehicles already in the circle or that will cross their yield line before you cross yours. The driver who reaches the yield line first may proceed first.','Traffic in the circle must stop for you.','No entry to the circle.','Circle traffic has no rules.'],
+  {sign: svgYieldCircle(), q:'What does this sign require (Yield at Traffic Circle R2.2)?',
+   opts:['Yield to vehicles already in the circle or that will cross their yield line before you cross yours.','Traffic in the circle must stop for you.','No entry to the circle.','No rules apply.'],
    ans:0, exp:'Yield at Traffic Circle (R2.2): Yield to vehicles already in the circle or that will cross their yield line before you cross yours.'},
-  {cat:'signs', sign:svgNoEntry(), q:'What does this sign mean?',
-   opts:['No traffic may proceed past this sign. Usually found at the end of a one-way street or off-ramp.','Stop and yield to traffic.','Parking only.','One-way street ahead.'],
+  {sign: svgNoEntry(), q:'What does this sign mean (No Entry R3)?',
+   opts:['No traffic may proceed past this sign. Usually found at the end of a one-way street or off-ramp.','Stop and yield.','Parking only.','One-way street ahead.'],
    ans:0, exp:'No Entry (R3): Round red sign with white horizontal bar. No traffic may proceed past this sign.'},
-  {cat:'signs', sign:svgOneWay(), q:'What does this sign require?',
-   opts:['Arrow indicating direction of one-way traffic. Proceed only in the direction of the arrow.','Two-way traffic ahead.','No entry.','Turn left only at all times.'],
-   ans:0, exp:'One-Way Roadway (R4): Arrow indicating direction of one-way traffic to the left, right, or straight ahead. Proceed only in the direction of the arrow.'},
-  {cat:'signs', sign:svgPedDiamond(), q:'What does this sign mean?',
-   opts:['Area set aside for pedestrians. Vehicles may only enter to deliver goods, perform work, or attend emergencies. Maximum speed 15 km/h. Yield right of way to all pedestrians.','Pedestrians are prohibited.','Parking for pedestrians only.','Stop for pedestrians only at night.'],
-   ans:0, exp:'Pedestrian Priority (R5): Diamond shape. Vehicles may only enter to deliver goods, perform work, or attend emergencies. Maximum speed 15 km/h. Yield right of way to all pedestrians.'},
-  {cat:'signs', sign:svgYieldOncoming(), q:'What does this sign mean?',
-   opts:['Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.','Two separate freeways ahead.','No overtaking allowed.','One-way street ahead.'],
-   ans:0, exp:'Yield to Oncoming Traffic (R6): Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.'},
-  {cat:'signs', sign:svgNoParking(), q:'This road sign forbids you from doing what on a public road?',
+  {sign: svgOneWay(), q:'What does this sign require (One-Way Roadway R4)?',
+   opts:['Arrow indicating direction of one-way traffic. Proceed only in the direction of the arrow.','Two-way traffic ahead.','No entry.','Turn left only.'],
+   ans:0, exp:'One-Way Roadway (R4): Arrow indicating direction of one-way traffic. Proceed only in the direction of the arrow.'},
+  {sign: svgPedDiamond(), q:'What does this sign mean (Pedestrian Priority R5)?',
+   opts:['Area set aside for pedestrians. Max speed 15 km/h. Yield right of way to all pedestrians.','Pedestrians are prohibited.','Parking for pedestrians.','Stop for pedestrians at night only.'],
+   ans:0, exp:'Pedestrian Priority (R5): Maximum speed 15 km/h. Yield right of way to all pedestrians.'},
+  {sign: svgYieldOncoming(), q:'What does this sign mean (Yield to Oncoming Traffic R6)?',
+   opts:['Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.','Two freeways ahead.','No overtaking.','One-way street ahead.'],
+   ans:0, exp:'Yield to Oncoming Traffic (R6): Single carriageway ahead for both directions. Yield to vehicles already in the carriageway.'},
+  {sign: svgNoParking(), q:'This road sign forbids you from doing what on a public road?',
    opts:['To park your vehicle in that area.','To drive faster than 60 km/h.','To turn left.','To overtake.'],
    ans:0, exp:'No Parking: This road sign forbids you from parking your vehicle in that area on a public road.'},
-
-  /* Controls */
-  {cat:'controls', sign:DASH_AG, q:'Which control should assist the driver to change gears in a manual vehicle?',
-   opts:['Clutch pedal and gear lever','Foot brake only','Parking brake only','Hooter'], ans:0,
-   exp:'Clutch Pedal: Used to disengage the drive between the engine and the gearbox in order to change gears. Gear Lever: Used to select or change gears. Works with the clutch pedal in manual vehicles.'},
-  {cat:'controls', sign:DASH_AG, q:'At what position should both hands be kept on the steering wheel while driving?',
-   opts:['Ten-to-two or quarter-to-three position','One hand at top, one at bottom','Only on the indicator stalk','On the gear lever'], ans:0,
-   exp:'Steering Wheel: Keep both hands on the wheel in the ten-to-two or quarter-to-three position, except when changing gears or giving hand signals.'},
-  {cat:'controls', sign:DASH_AG, q:'How often must the rear-view mirror be checked while driving?',
+  {sign: DASHBOARD_1_11, q:'Which control should assist the driver to change gears in a manual vehicle?',
+   opts:['Clutch pedal (8) and gear lever (6)','Foot brake (9) only','Handbrake (7) only','Hooter'], ans:0,
+   exp:'Clutch Pedal: Used to disengage the drive between the engine and the gearbox in order to change gears. Gear Lever: Used to select or change gears.'},
+  {sign: DASHBOARD_1_11, q:'At what position should both hands be kept on the steering wheel while driving?',
+   opts:['Ten-to-two or quarter-to-three position','One hand top, one bottom','Indicator stalk','Gear lever'], ans:0,
+   exp:'Keep both hands on the wheel in the ten-to-two or quarter-to-three position, except when changing gears or giving hand signals.'},
+  {sign: DASHBOARD_1_11, q:'How often must the rear-view mirror be checked while driving?',
    opts:['Every 5 to 8 seconds','Every 30 minutes','Only when reversing','Once per trip'], ans:0,
-   exp:'Rear-view Mirror: Look in the mirror to check that it is safe behind your vehicle. Must be checked every 5 to 8 seconds while driving.'},
-  {cat:'controls', sign:DASH_AG, q:'When must the headlights be switched on?',
-   opts:['Between sunset and sunrise, or when visibility is less than 150 metres','Only at night on freeways','Only in fog','Never during the day'], ans:0,
+   exp:'Rear-view Mirror: Must be checked every 5 to 8 seconds while driving.'},
+  {sign: DASHBOARD_1_11, q:'When must the headlights be switched on?',
+   opts:['Between sunset and sunrise, or when visibility is less than 150 metres','Only on freeways','Only in fog','Never during the day'], ans:0,
    exp:'Headlight Switch: Must be switched on between sunset and sunrise, or when visibility is less than 150 metres.'},
-  {cat:'controls', sign:DASH_AG, q:'On a motorcycle, which brakes are operated by hand and by foot?',
-   opts:['Handbrake = Front Brake (hand-operated); Foot Brake = Rear Brake (foot-operated)','Handbrake = rear; Foot Brake = front','Both by hand','Both by foot'], ans:0,
-   exp:'Handbrake (Front Brake): Used to reduce speed and keep the motorcycle stationary (hand-operated). Foot Brake (Rear Brake): Used to slow down or stop (foot-operated).'},
-  {cat:'controls', sign:DASH_AG, q:'What is the Motorcycle Safety Rule?',
-   opts:['The handbrake and handlebars must never be used together, as this can result in skidding','Always use handbrake and handlebars together','Ride without a helmet on short trips','Use only the rear brake'], ans:0,
-   exp:'Motorcycle Safety Rule: The handbrake and handlebars must never be used together on a motorcycle, as this can result in skidding.'},
-  {cat:'controls', sign:DASH_AG, q:'On a heavy vehicle, what is the safe operating air pressure range?',
+  {sign: DASHBOARD_AG, q:'On a heavy vehicle, what is the safe operating air pressure range?',
    opts:['690–830 kPa (100–120 psi)','100–200 kPa','2 000–3 000 kPa','50–60 psi'], ans:0,
-   exp:'Air Pressure Gauge: The vehicle should not be moved until air pressure is within the safe operating range (typically 690–830 kPa / 100–120 psi).'},
-  {cat:'controls', sign:DASH_AG, q:'On heavy vehicles, which trailer air line must be connected first?',
+   exp:'Air Pressure Gauge: Safe operating range is typically 690–830 kPa (100–120 psi).'},
+  {sign: DASHBOARD_AG, q:'On heavy vehicles, which trailer air line must be connected first?',
    opts:['Red (emergency/supply) line before the blue (service/control) line','Blue line before red line','Green line first','Yellow line first'], ans:0,
-   exp:'Trailer Air Line Connections (Glad Hands): Red (emergency/supply) and blue (service/control) couplings. The red line must be connected before the blue line.'},
-  {cat:'controls', sign:DASH_AG, q:'The oil pressure warning light illuminates while driving. What should you do?',
-   opts:['Stop immediately and check oil level','Continue driving normally','Accelerate to cool the engine','Switch on the radio'], ans:0,
-   exp:'Oil Pressure Warning Light: Illuminates when oil pressure is critically low. Stop immediately and check oil level.'},
-  {cat:'controls', sign:DASH_AG, q:'The temperature gauge needle moves into the red zone. What should you do?',
-   opts:['Stop safely and switch off the engine to prevent overheating damage','Keep driving to the nearest town','Rev the engine','Open the bonnet while driving'], ans:0,
-   exp:'Temperature Gauge: If the needle moves into the red zone, stop safely and switch off the engine to prevent overheating damage.'},
-
-  /* Rules & general */
-  {cat:'rules', sign:null, q:'How many questions are in the learner\'s licence theory test, and what is the total pass mark?',
+   exp:'Trailer Air Line Connections (Glad Hands): The red line must be connected before the blue line.'},
+  {sign: null, q:'How many questions are in the learner\'s licence theory test, and what is the total pass mark?',
    opts:['64 questions; 51 correct','50 questions; 40 correct','100 questions; 80 correct','28 questions; 23 correct'], ans:0,
-   exp:'The test consists of 64 questions. Total pass mark: 51 correct (~80%). You must pass each section individually.'},
-  {cat:'rules', sign:null, q:'What happens if you fail one section of the theory test but your total score is high?',
-   opts:['You fail the entire test','You pass with a warning','You only retake that section','You automatically pass'], ans:0,
-   exp:'Important: You must pass each section individually. Even if your total score is high, failing any single section means you fail the entire test.'},
-  {cat:'rules', sign:null, q:'How long is a learner\'s licence valid from the date of issue?',
+   exp:'64 questions; total pass mark 51 correct (~80%). You must pass each section individually.'},
+  {sign: null, q:'How long is a learner\'s licence valid from the date of issue?',
    opts:['18 months','6 months','12 months','36 months'], ans:0,
    exp:'A learner\'s licence is valid for 18 months from the date of issue.'},
-  {cat:'rules', sign:null, q:'Which learner code covers light motor vehicles up to 3 500 kg?',
+  {sign: null, q:'Which learner code covers light motor vehicles up to 3 500 kg?',
    opts:['Learner Code 2','Learner Code 1','Learner Code 3','Learner Code 4'], ans:0,
-   exp:'Learner Code 2 (Light Vehicles): The most common test — covers light motor vehicles up to 3 500 kg.'},
-  {cat:'rules', sign:null, q:'What is the minimum age for a learner\'s licence for a motorcycle without a sidecar of not more than 125 cc?',
+   exp:'Learner Code 2 (Light Vehicles): covers light motor vehicles up to 3 500 kg.'},
+  {sign: null, q:'What is the minimum age for a learner\'s licence for a motorcycle without a sidecar of not more than 125 cc?',
    opts:['16 years','17 years','18 years','21 years'], ans:0,
-   exp:'16 years: Motorcycle without a sidecar, engine capacity not exceeding 125 cc. 17 years: Light motor vehicles ≤ 3 500 kg. 18 years: All other vehicles.'},
-  {cat:'rules', sign:null, q:'On which form is the learner\'s licence application completed?',
-   opts:['Form LL1','Form DL1','Form ID1','Form K53'], ans:0,
-   exp:'Complete the application on form LL1.'},
-  {cat:'rules', sign:null, q:'You may not drive on a public road meanwhile the concentration of alcohol in your body is:',
+   exp:'16 years: Motorcycle without a sidecar, engine capacity not exceeding 125 cc.'},
+  {sign: ALCOHOL_BADGE, q:'You may not drive on a public road meanwhile the concentration of alcohol in your body is:',
    opts:['0,05 grams per 100 ml of blood or more','0,005 grams per 100 ml of blood or more','0,0005 grams per 100 ml of blood or more','0,5 grams per 100 ml of blood or more'], ans:0,
-   exp:'You may not drive a motor vehicle on a public road meanwhile the concentration of alcohol in your body is 0,05 grams per 100 ml of blood or more.'}
+   exp:'0,05 grams per 100 ml of blood or more.'}
 ];
 
 /* =========================================================
-   APP STATE
+   APP STATE & ELEMENTS
    ========================================================= */
 var $ = function(id){ return document.getElementById(id); };
-var app = $('app'), sidebar = $('sidebar'), toc = $('toc');
-var folderSignsBtn = $('folderSignsBtn'), folderControlsBtn = $('folderControlsBtn'), folderRulesBtn = $('folderRulesBtn');
-var modeStudyBtn = $('modeStudyBtn'), modeTestBtn = $('modeTestBtn');
-var topTitle = $('topTitle'), sideBtn = $('sideBtn'), muteBtn = $('muteBtn'), fsBtn = $('fsBtn');
-var voiceSel = $('voiceSel'), speedSel = $('speedSel');
-var studyPane = $('studyPane'), studyScroll = $('studyScroll'), studyArticle = $('studyArticle');
-var prevBtn = $('prevBtn'), readBtn = $('readBtn'), nextBtn = $('nextBtn'), progressLbl = $('progressLbl');
-var testPane = $('testPane'), testScroll = $('testScroll'), testBottom = $('testBottom');
+var homeBtn = $('homeBtn'), modeStudyBtn = $('modeStudyBtn'), modeTestBtn = $('modeTestBtn');
+var topTitle = $('topTitle'), voiceSel = $('voiceSel'), speedSel = $('speedSel');
+var muteBtn = $('muteBtn'), fsBtn = $('fsBtn');
+var studyScreen = $('studyScreen'), studyMainArea = $('studyMainArea'), studyBottomBar = $('studyBottomBar');
+var listBackBtn = $('listBackBtn'), prevBtn = $('prevBtn'), readBtn = $('readBtn'), nextBtn = $('nextBtn'), progressLbl = $('progressLbl');
+var testScreen = $('testScreen'), testScroll = $('testScroll'), testBottom = $('testBottom');
 var testPrevBtn = $('testPrevBtn'), testSubmitBtn = $('testSubmitBtn'), testNextBtn = $('testNextBtn');
 var toast = $('toast');
 
 var mode = 'study';
-var studyIndex = 0;
+var studyView = 'folders'; /* 'folders' | 'list' | 'reader' */
+var activeFolderId = '';
+var readerIndex = 0;
+var folderItems = [];
+
 var muted = (localStorage.getItem('k53_muted') === '1');
 var rate = 1;
 var speaking = false, paused = false;
 var englishVoices = [];
 var selectedVoiceURI = localStorage.getItem('k53_voice') || '';
 
-/* Test state */
-var testState = {
-  questions: [], index: 0, selected: [], checked: [],
-  seconds: 30 * 60, timer: null, active: false
-};
+var testState = { questions: [], index: 0, selected: [], checked: [], timer: null, active: false };
 
 /* =========================================================
    ENGLISH-ONLY SPEECH
@@ -929,18 +1001,14 @@ function showToast(msg){
 
 function isEnglishVoice(v){
   var l = (v.lang || '').toLowerCase();
-  var n = (v.name || '').toLowerCase();
-  if(l.indexOf('af') === 0) return false; /* never Afrikaans */
-  if(/^en([-_]|$)/.test(l)) return true;
-  if(n.indexOf('english') >= 0 && l.indexOf('af') !== 0) return true;
-  return false;
+  if(l.indexOf('af') === 0) return false;
+  return l.indexOf('en') === 0;
 }
 
 function loadEnglishVoices(){
   if(!('speechSynthesis' in window)) return;
   var all = window.speechSynthesis.getVoices() || [];
   englishVoices = all.filter(isEnglishVoice);
-  /* sort: en-ZA first, then en-GB, en-AU, en-US, rest */
   function rank(v){
     var l = (v.lang || '').toLowerCase();
     if(l === 'en-za') return 0;
@@ -950,8 +1018,6 @@ function loadEnglishVoices(){
     return 4;
   }
   englishVoices.sort(function(a,b){ return rank(a) - rank(b); });
-
-  /* build selector */
   var html = '<option value="">English (Auto)</option>';
   for(var i=0;i<englishVoices.length;i++){
     var v = englishVoices[i];
@@ -971,7 +1037,6 @@ function getEnglishVoice(){
       if(encodeURIComponent(englishVoices[i].voiceURI) === selectedVoiceURI) return englishVoices[i];
     }
   }
-  /* default: first English voice (en-ZA preferred by sort) */
   return englishVoices.length ? englishVoices[0] : null;
 }
 
@@ -989,8 +1054,8 @@ document.addEventListener('click', function once(){
 voiceSel.onchange = function(){
   selectedVoiceURI = this.value;
   localStorage.setItem('k53_voice', selectedVoiceURI);
-  if(speaking && !paused && !muted && mode === 'study'){
-    speakStudy();
+  if(speaking && !paused && !muted && mode === 'study' && studyView === 'reader'){
+    speakCurrentReader();
   }
 };
 
@@ -1014,139 +1079,147 @@ function updateAudioUI(){
   }
 }
 
-function makeUtterance(text){
-  var u = new SpeechSynthesisUtterance(text);
-  var v = getEnglishVoice();
-  if(v){
-    u.voice = v;
-    u.lang = v.lang || 'en-ZA';
-  } else {
-    u.lang = 'en-ZA'; /* force English locale */
-  }
-  u.rate = rate;
-  u.pitch = 1;
-  return u;
-}
-
-function speakText(text, onDone){
+function speakText(text){
   if(muted) return;
   if(!('speechSynthesis' in window)){
-    showToast('Read-aloud is not supported on this browser.');
+    showToast('Read-aloud not supported on this browser.');
     return;
   }
   try{ window.speechSynthesis.cancel(); }catch(e){}
-  var u = makeUtterance(text);
+  var u = new SpeechSynthesisUtterance(text);
+  var v = getEnglishVoice();
+  if(v){ u.voice = v; u.lang = v.lang || 'en-ZA'; }
+  else { u.lang = 'en-ZA'; }
+  u.rate = rate;
+  u.pitch = 1;
   u.onstart = function(){ speaking = true; paused = false; updateAudioUI(); };
-  u.onend = function(){ speaking = false; paused = false; updateAudioUI(); if(onDone) onDone(); };
+  u.onend = function(){ speaking = false; paused = false; updateAudioUI(); };
   u.onerror = function(){ speaking = false; paused = false; updateAudioUI(); };
   window.speechSynthesis.speak(u);
 }
 
-function speakStudy(){
-  var s = SECTIONS[studyIndex];
-  var text = s.narration || (s.title + '. ' + (s.caption || ''));
-  speakText(text);
+function speakCurrentReader(){
+  if(!folderItems.length) return;
+  var it = folderItems[readerIndex];
+  if(!it) return;
+  speakText(it.narration || it.title);
 }
 
 function speakTestQuestion(){
   if(mode !== 'test' || !testState.active) return;
   var q = testState.questions[testState.index];
   if(!q) return;
+  var letters = ['A','B','C','D'];
   var txt = 'Question ' + (testState.index + 1) + '. ' + q.q + '. ';
-  for(var i=0;i<q.opts.length;i++){
-    var letter = ['A','B','C','D'][i];
-    txt += letter + '. ' + q.opts[i] + '. ';
-  }
+  for(var i=0;i<q.opts.length;i++) txt += letters[i] + '. ' + q.opts[i] + '. ';
   speakText(txt);
 }
 
 function toggleMute(){
   muted = !muted;
   localStorage.setItem('k53_muted', muted ? '1' : '0');
-  if(muted){
-    stopSpeech();
-  } else {
+  if(muted){ stopSpeech(); }
+  else {
     updateAudioUI();
-    if(mode === 'study') speakStudy();
+    if(mode === 'study' && studyView === 'reader') speakCurrentReader();
   }
 }
 
 /* =========================================================
-   SIDEBAR & STUDY
+   STUDY UI: FOLDERS -> ITEM LIST -> READER
    ========================================================= */
-function buildTOC(){
-  toc.innerHTML = '';
-  var last = '';
-  for(var i=0;i<SECTIONS.length;i++){
-    var s = SECTIONS[i];
-    if(s.folder !== last){
-      last = s.folder;
-      var g = document.createElement('div');
-      g.className = 'toc-group';
-      g.textContent = s.folder;
-      toc.appendChild(g);
-    }
-    var b = document.createElement('button');
-    b.className = 'toc-item';
-    b.setAttribute('data-i', i);
-    b.innerHTML = s.title + (s.code ? ' <span class="code">' + s.code + '</span>' : '');
-    b.onclick = function(){
-      var idx = parseInt(this.getAttribute('data-i'), 10);
-      closeMobileSidebar();
-      setMode('study');
-      renderStudy(idx, true);
-    };
-    toc.appendChild(b);
-  }
-}
-
-function highlightTOC(){
-  var items = toc.querySelectorAll('.toc-item');
-  for(var i=0;i<items.length;i++){
-    var on = parseInt(items[i].getAttribute('data-i'), 10) === studyIndex;
-    items[i].className = 'toc-item' + (on ? ' active' : '');
-    if(on && items[i].scrollIntoView){
-      try{ items[i].scrollIntoView({block:'nearest'}); }catch(e){}
-    }
-  }
-}
-
-function renderStudy(i, autoRead){
+function renderFolders(){
   stopSpeech();
-  studyIndex = Math.max(0, Math.min(i, SECTIONS.length - 1));
-  var s = SECTIONS[studyIndex];
-  var h = '<h1>'+s.title+'</h1>';
-  h += '<div class="study-meta">'+s.folder+(s.page ? ' · PDF page '+s.page : '')+'</div>';
-  if(s.sign){
-    h += '<div class="sign-frame">'+s.sign+(s.caption ? '<div class="sign-cap">'+s.caption+'</div>' : '')+'</div>';
+  studyView = 'folders';
+  topTitle.textContent = 'K53 Study Guide';
+  studyBottomBar.style.display = 'none';
+  var html = '<div class="home-wrap">' +
+    '<div class="home-header">' +
+      '<div class="home-badge">K53</div>' +
+      '<h1>K53 Study Guide</h1>' +
+      '<p>Choose a folder to study. All content comes from your uploaded PDF (pages 1–17).</p>' +
+    '</div><div class="folder-grid">';
+  for(var i=0;i<FOLDERS.length;i++){
+    var f = FOLDERS[i];
+    html += '<button class="folder-card" data-folder="'+f.id+'">' +
+      '<span class="folder-icon">'+f.icon+'</span>' +
+      '<h2>'+f.title+'</h2>' +
+      '<p>'+f.desc+'</p></button>';
   }
-  if(s.diagram){
-    h += '<div class="diagram-frame">'+s.diagram+(s.caption ? '<div class="sign-cap">'+s.caption+'</div>' : '')+'</div>';
-  } else if(!s.sign && s.caption){
-    h += '<p class="sign-cap">'+s.caption+'</p>';
+  html += '</div></div>';
+  studyMainArea.innerHTML = html;
+  var cards = studyMainArea.querySelectorAll('.folder-card');
+  for(var k=0;k<cards.length;k++){
+    cards[k].onclick = function(){ openFolder(this.getAttribute('data-folder')); };
   }
-  h += '<div class="study-body">'+(s.html || '')+'</div>';
-  studyArticle.innerHTML = h;
-  topTitle.textContent = s.title;
-  progressLbl.textContent = (studyIndex + 1) + ' / ' + SECTIONS.length;
-  prevBtn.disabled = studyIndex === 0;
-  nextBtn.disabled = studyIndex === SECTIONS.length - 1;
-  studyScroll.scrollTop = 0;
-  updateAudioUI();
-  highlightTOC();
-  if(autoRead && !muted) setTimeout(speakStudy, 150);
+  studyMainArea.scrollTop = 0;
 }
 
-function jumpToFolder(folder){
-  closeMobileSidebar();
-  for(var i=0;i<SECTIONS.length;i++){
-    if(SECTIONS[i].folder === folder){
-      setMode('study');
-      renderStudy(i, false);
-      studyScroll.scrollTop = 0;
-      return;
-    }
+function openFolder(folderId){
+  stopSpeech();
+  studyView = 'list';
+  activeFolderId = folderId;
+  folderItems = ITEMS.filter(function(it){ return it.folder === folderId; });
+  var folderObj = FOLDERS.filter(function(f){ return f.id === folderId; })[0];
+  topTitle.textContent = folderObj ? folderObj.title : 'Folder';
+  studyBottomBar.style.display = 'none';
+  var html = '<div class="list-wrap">' +
+    '<div class="crumb-row">' +
+      '<button class="crumb-back" id="toFoldersBtn">← All Folders</button>' +
+      '<h2 class="folder-heading">'+(folderObj ? folderObj.icon+' '+folderObj.title : '')+'</h2>' +
+    '</div><div class="item-list">';
+  for(var i=0;i<folderItems.length;i++){
+    var it = folderItems[i];
+    html += '<button class="list-row" data-idx="'+i+'">' +
+      '<div><div class="row-title">'+it.title+'</div>' +
+      (it.sub ? '<div class="row-sub">'+it.sub+'</div>' : '') +
+      '</div><div class="row-arrow">▶</div></button>';
   }
+  html += '</div></div>';
+  studyMainArea.innerHTML = html;
+  $('toFoldersBtn').onclick = renderFolders;
+  var rows = studyMainArea.querySelectorAll('.list-row');
+  for(var k=0;k<rows.length;k++){
+    rows[k].onclick = (function(idx){
+      return function(){ openReader(idx, true); };
+    })(k);
+  }
+  studyMainArea.scrollTop = 0;
+}
+
+function openReader(idx, autoRead){
+  stopSpeech();
+  studyView = 'reader';
+  readerIndex = Math.max(0, Math.min(idx, folderItems.length - 1));
+  var it = folderItems[readerIndex];
+  var folderObj = FOLDERS.filter(function(f){ return f.id === activeFolderId; })[0];
+  topTitle.textContent = it.title;
+
+  studyBottomBar.style.display = 'flex';
+  prevBtn.disabled = readerIndex === 0;
+  nextBtn.disabled = readerIndex === folderItems.length - 1;
+  progressLbl.textContent = (readerIndex + 1) + ' / ' + folderItems.length;
+
+  var html = '<div class="reader-wrap">' +
+    '<div class="reader-head-row">' +
+      '<button class="crumb-back" id="backToListBtn">← '+(folderObj ? folderObj.title : 'List')+'</button>' +
+    '</div>' +
+    '<h1 class="reader-title">'+it.title+'</h1>' +
+    '<div class="reader-meta">'+(folderObj ? folderObj.title : '')+(it.page ? ' · PDF page '+it.page : '')+'</div>';
+  if(it.sign){
+    html += '<div class="sign-card">'+it.sign+(it.caption ? '<div class="sign-caption">'+it.caption+'</div>' : '')+'</div>';
+  }
+  if(it.diagram){
+    html += '<div class="diagram-card">'+it.diagram+(it.caption ? '<div class="sign-caption">'+it.caption+'</div>' : '')+'</div>';
+  } else if(!it.sign && it.caption){
+    html += '<p class="sign-caption">'+it.caption+'</p>';
+  }
+  html += '<div class="reader-body">'+(it.html || '')+'</div></div>';
+  studyMainArea.innerHTML = html;
+  $('backToListBtn').onclick = function(){ openFolder(activeFolderId); };
+  studyMainArea.scrollTop = 0;
+  updateAudioUI();
+  if(autoRead && !muted) setTimeout(speakCurrentReader, 160);
 }
 
 /* =========================================================
@@ -1166,59 +1239,34 @@ function openTestMenu(){
   testBottom.style.display = 'none';
   testState.active = false;
   clearInterval(testState.timer);
-  topTitle.textContent = 'K53 Test Mode';
+  topTitle.textContent = 'Test Mode';
   testScroll.innerHTML =
     '<div class="test-inner">' +
       '<div class="k53-badge">K53</div>' +
       '<div class="q-title">Test Mode</div>' +
-      '<div style="font-size:clamp(15px,1vw + 8px,22px);color:#475569;text-align:center;margin-bottom:8px;">' +
-      'Questions are taken only from the uploaded PDF content: Control Signs (R1.1–R6), Vehicle Controls, and Chapter 1 information.' +
-      '</div>' +
-      '<div class="test-menu-grid">' +
-        '<button class="test-card" id="startAllBtn"><h3>📝 All Questions (' + TEST_QUESTIONS.length + ')</h3><p>All signs, controls and rules questions with explanations.</p></button>' +
-        '<button class="test-card" id="startSignsBtn"><h3>🚸 Road Signs Only</h3><p>R1.1 to R6 and No Parking — each question shows the exact sign.</p></button>' +
-        '<button class="test-card" id="startControlsBtn"><h3>🎛 Vehicle Controls Only</h3><p>Steering, pedals, mirrors, motorcycle, dashboard, heavy vehicle.</p></button>' +
-        '<button class="test-card" id="startRulesBtn"><h3>📋 Rules &amp; Info Only</h3><p>Pass marks, codes, ages, documents, alcohol limit.</p></button>' +
+      '<p style="font-size:clamp(15px,.9vw + 9px,22px);color:#475569;text-align:center;">' +
+      'Questions strictly from your PDF pages 1–17 and screenshots.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;width:100%;max-width:900px;margin-top:16px;">' +
+        '<button class="list-row" id="startAllBtn"><div><div class="row-title">📝 All Questions ('+TEST_QUESTIONS.length+')</div><div class="row-sub">Signs, controls, rules</div></div><div class="row-arrow">▶</div></button>' +
+        '<button class="list-row" id="startSignsBtn"><div><div class="row-title">🚸 Road Signs Only</div><div class="row-sub">R1.1–R6 and No Parking</div></div><div class="row-arrow">▶</div></button>' +
       '</div>' +
     '</div>';
-
   $('startAllBtn').onclick = function(){ startTest(shuffle(TEST_QUESTIONS), 'All Questions'); };
-  $('startSignsBtn').onclick = function(){ startTest(shuffle(TEST_QUESTIONS.filter(function(q){ return q.cat === 'signs'; })), 'Road Signs Test'); };
-  $('startControlsBtn').onclick = function(){ startTest(shuffle(TEST_QUESTIONS.filter(function(q){ return q.cat === 'controls'; })), 'Vehicle Controls Test'); };
-  $('startRulesBtn').onclick = function(){ startTest(shuffle(TEST_QUESTIONS.filter(function(q){ return q.cat === 'rules'; })), 'Rules & Info Test'); };
+  $('startSignsBtn').onclick = function(){ startTest(shuffle(TEST_QUESTIONS.filter(function(q){ return q.sign && q.opts[0].indexOf('park') >= 0 || q.sign === svgStop() || q.sign === svgYield() || q.sign === svgNoEntry() || q.sign === svgOneWay() || q.sign === svgPedDiamond() || q.sign === svgYieldOncoming() || q.sign === svgStopGo() || q.sign === svgStop('3') || q.sign === svgStop('4') || q.sign === svgStopYield() || q.sign === svgYieldPed() || q.sign === svgYieldCircle() || q.sign === svgNoParking(); })), 'Road Signs'); };
 }
 
 function startTest(list, label){
-  if(!list.length){ showToast('No questions in this set.'); return; }
+  if(!list.length){ showToast('No questions.'); return; }
   testState.questions = list;
   testState.index = 0;
   testState.selected = new Array(list.length).fill(-1);
   testState.checked = new Array(list.length).fill(false);
-  testState.seconds = 30 * 60;
   testState.active = true;
   clearInterval(testState.timer);
   topTitle.textContent = label;
   testBottom.style.display = 'flex';
   renderTestQuestion();
-  testState.timer = setInterval(function(){
-    if(!testState.active) return;
-    testState.seconds--;
-    if(testState.seconds <= 0){
-      testState.seconds = 0;
-      clearInterval(testState.timer);
-      finishTest();
-      return;
-    }
-    var tEl = $('timerVal');
-    if(tEl) tEl.textContent = formatTime(testState.seconds);
-  }, 1000);
   if(!muted) setTimeout(speakTestQuestion, 250);
-}
-
-function formatTime(sec){
-  var m = Math.floor(sec / 60);
-  var s = sec % 60;
-  return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
 }
 
 function renderTestQuestion(){
@@ -1228,10 +1276,8 @@ function renderTestQuestion(){
   var h = '<div class="test-inner">';
   h += '<div class="k53-badge">K53</div>';
   h += '<div class="q-title">Question ' + (testState.index + 1) + '</div>';
-  h += '<div class="timer-row">Time Remaining :<b id="timerVal">' + formatTime(testState.seconds) + '</b> &nbsp;·&nbsp; ' + (testState.index + 1) + ' of ' + total + '</div>';
-  if(q.sign){
-    h += '<div class="test-visual">' + q.sign + '</div>';
-  }
+  h += '<div class="timer-row">' + (testState.index + 1) + ' of ' + total + '</div>';
+  if(q.sign){ h += '<div class="test-visual">' + q.sign + '</div>'; }
   h += '<div class="test-qtext">' + q.q + '</div>';
   h += '<div class="test-divider"></div>';
   h += '<div class="options">';
@@ -1243,18 +1289,15 @@ function renderTestQuestion(){
     if(chosen === i) cls += ' selected';
     if(checked){
       if(i === q.ans) cls += ' correct';
-      else if(chosen === i && chosen !== q.ans) cls += ' wrong';
+      else if(chosen === i) cls += ' wrong';
     }
     h += '<div class="'+cls+'" data-opt="'+i+'"><div class="radio"></div><div>' + letters[i] + '. ' + q.opts[i] + '</div></div>';
   }
   h += '</div>';
-  if(checked){
-    h += '<div class="explanation"><strong>Explanation:</strong> ' + q.exp + '</div>';
-  }
+  if(checked) h += '<div class="explanation"><strong>Explanation:</strong> ' + q.exp + '</div>';
   h += '</div>';
   testScroll.innerHTML = h;
   testScroll.scrollTop = 0;
-
   var opts = testScroll.querySelectorAll('.option');
   for(var k=0;k<opts.length;k++){
     opts[k].onclick = (function(idx){
@@ -1265,7 +1308,6 @@ function renderTestQuestion(){
       };
     })(k);
   }
-
   testPrevBtn.disabled = testState.index === 0;
   testNextBtn.textContent = (testState.index === total - 1) ? 'FINISH' : 'NEXT';
   testSubmitBtn.textContent = checked ? 'NEXT QUESTION' : 'CHECK';
@@ -1273,12 +1315,7 @@ function renderTestQuestion(){
 }
 
 function checkCurrent(){
-  var q = testState.questions[testState.index];
-  if(!q) return;
-  if(testState.selected[testState.index] === -1){
-    showToast('Select an answer first.');
-    return;
-  }
+  if(testState.selected[testState.index] === -1){ showToast('Select an answer.'); return; }
   testState.checked[testState.index] = true;
   renderTestQuestion();
 }
@@ -1288,41 +1325,22 @@ function nextTestQuestion(){
     testState.index++;
     renderTestQuestion();
     if(!muted) setTimeout(speakTestQuestion, 200);
-  } else {
-    finishTest();
-  }
+  } else finishTest();
 }
 
 function finishTest(){
-  clearInterval(testState.timer);
   testState.active = false;
   testBottom.style.display = 'none';
-
-  var total = testState.questions.length;
-  var correct = 0;
-  var byCat = {signs:{q:0,c:0}, controls:{q:0,c:0}, rules:{q:0,c:0}};
-  for(var i=0;i<total;i++){
-    var q = testState.questions[i];
-    var ok = testState.selected[i] === q.ans;
-    if(ok) correct++;
-    if(byCat[q.cat]){ byCat[q.cat].q++; if(ok) byCat[q.cat].c++; }
-  }
-
-  var html = '<div class="test-inner"><div class="k53-badge">K53</div><div class="q-title">Test Complete</div>';
-  html += '<div class="score-screen">';
-  html += '<h2>Score: ' + correct + ' / ' + total + ' (' + Math.round((correct/total)*100) + '%)</h2>';
-  if(byCat.signs.q) html += '<p>Road Signs: <b>' + byCat.signs.c + ' / ' + byCat.signs.q + '</b></p>';
-  if(byCat.controls.q) html += '<p>Vehicle Controls: <b>' + byCat.controls.c + ' / ' + byCat.controls.q + '</b></p>';
-  if(byCat.rules.q) html += '<p>Rules &amp; Info: <b>' + byCat.rules.c + ' / ' + byCat.rules.q + '</b></p>';
-  html += '<p><button class="top-btn" style="background:#0b5ed7;color:#fff;border:none;padding:12px 18px;font-size:18px;" id="backToMenuBtn">Back to Test Menu</button></p>';
-  html += '</div></div>';
-  testScroll.innerHTML = html;
-  testScroll.scrollTop = 0;
+  var total = testState.questions.length, correct = 0;
+  for(var i=0;i<total;i++) if(testState.selected[i] === testState.questions[i].ans) correct++;
+  testScroll.innerHTML = '<div class="test-inner"><div class="k53-badge">K53</div><div class="q-title">Test Complete</div>' +
+    '<div class="score-screen"><h2>Score: '+correct+' / '+total+'</h2>' +
+    '<p><button class="crumb-back" id="backToMenuBtn">Back to Test Menu</button></p></div></div>';
   $('backToMenuBtn').onclick = openTestMenu;
 }
 
 /* =========================================================
-   MODE SWITCHING & EVENTS
+   MODE SWITCH & EVENTS
    ========================================================= */
 function setMode(newMode){
   mode = newMode;
@@ -1330,27 +1348,17 @@ function setMode(newMode){
   if(mode === 'study'){
     modeStudyBtn.classList.add('active');
     modeTestBtn.classList.remove('active');
-    studyPane.style.display = 'flex';
-    testPane.style.display = 'none';
-    renderStudy(studyIndex, false);
+    studyScreen.style.display = 'flex';
+    testScreen.style.display = 'none';
+    if(studyView === 'folders') renderFolders();
+    else if(studyView === 'list') openFolder(activeFolderId);
+    else openReader(readerIndex, false);
   } else {
     modeTestBtn.classList.add('active');
     modeStudyBtn.classList.remove('active');
-    studyPane.style.display = 'none';
-    testPane.style.display = 'flex';
+    studyScreen.style.display = 'none';
+    testScreen.style.display = 'flex';
     openTestMenu();
-  }
-}
-
-function closeMobileSidebar(){
-  app.classList.remove('side-mobile-open');
-}
-
-function toggleSidebar(){
-  if(window.innerWidth <= 860){
-    app.classList.toggle('side-mobile-open');
-  } else {
-    app.classList.toggle('side-hidden');
   }
 }
 
@@ -1365,80 +1373,56 @@ function toggleFullscreen(){
   }
 }
 
+homeBtn.onclick = function(){ setMode('study'); renderFolders(); };
 modeStudyBtn.onclick = function(){ setMode('study'); };
 modeTestBtn.onclick = function(){ setMode('test'); };
-sideBtn.onclick = toggleSidebar;
 muteBtn.onclick = toggleMute;
 fsBtn.onclick = toggleFullscreen;
-folderSignsBtn.onclick = function(){ jumpToFolder('Road Signs'); };
-folderControlsBtn.onclick = function(){ jumpToFolder('Vehicle Controls'); };
-folderRulesBtn.onclick = function(){ jumpToFolder('Rules & General Info'); };
-
 speedSel.onchange = function(){
   rate = parseFloat(this.value) || 1;
-  if(mode === 'study' && speaking && !paused && !muted) speakStudy();
+  if(mode === 'study' && studyView === 'reader' && speaking && !paused && !muted) speakCurrentReader();
 };
 
-prevBtn.onclick = function(){ if(studyIndex > 0) renderStudy(studyIndex - 1, true); };
-nextBtn.onclick = function(){ if(studyIndex < SECTIONS.length - 1) renderStudy(studyIndex + 1, true); };
+listBackBtn.onclick = function(){ openFolder(activeFolderId); };
+prevBtn.onclick = function(){ if(readerIndex > 0) openReader(readerIndex - 1, true); };
+nextBtn.onclick = function(){ if(readerIndex < folderItems.length - 1) openReader(readerIndex + 1, true); };
 readBtn.onclick = function(){
   if(muted) return;
   if(speaking && !paused){
     try{ window.speechSynthesis.pause(); }catch(e){}
-    paused = true;
-    updateAudioUI();
+    paused = true; updateAudioUI();
   } else if(paused){
     try{ window.speechSynthesis.resume(); }catch(e){}
-    paused = false;
-    updateAudioUI();
-  } else {
-    speakStudy();
-  }
+    paused = false; updateAudioUI();
+  } else speakCurrentReader();
 };
 
-testPrevBtn.onclick = function(){
-  if(testState.index > 0){
-    testState.index--;
-    renderTestQuestion();
-    if(!muted) setTimeout(speakTestQuestion, 200);
-  }
-};
+testPrevBtn.onclick = function(){ if(testState.index > 0){ testState.index--; renderTestQuestion(); } };
 testNextBtn.onclick = function(){ nextTestQuestion(); };
 testSubmitBtn.onclick = function(){
-  var q = testState.questions[testState.index];
-  if(!q) return;
-  if(testState.checked[testState.index]){
-    nextTestQuestion();
-  } else {
-    checkCurrent();
-  }
+  if(testState.checked[testState.index]) nextTestQuestion();
+  else checkCurrent();
 };
 
 document.addEventListener('keydown', function(e){
   var k = e.key;
-  if(mode === 'study'){
+  if(mode === 'study' && studyView === 'reader'){
     if(k === 'ArrowRight' || k === 'PageDown'){ e.preventDefault(); nextBtn.click(); }
     else if(k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); prevBtn.click(); }
-    else if(k === 'ArrowDown'){ e.preventDefault(); studyScroll.scrollBy(0, Math.max(120, window.innerHeight * 0.65)); }
-    else if(k === 'ArrowUp'){ e.preventDefault(); studyScroll.scrollBy(0, -Math.max(120, window.innerHeight * 0.65)); }
     else if(k === 'Enter' || k === ' '){ e.preventDefault(); readBtn.click(); }
-  } else {
+  } else if(mode === 'test'){
     if(k === 'ArrowRight'){ e.preventDefault(); testNextBtn.click(); }
     else if(k === 'ArrowLeft'){ e.preventDefault(); testPrevBtn.click(); }
-    else if(k === 'ArrowDown'){ e.preventDefault(); testScroll.scrollBy(0, Math.max(120, window.innerHeight * 0.65)); }
-    else if(k === 'ArrowUp'){ e.preventDefault(); testScroll.scrollBy(0, -Math.max(120, window.innerHeight * 0.65)); }
     else if(k === 'Enter'){ e.preventDefault(); testSubmitBtn.click(); }
   }
-  if(k.toLowerCase() === 'm'){ toggleMute(); }
-  if(k.toLowerCase() === 'c'){ toggleSidebar(); }
-  if(k.toLowerCase() === 'f'){ toggleFullscreen(); }
+  if(k.toLowerCase() === 'm') toggleMute();
+  if(k.toLowerCase() === 'f') toggleFullscreen();
 });
 
 /* INIT */
-buildTOC();
 updateAudioUI();
 setMode('study');
-renderStudy(0, false);
+renderFolders();
 
 })();
 </script>
