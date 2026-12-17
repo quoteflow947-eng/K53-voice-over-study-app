@@ -1,0 +1,17 @@
+{
+  "name": "K53 Study South Africa",
+  "short_name": "K53 Study",
+  "description": "Complete K53 Learner's Licence Study Guide with Read-Aloud Audio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#0b85e6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%231e9bf0'/%3E%3Ctext x='96' y='118' text-anchor='middle' fill='white' font-size='72' font-family='Arial'%3EK53%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
