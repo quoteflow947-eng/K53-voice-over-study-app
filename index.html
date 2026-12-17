@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b85e6" />
+  <meta name="description" content="Complete K53 South Africa Learner's Licence Study Guide with Read-Aloud Audio" />
+  <title>K53 Study — South Africa Learner's Licence</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --top-blue: #0b85e6;
+      --badge-blue: #1e9bf0;
+      --btn-blue: #0668b3;
+      --bg: #f7f8fa;
+      --text: #111111;
+      --muted: #4a5568;
+      --line: #7c8798;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: #cfd8e3;
+      font-family: Roboto, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      overscroll-behavior: none;
+    }
+    .phone-shell {
+      max-width: 500px; height: 100dvh; margin: 0 auto;
+      background: var(--bg); display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      box-shadow: 0 0 24px rgba(0,0,0,0.16);
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--top-blue); color: #fff; height: 58px;
+      display: flex; align-items: center; padding: 0 8px;
+      flex-shrink: 0; gap: 4px; z-index: 5;
+    }
+    .back-btn, .mute-btn {
+      background: transparent; border: none; color: #fff;
+      height: 42px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-family: inherit;
+    }
+    .back-btn { font-size: 26px; width: 42px; padding: 0; }
+    .title {
+      flex: 1; font-size: 20px; font-weight: 500; margin-left: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mute-btn {
+      border: 1px solid rgba(255,255,255,0.65);
+      font-weight: 700; font-size: 13px; min-width: 92px;
+      padding: 0 8px; background: rgba(0,0,0,0.14);
+    }
+    .mute-btn.muted {
+      background: #b91c1c; border-color: #fecaca;
+    }
+
+    .progress-bar-thin {
+      height: 4px; background: #dbeafe; width: 100%; flex-shrink: 0;
+    }
+    .progress-fill {
+      height: 100%; background: var(--top-blue); width: 0%;
+      transition: width 0.18s ease;
+    }
+
+    /* MAIN SCROLL */
+    .screen-content {
+      flex: 1; overflow-y: auto; padding: 14px 12px 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .badge-wrap { text-align: center; margin-bottom: 6px; }
+    .k53-badge {
+      width: 96px; height: 96px; background: var(--badge-blue); color: #fff;
+      font-size: 46px; font-weight: 400; display: inline-flex;
+      align-items: center; justify-content: center; letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .item-title {
+      font-size: 20px; font-weight: 700; margin: 4px 6px 2px;
+      color: #111; line-height: 1.25;
+    }
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 15px; color: #222; padding: 4px 2px 10px; gap: 8px;
+    }
+    .meta-left {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .meta-right {
+      font-size: 12.5px; color: #1e3a5f; background: #e3effa;
+      padding: 3px 8px; border-radius: 12px; white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* VISUAL BOX */
+    .visual-box {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 6px;
+      min-height: 190px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 12px; margin-bottom: 12px; text-align: center;
+    }
+    .visual-box svg {
+      max-width: 100%; height: auto; max-height: 245px;
+      display: block;
+    }
+    .visual-caption {
+      margin-top: 8px; font-size: 12.5px; color: #555; font-style: italic;
+      line-height: 1.3;
+    }
+
+    .divider {
+      height: 1.5px; background: var(--line); margin: 6px 0 12px;
+    }
+
+    /* STUDY TEXT */
+    .study-body {
+      font-size: 17.5px; line-height: 1.48; color: #111;
+      padding: 0 2px 16px; word-wrap: break-word;
+    }
+    .study-body p { margin: 0 0 12px; }
+    .study-body h3 {
+      font-size: 18px; margin: 16px 0 6px; color: #0b5ed7;
+    }
+    .study-body ul, .study-body ol {
+      margin: 0 0 12px 20px; padding: 0;
+    }
+    .study-body li { margin-bottom: 7px; }
+    .note-box {
+      background: #fff8e1; border-left: 4px solid #d97706;
+      padding: 10px 12px; margin: 10px 0 14px; font-size: 16px;
+    }
+    .important-box {
+      background: #fee2e2; border-left: 4px solid #dc2626;
+      padding: 10px 12px; margin: 10px 0 14px; font-size: 16px;
+    }
+    table.study-table {
+      width: 100%; border-collapse: collapse; margin: 8px 0 16px;
+      font-size: 14.5px; background: #fff;
+    }
+    table.study-table th, table.study-table td {
+      border: 1px solid #cbd5e1; padding: 8px 9px;
+      text-align: left; vertical-align: top; line-height: 1.38;
+    }
+    table.study-table th { background: #e6f0fa; font-weight: 700; }
+
+    /* AUDIO STRIP */
+    .audio-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; background: #e8f2fc; border-top: 1px solid #c3dcf4;
+      padding: 7px 10px; flex-shrink: 0;
+    }
+    .audio-btn {
+      border: none; background: #0b85e6; color: #fff; border-radius: 8px;
+      padding: 8px 11px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center;
+      gap: 4px; font-family: inherit;
+    }
+    .audio-btn.secondary { background: #475569; }
+    .audio-btn:disabled { opacity: 0.45; cursor: default; }
+    .speed-select {
+      border: 1px solid #94a3b8; border-radius: 8px; padding: 6px;
+      font-size: 13px; background: #fff; color: #111;
+      font-weight: 700; font-family: inherit;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      display: flex; gap: 8px; padding: 8px 6px 12px;
+      background: var(--bg); flex-shrink: 0;
+    }
+    .nav-btn {
+      flex: 1; background: var(--btn-blue); color: #fff; border: none;
+      border-radius: 24px; height: 48px; font-size: 15px; font-weight: 700;
+      letter-spacing: 0.4px; cursor: pointer; text-transform: uppercase;
+      font-family: inherit;
+    }
+    .nav-btn:active { transform: scale(0.985); }
+    .nav-btn:disabled { background: #9fb3c8; cursor: default; }
+
+    /* CHAPTER DRAWER */
+    .drawer-backdrop {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.45);
+      display: none; z-index: 20;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 82%;
+      max-width: 340px; background: #fff; z-index: 21;
+      transform: translateX(-105%); transition: transform 0.2s ease;
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      background: var(--top-blue); color: #fff; padding: 14px;
+      font-size: 18px; font-weight: 700; display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    .drawer-list {
+      flex: 1; overflow-y: auto; padding: 6px 0;
+    }
+    .drawer-group {
+      padding: 8px 14px 4px; font-size: 12px; font-weight: 800;
+      color: #0b5ed7; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .drawer-item {
+      width: 100%; text-align: left; border: none; background: transparent;
+      padding: 9px 14px; font-size: 14px; color: #111; cursor: pointer;
+      border-bottom: 1px solid #eef2f7; font-family: inherit;
+    }
+    .drawer-item.active { background: #e0f0ff; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="top-bar">
+      <button class="back-btn" id="backBtn" title="Chapters">←</button>
+      <div class="title">K53 Study</div>
+      <button class="mute-btn" id="muteBtn" title="Toggle Sound">🔊 ON</button>
+    </header>
+
+    <div class="progress-bar-thin">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="drawer">
+      <div class="drawer-head">
+        <span>Chapters</span>
+        <button id="closeDrawer" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">✕</button>
+      </div>
+      <div class="drawer-list" id="drawerList"></div>
+    </aside>
+
+    <main class="screen-content" id="screenContent">
+      <div class="badge-wrap">
+        <div class="k53-badge">K53</div>
+        <div class="item-title" id="itemTitle">Loading...</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-left" id="metaLeft">Section</div>
+        <div class="meta-right" id="metaRight">Page 1</div>
+      </div>
+      <div class="visual-box" id="visualBox"></div>
+      <div class="divider"></div>
+      <section class="study-body" id="studyBody"></section>
+    </main>
+
+    <div class="audio-strip">
+      <button class="audio-btn" id="playPauseBtn">▶ Read Aloud</button>
+      <button class="audio-btn secondary" id="replayBtn">↺ Replay</button>
+      <select class="speed-select" id="speedSelect" title="Voice Speed">
+        <option value="0.8">0.8x</option>
+        <option value="0.95" selected>1.0x</option>
+        <option value="1.2">1.2x</option>
+        <option value="1.45">1.5x</option>
+      </select>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn" id="prevBtn">PREVIOUS</button>
+      <button class="nav-btn" id="nextBtn">NEXT</button>
+    </nav>
+  </div>
+
+  <script>
+    /*************************************************************
+     K53 SVG VISUALS
+     *************************************************************/
+    const SVG = {
+      dashboard: `
+        <svg viewBox="0 0 430 230" xmlns="http://www.w3.org/2000/svg">
+          <rect width="430" height="230" fill="#fff"/>
+          <path d="M32,25 Q215,7 398,25 L408,116 L22,116 Z" fill="none" stroke="#4b5563" stroke-width="2.5"/>
+          <rect x="190" y="10" width="50" height="11" rx="5" fill="#eee" stroke="#333" stroke-width="2"/>
+          <circle cx="218" cy="33" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="218" y="37" text-anchor="middle" font-size="12" font-weight="bold">1</text>
+
+          <rect x="6" y="74" width="14" height="38" rx="4" fill="#eee" stroke="#333" stroke-width="2"/>
+          <rect x="410" y="74" width="14" height="38" rx="4" fill="#eee" stroke="#333" stroke-width="2"/>
+          <circle cx="414" cy="61" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="414" y="65" text-anchor="middle" font-size="12" font-weight="bold">3</text>
+
+          <rect x="24" y="116" width="382" height="84" rx="8" fill="#2d3748" stroke="#111" stroke-width="2"/>
+          <rect x="40" y="132" width="84" height="48" rx="4" fill="#1a202c" stroke="#718096"/>
+          <circle cx="126" cy="118" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="126" y="122" text-anchor="middle" font-size="12" font-weight="bold">2</text>
+
+          <rect x="238" y="126" width="74" height="36" rx="4" fill="#cbd5e1" stroke="#334155"/>
+          <circle cx="258" cy="144" r="11" fill="#334155" stroke="#fff"/>
+          <circle cx="292" cy="144" r="10" fill="#334155" stroke="#fff"/>
+          <circle cx="236" cy="184" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="236" y="188" text-anchor="middle" font-size="11" font-weight="bold">11</text>
+
+          <circle cx="326" cy="134" r="49" fill="none" stroke="#111" stroke-width="8"/>
+          <line x1="278" y1="134" x2="374" y2="134" stroke="#111" stroke-width="6"/>
+          <circle cx="368" cy="150" r="12" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="368" y="154" text-anchor="middle" font-size="12" font-weight="bold">4</text>
+          <circle cx="400" cy="162" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="400" y="166" text-anchor="middle" font-size="12" font-weight="bold">5</text>
+
+          <rect x="174" y="134" width="48" height="66" fill="#1a202c" stroke="#718096"/>
+          <line x1="198" y1="150" x2="198" y2="196" stroke="#111" stroke-width="6"/>
+          <circle cx="198" cy="201" r="12" fill="#111"/>
+          <circle cx="218" cy="164" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="218" y="168" text-anchor="middle" font-size="12" font-weight="bold">6</text>
+          <path d="M190,214 L208,214 L202,199" stroke="#111" stroke-width="5" fill="none"/>
+          <circle cx="198" cy="224" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="198" y="228" text-anchor="middle" font-size="12" font-weight="bold">7</text>
+
+          <line x1="244" y1="200" x2="234" y2="226" stroke="#111" stroke-width="4"/>
+          <circle cx="232" cy="204" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="232" y="208" text-anchor="middle" font-size="11" font-weight="bold">8</text>
+
+          <line x1="270" y1="200" x2="270" y2="226" stroke="#111" stroke-width="4"/>
+          <circle cx="270" cy="204" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="270" y="208" text-anchor="middle" font-size="11" font-weight="bold">9</text>
+
+          <line x1="296" y1="200" x2="304" y2="226" stroke="#111" stroke-width="4"/>
+          <circle cx="304" cy="204" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+          <text x="304" y="208" text-anchor="middle" font-size="11" font-weight="bold">10</text>
+        </svg>`,
+      stop: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="68,14 152,14 206,68 206,152 152,206 68,206 14,152 14,68" fill="#e11d48" stroke="#fff" stroke-width="6"/>
+          <text x="110" y="124" text-anchor="middle" fill="#fff" font-family="Arial" font-size="44" font-weight="900">STOP</text>
+        </svg>`,
+      yield: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="14,26 206,26 110,196" fill="#e11d48" stroke="#fff" stroke-width="6"/>
+          <polygon points="40,42 180,42 110,168" fill="#fff"/>
+        </svg>`,
+      noEntry: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="92" fill="#e11d48" stroke="#fff" stroke-width="5"/>
+          <rect x="38" y="86" width="144" height="48" rx="4" fill="#fff"/>
+        </svg>`,
+      noParking: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="92" fill="#fff" stroke="#e11d48" stroke-width="20"/>
+          <line x1="46" y1="46" x2="174" y2="174" stroke="#e11d48" stroke-width="20"/>
+          <text x="104" y="142" text-anchor="middle" font-family="Arial" font-size="118" font-weight="900" fill="#1f2937">P</text>
+        </svg>`,
+      noStopping: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="92" fill="#1d4ed8" stroke="#e11d48" stroke-width="18"/>
+          <line x1="46" y1="46" x2="174" y2="174" stroke="#e11d48" stroke-width="18"/>
+          <line x1="174" y1="46" x2="46" y2="174" stroke="#e11d48" stroke-width="18"/>
+        </svg>`,
+      noOvertaking: `
+        <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#fff" stroke="#e11d48" stroke-width="10" rx="6"/>
+          <circle cx="80" cy="95" r="22" fill="#111"/>
+          <rect x="58" y="58" width="44" height="28" rx="4" fill="#111"/>
+          <rect x="122" y="82" width="78" height="26" rx="5" fill="#e11d48"/>
+          <circle cx="80" cy="95" r="10" fill="#fff"/>
+        </svg>`,
+      oneWay: `
+        <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="20" width="240" height="80" rx="8" fill="#1d4ed8" stroke="#fff" stroke-width="4"/>
+          <path d="M45,60 L170,60 M140,34 L180,60 L140,86" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="195" y="67" fill="#fff" font-size="22" font-weight="700" font-family="Arial">1 WAY</text>
+        </svg>`,
+      pedestrianPriority: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 208,110 110,208 12,110" fill="#e11d48" stroke="#fff" stroke-width="6"/>
+          <circle cx="110" cy="58" r="18" fill="#fff"/>
+          <path d="M110,78 L110,136 M84,104 L136,96 M110,136 L84,178 M110,136 L140,176" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+        </svg>`,
+      warningTriangle: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+        </svg>`,
+      bendRight: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <path d="M88,156 L88,112 Q88,84 120,84 L146,84" fill="none" stroke="#111" stroke-width="12"/>
+          <polygon points="136,64 172,84 136,104" fill="#111"/>
+        </svg>`,
+      bendLeft: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <path d="M132,156 L132,112 Q132,84 100,84 L74,84" fill="none" stroke="#111" stroke-width="12"/>
+          <polygon points="84,64 48,84 84,104" fill="#111"/>
+        </svg>`,
+      crossRoad: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <line x1="110" y1="82" x2="110" y2="156" stroke="#111" stroke-width="14"/>
+          <line x1="68" y1="118" x2="152" y2="118" stroke="#111" stroke-width="14"/>
+        </svg>`,
+      trafficSignalAhead: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <rect x="95" y="74" width="30" height="72" rx="6" fill="#111"/>
+          <circle cx="110" cy="88" r="7" fill="#ef4444"/>
+          <circle cx="110" cy="110" r="7" fill="#f59e0b"/>
+          <circle cx="110" cy="132" r="7" fill="#22c55e"/>
+        </svg>`,
+      pedestrianCrossing: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <circle cx="110" cy="76" r="10" fill="#111"/>
+          <path d="M110,90 L110,124 M92,104 L128,104 M110,124 L96,152 M110,124 L126,152" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+        </svg>`,
+      children: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <circle cx="86" cy="92" r="9" fill="#111"/>
+          <path d="M86,104 L86,136 M86,136 L76,158 M86,136 L96,158 M74,116 L98,116" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="134" cy="98" r="9" fill="#111"/>
+          <path d="M134,110 L134,140 M134,140 L124,160 M134,140 L144,160 M122,122 L146,122" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+        </svg>`,
+      roadworks: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <circle cx="92" cy="88" r="10" fill="#111"/>
+          <path d="M92,100 L92,132 M92,132 L80,158 M92,132 L104,158 M74,118 L116,100" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+          <line x1="116" y1="158" x2="146" y2="100" stroke="#111" stroke-width="6"/>
+          <polygon points="138,94 162,104 144,116" fill="#111"/>
+        </svg>`,
+      roadNarrows: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <line x1="72" y1="156" x2="88" y2="78" stroke="#111" stroke-width="10"/>
+          <line x1="148" y1="156" x2="132" y2="78" stroke="#111" stroke-width="10"/>
+        </svg>`,
+      slippery: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <rect x="76" y="94" width="68" height="26" rx="6" fill="#111"/>
+          <circle cx="90" cy="126" r="10" fill="#111"/>
+          <circle cx="130" cy="126" r="10" fill="#111"/>
+          <path d="M68,142 Q88,132 108,142 T148,142" fill="none" stroke="#111" stroke-width="6"/>
+        </svg>`,
+      trafficCircle: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <circle cx="110" cy="124" r="22" fill="none" stroke="#111" stroke-width="9"/>
+          <polygon points="136,116 160,126 136,138" fill="#111"/>
+          <polygon points="84,116 60,126 84,138" fill="#111"/>
+        </svg>`,
+      unevenRoad: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <path d="M62,150 Q80,110 98,150 T134,150 T162,150" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+        </svg>`,
+      steepDescent: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <polygon points="64,72 152,138 64,138" fill="#111"/>
+          <text x="102" y="126" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">10%</text>
+        </svg>`,
+      wildAnimals: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,12 206,182 14,182" fill="#fff" stroke="#e11d48" stroke-width="18" stroke-linejoin="round"/>
+          <path d="M74,132 L88,104 L106,112 L128,96 L146,108 L142,132 Z" fill="#111"/>
+          <line x1="86" y1="132" x2="82" y2="154" stroke="#111" stroke-width="8"/>
+          <line x1="132" y1="132" x2="136" y2="154" stroke="#111" stroke-width="8"/>
+        </svg>`,
+      parkingInfo: `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="18" width="180" height="164" rx="12" fill="#1d4ed8" stroke="#fff" stroke-width="5"/>
+          <text x="110" y="138" text-anchor="middle" fill="#fff" font-size="118" font-family="Arial" font-weight="900">P</text>
+        </svg>`,
+      freeway: `
+        <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="18" width="264" height="114" rx="10" fill="#15803d" stroke="#fff" stroke-width="5"/>
+          <text x="140" y="68" text-anchor="middle" fill="#fff" font-size="24" font-weight="800" font-family="Arial">FREEWAY</text>
+          <path d="M76,110 L140,72 L204,110" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+          <text x="140" y="126" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">N1 / N2 / N3</text>
+        </svg>`,
+      tourism: `
+        <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="18" width="264" height="114" rx="10" fill="#7c2d12" stroke="#fff" stroke-width="5"/>
+          <text x="140" y="68" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="Arial">TOURISM</text>
+          <text x="140" y="104" text-anchor="middle" fill="#fde68a" font-size="16" font-weight="700">Brown Sign • Attractions</text>
+        </svg>`,
+      heavyAir: `
+        <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="300" height="120" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+          <circle cx="78" cy="70" r="42" fill="#fff" stroke="#0f172a" stroke-width="8"/>
+          <line x1="78" y1="70" x2="100" y2="44" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="78" cy="70" r="6" fill="#111"/>
+          <text x="205" y="58" text-anchor="middle" fill="#0f172a" font-size="20" font-weight="800">SAFE RANGE</text>
+          <text x="205" y="88" text-anchor="middle" fill="#0b5ed7" font-size="17" font-weight="700">690–830 kPa</text>
+          <text x="205" y="112" text-anchor="middle" fill="#475569" font-size="15">(100–120 psi)</text>
+        </svg>`,
+      alcoholBadge: `
+        <svg viewBox="0 0 340 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="324" height="124" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="4"/>
+          <text x="170" y="56" text-anchor="middle" fill="#1e3a8a" font-family="Arial" font-size="25" font-weight="800">ALCOHOL LIMIT</text>
+          <text x="170" y="96" text-anchor="middle" fill="#dc2626" font-family="Arial" font-size="22" font-weight="900">0,05 g / 100 ml blood</text>
+        </svg>`,
+      speedBadge: (limit) => `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="92" fill="#fff" stroke="#e11d48" stroke-width="18"/>
+          <text x="110" y="132" text-anchor="middle" fill="#111" font-family="Arial" font-size="78" font-weight="900">${limit}</text>
+        </svg>`,
+      keepLeft: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="92" fill="#1d4ed8" stroke="#fff" stroke-width="6"/>
+          <path d="M140,68 L84,136 M84,136 L124,136 M84,136 L84,96" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+      proceedRight: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="92" fill="#1d4ed8" stroke="#fff" stroke-width="6"/>
+          <path d="M80,140 L140,80 M140,80 L100,80 M140,80 L140,120" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+      stop3: `
+        <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="86,12 154,12 184,42 184,102 154,132 86,132 56,102 56,42" fill="#e11d48" stroke="#fff" stroke-width="5"/>
+          <text x="120" y="80" text-anchor="middle" fill="#fff" font-size="34" font-weight="900">STOP</text>
+          <rect x="104" y="142" width="32" height="32" fill="#e11d48" stroke="#fff" stroke-width="3"/>
+          <text x="120" y="165" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">3</text>
+          <text x="246" y="88" text-anchor="middle" fill="#334155" font-size="18" font-weight="800">3-WAY STOP</text>
+          <text x="246" y="116" text-anchor="middle" fill="#475569" font-size="14">First to stop moves first</text>
+        </svg>`,
+      stop4: `
+        <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="86,12 154,12 184,42 184,102 154,132 86,132 56,102 56,42" fill="#e11d48" stroke="#fff" stroke-width="5"/>
+          <text x="120" y="80" text-anchor="middle" fill="#fff" font-size="34" font-weight="900">STOP</text>
+          <rect x="104" y="142" width="32" height="32" fill="#e11d48" stroke="#fff" stroke-width="3"/>
+          <text x="120" y="165" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">4</text>
+          <text x="246" y="88" text-anchor="middle" fill="#334155" font-size="18" font-weight="800">4-WAY STOP</text>
+          <text x="246" y="116" text-anchor="middle" fill="#475569" font-size="14">First to stop moves first</text>
+        </svg>`,
+      stopGo: `
+        <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="18" width="120" height="84" rx="8" fill="#dc2626" stroke="#fff" stroke-width="4"/>
+          <text x="80" y="70" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">STOP</text>
+          <rect x="160" y="18" width="120" height="84" rx="8" fill="#16a34a" stroke="#fff" stroke-width="4"/>
+          <text x="220" y="70" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">GO</text>
+        </svg>`,
+      yieldCircle: `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="14,24 206,24 110,196" fill="#e11d48" stroke="#fff" stroke-width="6"/>
+          <polygon points="40,40 180,40 110,168" fill="#fff"/>
+          <path d="M110,68 A32,32 0 1,1 86,100" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+          <polygon points="74,96 98,96 86,118" fill="#111"/>
+        </svg>`,
+      handSignalBadge: `
+        <svg viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="280" height="120" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="3"/>
+          <text x="150" y="58" text-anchor="middle" fill="#0c4a6e" font-size="22" font-weight="800">TRAFFIC OFFICER SIGNALS</text>
+          <text x="150" y="90" text-anchor="middle" fill="#0369a1" font-size="16">Arm raised = STOP • Extended = GO</text>
+        </svg>`
+    };
+
+    /*************************************************************
+     COMPLETE K53 STUDY CONTENT
+     Pages 1–17 verbatim + full Chapters 3–10
+     *************************************************************/
+    const STUDY_ITEMS = [
+      // CHAPTER 1
+      {
+        chapter: "Chapter 1: Introduction to the K53 Test",
+        title: "What Is the K53 Learner's Licence Test?",
+        meta: "Page 5 • Ch 1",
+        visual: SVG.dashboard,
+        caption: "K53 is a defensive driving methodology and theory test standard in South Africa.",
+        narration: "Before you can drive on South African public roads, you must first obtain a learner's licence by passing a theory test at a Driving Licence Testing Centre, D L T C. The test is based on the K 53 standard, which has been validated over many years in many countries and is considered excellent for evaluating a driver's knowledge and ability. A learner's licence is valid for 18 months from the date of issue. During this time, you may drive on public roads, including freeways, but only under the supervision of a person who holds a valid driving licence for the same class of vehicle. This supervisor must be seated next to you, or directly behind you if they cannot sit next to you. The K 53 system is not just a test. It is a defensive driving methodology.",
+        html: `
+          <p>Before you can drive on South African public roads, you must first obtain a learner's licence by passing a theory test at a <strong>Driving Licence Testing Centre (DLTC)</strong>.</p>
+          <p>The test is based on the <strong>K53 standard</strong>, validated over many years in many countries and considered excellent for evaluating a driver's knowledge and ability.</p>
+          <p>A learner's licence is valid for <strong>18 months</strong> from the date of issue. During this time, you may drive on public roads, including freeways, but only under the supervision of a person who holds a valid driving licence for the same class of vehicle. This supervisor must be seated next to you (or directly behind if they cannot sit next to you).</p>
+          <p>The K53 system is not just a test — it is a <strong>defensive driving methodology</strong>.</p>
+        `
+      },
+      {
+        chapter: "Chapter 1: Introduction to the K53 Test",
+        title: "The 5 Elements of K53 Defensive Driving",
+        meta: "Page 5 • Ch 1",
+        visual: `
+          <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="24" width="60" height="94" rx="8" fill="#0b85e6"/>
+            <rect x="78" y="24" width="60" height="94" rx="8" fill="#1e9bf0"/>
+            <rect x="150" y="24" width="60" height="94" rx="8" fill="#38bdf8"/>
+            <rect x="222" y="24" width="60" height="94" rx="8" fill="#0284c7"/>
+            <rect x="294" y="24" width="60" height="94" rx="8" fill="#075985"/>
+            <text x="36" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">SEARCH</text>
+            <text x="108" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">IDENTIFY</text>
+            <text x="180" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">PREDICT</text>
+            <text x="252" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">DECIDE</text>
+            <text x="324" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">EXECUTE</text>
+          </svg>`,
+        caption: "Search → Identify → Predict → Decide → Execute.",
+        narration: "The basic elements are: 1 Search: Keep a constant lookout in all directions for possible hazards. 2 Identify: Classify the type of hazard and how it may affect your speed or direction. 3 Predict: Determine the dangers associated with the hazard. 4 Decide: Choose a reaction that ensures the safety of all road users. 5 Execute: Perform the decided action in a calm, controlled and decisive manner.",
+        html: `
+          <ol>
+            <li><strong>Search:</strong> Keep a constant lookout in all directions for possible hazards.</li>
+            <li><strong>Identify:</strong> Classify the type of hazard and how it may affect your speed or direction.</li>
+            <li><strong>Predict:</strong> Determine the dangers associated with the hazard.</li>
+            <li><strong>Decide:</strong> Choose a reaction that ensures the safety of all road users.</li>
+            <li><strong>Execute:</strong> Perform the decided action in a calm, controlled and decisive manner.</li>
+          </ol>
+        `
+      },
+      {
+        chapter: "Chapter 1: Introduction to the K53 Test",
+        title: "Test Structure and Pass Marks",
+        meta: "Page 5 • Ch 1",
+        visual: `
+          <svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="10" width="316" height="110" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+            <text x="170" y="45" text-anchor="middle" fill="#0c4a6e" font-size="18" font-weight="800">64 Multiple-Choice Questions</text>
+            <text x="170" y="74" text-anchor="middle" fill="#0369a1" font-size="16" font-weight="700">Pass Mark: 51 Correct (~80%)</text>
+            <text x="170" y="100" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="700">Must pass each section individually!</text>
+          </svg>`,
+        caption: "Theory test: 64 questions, 51 correct to pass overall.",
+        narration: "The learner's licence theory test is a multiple choice test consisting of 64 questions spread across three sections. At some testing centres you complete this test on a computer; at others it is a pen and paper test. Rules of the Road: 28 questions, pass mark 22 correct, 79 percent. Road Signs, Signals and Markings: 28 questions, pass mark 23 correct, 82 percent. Vehicle Controls: 8 questions, pass mark 6 correct, 75 percent. Total: 64 questions, 51 correct, approximately 80 percent. Important: You must pass each section individually. Even if your total score is high, failing any single section means you fail the entire test.",
+        html: `
+          <p>The learner's licence theory test is a multiple-choice test of <strong>64 questions</strong> across three sections (computer or pen-and-paper).</p>
+          <table class="study-table">
+            <tr><th>Section</th><th>Questions</th><th>Pass Mark</th><th>Pass %</th></tr>
+            <tr><td>Rules of the Road</td><td>28</td><td>22 correct</td><td>79%</td></tr>
+            <tr><td>Road Signs, Signals &amp; Markings</td><td>28</td><td>23 correct</td><td>82%</td></tr>
+            <tr><td>Vehicle Controls</td><td>8</td><td>6 correct</td><td>75%</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>64</strong></td><td><strong>51 correct</strong></td><td><strong>~80%</strong></td></tr>
+          </table>
+          <div class="important-box"><strong>Important:</strong> You must pass each section individually. Even if your total score is high, failing any single section means you fail the entire test.</div>
+        `
+      },
+      {
+        chapter: "Chapter 1: Introduction to the K53 Test",
+        title: "Which Learner's Licence Code Does the Test Cover?",
+        meta: "Page 6 • Ch 1",
+        visual: `
+          <svg viewBox="0 0 340 125" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="16" width="98" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="59" y="50" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="800">Code 1</text>
+            <text x="59" y="76" text-anchor="middle" fill="#1e40af" font-size="13">Motorcycles</text>
+            <rect x="121" y="16" width="98" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="170" y="50" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="800">Code 2</text>
+            <text x="170" y="76" text-anchor="middle" fill="#1e40af" font-size="13">Light Vehicles</text>
+            <rect x="232" y="16" width="98" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="281" y="50" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="800">Code 3</text>
+            <text x="281" y="76" text-anchor="middle" fill="#1e40af" font-size="13">Heavy Vehicles</text>
+          </svg>`,
+        caption: "All learner codes test rules of the road, road signs & markings, and vehicle controls specific to that code.",
+        narration: "When you apply for a learner's licence, you must specify which code you are testing for. The questions are tailored to that code. Learner Code 1 (Motorcycles): Questions focus on motorcycle specific rules and controls. Learner Code 2 (Light Vehicles): The most common test. Covers light motor vehicles up to 3,500 kilograms. This is what most people take before getting a Code B (old Code 7) or Code E B (old Code 8) driving licence. Learner Code 3 (Heavy Vehicles): Questions cover heavy vehicles, trucks, and articulated vehicles. All learner codes test rules of the road, road signs and markings, and vehicle controls specific to that code.",
+        html: `
+          <ul>
+            <li><strong>Learner Code 1 (Motorcycles):</strong> Motorcycle-specific rules and controls.</li>
+            <li><strong>Learner Code 2 (Light Vehicles):</strong> Most common — light vehicles up to 3,500 kg (Code B / old Code 7 or Code EB / old Code 8).</li>
+            <li><strong>Learner Code 3 (Heavy Vehicles):</strong> Heavy vehicles, trucks, and articulated vehicles.</li>
+          </ul>
+          <p>All learner codes test: rules of the road, road signs and markings, and vehicle controls specific to that code.</p>
+        `
+      },
+      {
+        chapter: "Chapter 1: Introduction to the K53 Test",
+        title: "How to Apply: Minimum Age Requirements",
+        meta: "Page 6 • Ch 1",
+        visual: `
+          <svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="14" width="94" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="59" y="56" text-anchor="middle" fill="#92400e" font-size="26" font-weight="800">16</text>
+            <text x="59" y="84" text-anchor="middle" fill="#78350f" font-size="12">yrs • ≤125cc</text>
+            <rect x="123" y="14" width="94" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="170" y="56" text-anchor="middle" fill="#166534" font-size="26" font-weight="800">17</text>
+            <text x="170" y="84" text-anchor="middle" fill="#14532d" font-size="12">yrs • ≤3500kg</text>
+            <rect x="234" y="14" width="94" height="92" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="281" y="56" text-anchor="middle" fill="#991b1b" font-size="26" font-weight="800">18</text>
+            <text x="281" y="84" text-anchor="middle" fill="#7f1d1d" font-size="12">yrs • All other</text>
+          </svg>`,
+        caption: "Minimum ages: 16 (≤125cc motorcycle), 17 (light motor vehicle ≤3,500kg), 18 (all other vehicles).",
+        narration: "Minimum age requirements: 16 years for a motorcycle without a sidecar, engine capacity not exceeding 125 cubic centimetres. 17 years for light motor vehicles with a mass not exceeding 3,500 kilograms. 18 years for all other vehicles, including motorcycles exceeding 125 cubic centimetres.",
+        html: `
+          <ul>
+            <li><strong>16 years:</strong> Motorcycle without a sidecar, engine capacity ≤ 125 cc.</li>
+            <li><strong>17 years:</strong> Light motor vehicles with mass ≤ 3,500 kg.</li>
+            <li><strong>18 years:</strong> All other vehicles, including motorcycles exceeding 125 cc.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 1: Introduction to the K53 Test",
+        title: "What You Need When You Apply",
+        meta: "Page 6 • Ch 1",
+        visual: `
+          <svg viewBox="0 0 340 115" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="12" width="312" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="170" y="45" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">ID • 2 Photos • Eye Test • Fee • LL1</text>
+            <text x="170" y="78" text-anchor="middle" fill="#334155" font-size="14">Apply at a Driving Licence Testing Centre (DLTC)</text>
+          </svg>`,
+        caption: "Application checklist for a learner's licence.",
+        narration: "What you need when you apply: A valid South African I D book, I D card, or valid passport. Two recent passport sized photographs (black and white or colour). Pass the eye test conducted at the testing centre, or bring a valid eye test from your optometrist. The applicable testing fee (varies by province and testing centre). Complete the application on form L L 1.",
+        html: `
+          <ul>
+            <li>A valid South African ID book, ID card, or valid passport.</li>
+            <li>Two recent passport-sized photographs (black-and-white or colour).</li>
+            <li>Pass the eye test at the testing centre (or bring a valid eye test from your optometrist).</li>
+            <li>The applicable testing fee (varies by province and testing centre).</li>
+            <li>Complete the application on <strong>form LL1</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 1: Introduction to the K53 Test",
+        title: "Disqualifying Factors",
+        meta: "Pages 6–7 • Ch 1",
+        visual: `
+          <svg viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="12" width="312" height="86" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+            <text x="170" y="48" text-anchor="middle" fill="#991b1b" font-size="20" font-weight="800">DISQUALIFYING FACTORS</text>
+            <text x="170" y="78" text-anchor="middle" fill="#7f1d1d" font-size="14">Cannot obtain a learner's licence if...</text>
+          </svg>`,
+        caption: "You will not be able to obtain a learner's licence if any of these apply.",
+        narration: "You will not be able to obtain a learner's licence if: You have been disqualified by a court of law and that order is still in force. You already hold a valid licence for the same class of vehicle. Your licence has been suspended or cancelled and that period has not expired. You are addicted to narcotic drugs or the excessive use of intoxicating liquor. You have uncontrollable epilepsy, uncontrolled diabetes mellitus, or any condition causing muscular incoordination that prevents safe control of a vehicle.",
+        html: `
+          <ul>
+            <li>You have been disqualified by a court of law and that order is still in force.</li>
+            <li>You already hold a valid licence for the same class of vehicle.</li>
+            <li>Your licence has been suspended or cancelled and that period has not expired.</li>
+            <li>You are addicted to narcotic drugs or the excessive use of intoxicating liquor.</li>
+            <li>You have uncontrollable epilepsy, uncontrolled diabetes mellitus, or any condition causing muscular incoordination that prevents safe control of a vehicle.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 1: Introduction to the K53 Test",
+        title: "7 Tips for Passing First Time",
+        meta: "Page 7 • Ch 1",
+        visual: `
+          <svg viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="12" width="312" height="86" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+            <text x="170" y="48" text-anchor="middle" fill="#065f46" font-size="21" font-weight="800">PASS FIRST TIME</text>
+            <text x="170" y="78" text-anchor="middle" fill="#047857" font-size="14">2 Weeks Daily Study • Understand • Mock Tests</text>
+          </svg>`,
+        caption: "Study daily for at least two weeks and understand the rules.",
+        narration: "Tips for passing first time: 1. Study daily for at least two weeks. Set aside 30 to 60 minutes each day. Consistent study is far more effective than cramming. 2. Understand the rules, don't just memorise. Questions can be worded differently from what you expect. 3. Focus heavily on road signs. With 28 questions and a pass mark of 23, road signs is the strictest section. Learn all regulatory signs first as they carry legal force. 4. Practice with mock tests at k 53 dot co dot z a to simulate real test conditions. 5. Learn signs in context. When you are a passenger, look at road signs and mentally recite their meaning. 6. On test day, read every question carefully. 7. Get enough sleep the night before and arrive early.",
+        html: `
+          <ol>
+            <li><strong>Study daily for at least 2 weeks:</strong> 30–60 minutes each day.</li>
+            <li><strong>Understand the rules, don't just memorise:</strong> Watch for differently worded questions.</li>
+            <li><strong>Focus heavily on road signs:</strong> Strictest section (28 questions, pass 23). Learn regulatory signs first.</li>
+            <li><strong>Practice with mock tests:</strong> Simulate real test conditions and revisit weak areas.</li>
+            <li><strong>Learn signs in context:</strong> As a passenger, look at signs and recite their meaning.</li>
+            <li><strong>Read every question carefully:</strong> Similar choices may differ in one detail (distance/condition).</li>
+            <li><strong>Sleep well and arrive early</strong> at the testing centre.</li>
+          </ol>
+        `
+      },
+
+      // CHAPTER 2: VEHICLE CONTROLS
+      {
+        chapter: "Chapter 2: Vehicle Controls",
+        title: "Light Motor Vehicle Controls (Part 1)",
+        meta: "Page 10 • Ch 2",
+        visual: SVG.dashboard,
+        caption: "Dashboard layout numbered 1–11. Gear changes require clutch pedal + gear lever in manual vehicles.",
+        narration: "The vehicle controls section of the learner's test has 8 questions, and you need 6 correct to pass. You must know the function of every vehicle control and the correct combinations for different driving actions. Light Motor Vehicle Controls (Code B / old Code 7 and Code E B / old Code 8): Steering Wheel: Used to maintain or change direction. Keep both hands on the wheel in the ten to two or quarter to three position, except when changing gears or giving hand signals. To turn left, turn the wheel anti clockwise; to turn right, turn the wheel clockwise. Clutch Pedal: Used to disengage the drive between the engine and the gearbox in order to change gears. Automatic vehicles do not have a clutch pedal. Foot Brake Pedal: Used to slow down or stop the vehicle. Apply timeously, smoothly and progressively using the right foot, without locking the wheels. Accelerator Pedal: Push down to increase speed; release to reduce speed. Gear Lever: Used to select or change gears. Works with the clutch pedal in manual vehicles. Parking Brake (Handbrake): Used to keep the vehicle stationary when parked or stopped. Always depress the ratchet release button when applying the handbrake. Must be applied whenever the vehicle is parked or stopped for any length of time.",
+        html: `
+          <p>The vehicle controls section has <strong>8 questions</strong>; you need <strong>6 correct</strong> to pass.</p>
+          <p><strong>Light Motor Vehicle Controls (Code B / old Code 7 &amp; Code EB / old Code 8):</strong></p>
+          <table class="study-table">
+            <tr><th>Control</th><th>Function</th></tr>
+            <tr><td>Steering Wheel</td><td>Maintain/change direction. Hands at 10-to-2 or quarter-to-3 except when changing gears or giving hand signals. Left = anti-clockwise; Right = clockwise.</td></tr>
+            <tr><td>Clutch Pedal</td><td>Disengage drive between engine and gearbox to change gears. Automatic vehicles do not have a clutch pedal.</td></tr>
+            <tr><td>Foot Brake Pedal</td><td>Slow down or stop. Apply timeously, smoothly, progressively with right foot, without locking wheels.</td></tr>
+            <tr><td>Accelerator Pedal</td><td>Push down to increase speed; release to reduce speed.</td></tr>
+            <tr><td>Gear Lever</td><td>Select or change gears. Works with clutch pedal in manual vehicles.</td></tr>
+            <tr><td>Parking Brake (Handbrake)</td><td>Keep vehicle stationary when parked/stopped. Depress ratchet release button when applying. Must be applied whenever parked or stopped for any length of time.</td></tr>
+          </table>
+          <div class="note-box"><strong>Diagram note:</strong> Which control assists the driver to change gears? The <strong>clutch pedal</strong> and <strong>gear lever</strong> work together.</div>
+        `
+      },
+      {
+        chapter: "Chapter 2: Vehicle Controls",
+        title: "Light Motor Vehicle Controls (Part 2)",
+        meta: "Pages 10–11 • Ch 2",
+        visual: SVG.dashboard,
+        caption: "Indicators, hooter, mirrors, wipers, headlights, hazard warning lights.",
+        narration: "Direction Indicators: Used to signal your intention to turn left or right. Shift the lever in the same direction you intend to turn the steering wheel. Always ensure the indicator cancels after completing a manoeuvre. Hooter (Horn): Used to warn other road users in an emergency. Not to be used unnecessarily or within 100 metres of a no noise sign. Rear view Mirror: Look in the mirror to check that it is safe behind your vehicle. Must be checked every 5 to 8 seconds while driving. Exterior (Side) Mirrors: Used to check that it is safe behind and to the sides of your vehicle. Windscreen Wipers: Used to clear the windscreen for clear vision while driving in rain or other conditions affecting visibility. Headlight Switch: Controls parking lights, dipped beam (low beam), and main beam (high beam). Must be switched on between sunset and sunrise, or when visibility is less than 150 metres. Hazard Warning Lights: Used only in an emergency or when the vehicle is standing in a hazardous position.",
+        html: `
+          <table class="study-table">
+            <tr><th>Control</th><th>Function</th></tr>
+            <tr><td>Direction Indicators</td><td>Signal intention to turn left/right. Shift lever in same direction you intend to turn steering wheel. Ensure it cancels after manoeuvre.</td></tr>
+            <tr><td>Hooter (Horn)</td><td>Warn other road users in an emergency. Not unnecessarily or within 100 m of a "no noise" sign.</td></tr>
+            <tr><td>Rear-view Mirror</td><td>Check behind vehicle. Must be checked every 5–8 seconds while driving.</td></tr>
+            <tr><td>Exterior (Side) Mirrors</td><td>Check behind and to the sides of your vehicle.</td></tr>
+            <tr><td>Windscreen Wipers</td><td>Clear windscreen in rain or conditions affecting visibility.</td></tr>
+            <tr><td>Headlight Switch</td><td>Controls parking lights, dipped beam, main beam. Must be ON between sunset and sunrise, or when visibility &lt; 150 m.</td></tr>
+            <tr><td>Hazard Warning Lights</td><td>Emergency only, or when standing in a hazardous position.</td></tr>
+          </table>
+        `
+      },
+      {
+        chapter: "Chapter 2: Vehicle Controls",
+        title: "Motorcycle Controls (Code A1/A / old Code 1/2)",
+        meta: "Page 11 • Ch 2",
+        visual: `
+          <svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="14" width="316" height="92" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+            <text x="170" y="46" text-anchor="middle" fill="#9a3412" font-size="18" font-weight="800">MOTORCYCLE CONTROLS</text>
+            <text x="170" y="72" text-anchor="middle" fill="#7c2d12" font-size="14">Handbrake = Front Brake | Foot Brake = Rear Brake</text>
+            <text x="170" y="94" text-anchor="middle" fill="#b91c1c" font-size="12.5" font-weight="700">Never use handbrake + handlebars together (skidding!)</text>
+          </svg>`,
+        caption: "Motorcycle controls and safety rule.",
+        narration: "Motorcycle Controls (Code A 1 / A / old Code 1 / 2): Handlebars: Used to maintain or change direction, the equivalent of the steering wheel. Gear Selector: Used to select or change gears, foot operated. Clutch Lever: Used to disengage the drive between the engine and the gearbox to select or change gears, hand operated. Handbrake (Front Brake): Used to reduce speed and to keep the motorcycle stationary, hand operated. Foot Brake (Rear Brake): Used to slow down or stop the motorcycle, foot operated. Accelerator Throttle: Turn towards you to increase speed; turn away from you to reduce speed. Direction Indicators: Indicate intention to turn left or right. Mirrors: Check behind and to the sides. Speedometer: Ensure compliance with the speed limit. Motorcycle Safety Rule: The handbrake and handlebars must never be used together on a motorcycle, as this can result in skidding.",
+        html: `
+          <table class="study-table">
+            <tr><th>Control</th><th>Function</th></tr>
+            <tr><td>Handlebars</td><td>Maintain/change direction (equivalent of steering wheel).</td></tr>
+            <tr><td>Gear Selector</td><td>Select/change gears (foot-operated).</td></tr>
+            <tr><td>Clutch Lever</td><td>Disengage drive between engine and gearbox to change gears (hand-operated).</td></tr>
+            <tr><td>Handbrake (Front Brake)</td><td>Reduce speed and keep motorcycle stationary (hand-operated).</td></tr>
+            <tr><td>Foot Brake (Rear Brake)</td><td>Slow down or stop motorcycle (foot-operated).</td></tr>
+            <tr><td>Accelerator Throttle</td><td>Turn towards you = increase speed; away = reduce speed.</td></tr>
+            <tr><td>Direction Indicators</td><td>Indicate intention to turn left/right.</td></tr>
+            <tr><td>Mirrors</td><td>Check behind and to the sides of the motorcycle.</td></tr>
+            <tr><td>Speedometer</td><td>Ensure compliance with the speed limit.</td></tr>
+          </table>
+          <div class="important-box"><strong>Motorcycle Safety Rule:</strong> The handbrake and handlebars must never be used together on a motorcycle, as this can result in skidding.</div>
+        `
+      },
+      {
+        chapter: "Chapter 2: Vehicle Controls",
+        title: "Control Combinations",
+        meta: "Pages 11–12 • Ch 2",
+        visual: SVG.dashboard,
+        caption: "Controls used together for each common driving action.",
+        narration: "Control Combinations. Make the vehicle move: Accelerator, clutch, gear lever, release handbrake. Increase speed: Accelerator. Select gears: Clutch, gear lever. Stop or reduce speed: Foot brake. Turn or change direction: Direction indicator, steering wheel. Move off on an incline: Clutch, gear lever, accelerator, handbrake. Overtake another vehicle: Direction indicator, steering wheel, accelerator. Negotiate a sharp turn: Rear view mirror, side mirrors, indicator, brake pedal, clutch, gear lever, steering wheel, accelerator. Check if safe to move: Mirrors, rear view and exterior. Hold the parked vehicle stationary: Parking brake, handbrake.",
+        html: `
+          <table class="study-table">
+            <tr><th>Action</th><th>Controls Used</th></tr>
+            <tr><td>Make the vehicle move</td><td>Accelerator, clutch, gear lever, release handbrake</td></tr>
+            <tr><td>Increase speed</td><td>Accelerator</td></tr>
+            <tr><td>Select gears</td><td>Clutch, gear lever</td></tr>
+            <tr><td>Stop or reduce speed</td><td>Foot brake</td></tr>
+            <tr><td>Turn or change direction</td><td>Direction indicator, steering wheel</td></tr>
+            <tr><td>Move off on an incline</td><td>Clutch, gear lever, accelerator, handbrake</td></tr>
+            <tr><td>Overtake another vehicle</td><td>Direction indicator, steering wheel, accelerator</td></tr>
+            <tr><td>Negotiate a sharp turn</td><td>Rear-view mirror, side mirrors, indicator, brake pedal, clutch, gear lever, steering wheel, accelerator</td></tr>
+            <tr><td>Check if safe to move</td><td>Mirrors (rear-view and exterior)</td></tr>
+            <tr><td>Hold the parked vehicle stationary</td><td>Parking brake (handbrake)</td></tr>
+          </table>
+        `
+      },
+      {
+        chapter: "Chapter 2: Vehicle Controls",
+        title: "Dashboard Instruments and Warning Lights",
+        meta: "Page 13 • Ch 2",
+        visual: `
+          <svg viewBox="0 0 340 125" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="10" width="316" height="105" rx="12" fill="#1e293b"/>
+            <circle cx="85" cy="62" r="36" fill="none" stroke="#38bdf8" stroke-width="5"/>
+            <text x="85" y="68" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">km/h</text>
+            <circle cx="170" cy="62" r="36" fill="none" stroke="#f59e0b" stroke-width="5"/>
+            <text x="170" y="68" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">RPM</text>
+            <circle cx="255" cy="62" r="36" fill="none" stroke="#ef4444" stroke-width="5"/>
+            <text x="255" y="68" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">TEMP</text>
+          </svg>`,
+        caption: "If oil pressure warning illuminates, stop immediately and check oil level.",
+        narration: "Speedometer: Shows the speed at which the vehicle is travelling. Check regularly to ensure you comply with speed limits. Tachometer (Rev Counter): Shows engine speed in revolutions per minute, R P M. Helps determine when to change gears. Fuel Gauge: Shows amount of fuel in the tank. Never allow the tank to run completely empty. Temperature Gauge: Shows engine coolant temperature. If the needle moves into the red zone, stop safely and switch off the engine to prevent overheating damage. Odometer: Shows total distance travelled. Oil Pressure Warning Light: Illuminates when oil pressure is critically low. Stop immediately and check oil level. Battery/Charge Warning Light: Indicates battery is not charging. May indicate faulty alternator or broken fan belt. Brake Warning Light: Illuminates when parking brake is engaged or when there is a brake system fault. A B S Warning Light: Indicates a fault in the Anti lock Braking System. Engine Warning Light: Indicates an engine management fault. Have the vehicle checked as soon as possible. Temperature Warning Light: Illuminates when the engine is overheating. Stop safely as soon as possible.",
+        html: `
+          <table class="study-table">
+            <tr><th>Instrument / Light</th><th>Function</th></tr>
+            <tr><td>Speedometer</td><td>Shows speed. Check regularly to comply with speed limits.</td></tr>
+            <tr><td>Tachometer (Rev Counter)</td><td>Shows engine speed in RPM. Helps determine when to change gears.</td></tr>
+            <tr><td>Fuel Gauge</td><td>Shows fuel in tank. Never allow the tank to run completely empty.</td></tr>
+            <tr><td>Temperature Gauge</td><td>Shows engine coolant temp. If needle moves into red zone, stop safely and switch off engine to prevent overheating damage.</td></tr>
+            <tr><td>Odometer</td><td>Shows total distance vehicle has travelled.</td></tr>
+            <tr><td>Oil Pressure Warning Light</td><td>Oil pressure critically low. <strong>Stop immediately</strong> and check oil level.</td></tr>
+            <tr><td>Battery/Charge Warning Light</td><td>Battery not charging. May indicate faulty alternator or broken fan belt.</td></tr>
+            <tr><td>Brake Warning Light</td><td>Parking brake engaged or brake system fault.</td></tr>
+            <tr><td>ABS Warning Light</td><td>Fault in Anti-lock Braking System.</td></tr>
+            <tr><td>Engine Warning Light</td><td>Engine management fault. Have vehicle checked as soon as possible.</td></tr>
+            <tr><td>Temperature Warning Light</td><td>Engine overheating. Stop safely as soon as possible.</td></tr>
+          </table>
+        `
+      },
+      {
+        chapter: "Chapter 2: Vehicle Controls",
+        title: "Heavy Vehicle Additional Controls (Code C1/C / old Code 10/13)",
+        meta: "Pages 13–14 • Ch 2",
+        visual: SVG.heavyAir,
+        caption: "Heavy vehicle safe air pressure range: 690–830 kPa (100–120 psi).",
+        narration: "Heavy Vehicle Additional Controls (Code C 1 / C / old Code 10 / 13): Air Brake Service Brake: Primary foot operated brake system. Uses compressed air to actuate brake chambers at each wheel. Apply progressively and release smoothly. Air Brake Park (Spring) Brake: Parking brake operated by a yellow diamond shaped control valve. Holds vehicle stationary by spring pressure. Always applied when parked. Air Brake Emergency Brake: Activates automatically if air pressure drops below safe level, causing spring brakes to engage. Prevents driving with insufficient air pressure. Air Pressure Gauge: Displays air pressure in primary and secondary air reservoirs. Vehicle should not be moved until air pressure is in safe range, typically 690 to 830 kilopascals, or 100 to 120 P S I. Differential Lock (Diff Lock): Locks rear axle differentials together to prevent wheel spin on slippery or off road surfaces. Must be disengaged before returning to normal road driving. Exhaust Brake / Retarder: Engine braking device that slows vehicle by restricting exhaust gas flow or using hydraulic/electromagnetic retarder. Used on long downhill gradients to reduce wear on service brakes. Wide Angle (Convex) Mirrors: Detect vehicles and objects in wide blind spot areas alongside the truck. Check before lane change or turn. Kerb Mirror (Cross View Mirror): Convex mirror on left side near A pillar to see kerb and pedestrians alongside and in front of cab when turning left. Front (Cab) Mirror: Positioned to see directly in front of and below cab bumper, a critical blind spot. Trailer Air Line Connections (Glad Hands): Red (emergency/supply) and blue (service/control) couplings connect tractor air brake system to trailer. Must be correctly coupled before moving. Red line must be connected before blue line.",
+        html: `
+          <table class="study-table">
+            <tr><th>Control</th><th>Function</th></tr>
+            <tr><td>Air Brake — Service Brake</td><td>Primary foot-operated brake. Uses compressed air to actuate brake chambers at each wheel. Apply progressively, release smoothly.</td></tr>
+            <tr><td>Air Brake — Park (Spring) Brake</td><td>Operated by yellow diamond-shaped control valve. Holds vehicle stationary by spring pressure. Must always be applied when parked.</td></tr>
+            <tr><td>Air Brake — Emergency Brake</td><td>Activates automatically if air pressure drops below safe level, engaging spring brakes. Prevents driving with insufficient air pressure.</td></tr>
+            <tr><td>Air Pressure Gauge</td><td>Displays air pressure in primary and secondary reservoirs. Safe operating range: <strong>690–830 kPa (100–120 psi)</strong>.</td></tr>
+            <tr><td>Differential Lock (Diff Lock)</td><td>Locks rear axle differentials to prevent wheel spin on slippery/off-road surfaces. Disengage before normal road driving.</td></tr>
+            <tr><td>Exhaust Brake / Retarder</td><td>Engine-braking device restricting exhaust gas flow or using hydraulic/electromagnetic retarder. Used on long downhill gradients to reduce service brake wear.</td></tr>
+            <tr><td>Wide-Angle (Convex) Mirrors</td><td>Detect vehicles/objects in wide blind spots alongside truck. Check before lane change or turn.</td></tr>
+            <tr><td>Kerb Mirror (Cross-View Mirror)</td><td>Convex mirror on left near A-pillar to see kerb and pedestrians alongside and in front of cab when turning left.</td></tr>
+            <tr><td>Front (Cab) Mirror</td><td>See directly in front of and below cab bumper — critical blind spot.</td></tr>
+            <tr><td>Trailer Air Line Connections (Glad Hands)</td><td>Red (emergency/supply) and blue (service/control) couplings. Correctly coupled before moving. <strong>Red line before blue line.</strong></td></tr>
+          </table>
+          <div class="important-box"><strong>Heavy Vehicle Safety Note:</strong> Before moving a heavy vehicle, always build up adequate air pressure and check that all mirror systems are properly adjusted. Never release the park brake if air pressure is below the minimum safe level.</div>
+        `
+      },
+      {
+        chapter: "Chapter 2: Vehicle Controls",
+        title: "Dashboard Layout Caption (Page 15)",
+        meta: "Page 15 • Ch 2",
+        visual: SVG.dashboard,
+        caption: "Dashboard instruments and warning lights — study this layout carefully for the vehicle controls section of your test.",
+        narration: "Dashboard instruments and warning lights. Study this layout carefully for the vehicle controls section of your test. Number 1 rear view mirror, 2 dashboard lever, 3 side mirror, 4 indicator stalk, 5 steering wheel, 6 gear lever, 7 parking brake, 8 clutch pedal, 9 foot brake, 10 accelerator pedal, 11 instrument cluster.",
+        html: `
+          <p><em>Dashboard instruments and warning lights — study this layout carefully for the vehicle controls section of your test.</em></p>
+          <p><strong>Callout key:</strong> 1 Rear-view mirror • 2 Dashboard control lever • 3 Exterior/side mirror • 4 Indicator stalk • 5 Steering wheel • 6 Gear lever • 7 Parking brake (handbrake) • 8 Clutch pedal • 9 Foot brake pedal • 10 Accelerator pedal • 11 Instrument cluster.</p>
+        `
+      },
+
+      // CHAPTER 3: REGULATORY SIGNS
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Regulatory Signs Overview",
+        meta: "Page 16 • Ch 3",
+        visual: SVG.stop,
+        caption: "Regulatory signs prohibit or command actions. Disobedience is a criminal offence.",
+        narration: "Regulatory signs regulate and control the actions of road users. They prohibit or command road users to perform certain actions. Failure to obey a regulatory sign is a criminal offence punishable by a fine, imprisonment, or both. Regulatory signs are generally round in shape, with exceptions including the octagonal stop sign, the triangular yield sign, and the diamond shaped pedestrian priority sign. A sign with a yellow background is a temporary sign, used to indicate a change in normal circumstances such as roadworks, collision scenes, or temporary traffic accommodation.",
+        html: `
+          <p>Regulatory signs regulate and control the actions of road users. They prohibit or command road users to perform certain actions.</p>
+          <div class="important-box">Failure to obey a regulatory sign is a <strong>criminal offence</strong> punishable by a fine, imprisonment, or both.</div>
+          <p><strong>Shape exceptions:</strong> Octagonal (Stop), Triangular (Yield), Diamond-shaped (Pedestrian Priority).</p>
+          <div class="note-box"><strong>Yellow background:</strong> Temporary sign (roadworks, collision scenes, temporary traffic accommodation).</div>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Control Signs Overview",
+        meta: "Page 16 • Ch 3",
+        visual: SVG.yield,
+        caption: "Permanent control signs are red and white, sometimes with black symbols.",
+        narration: "Control signs tell you where to stop, where to yield, in which direction to drive, and what special rules apply. Permanent control signs are red and white, sometimes with black symbols.",
+        html: `
+          <p><strong>Control signs</strong> tell you where to stop, where to yield, in which direction to drive, and what special rules apply.</p>
+          <p>Permanent control signs are <strong>red and white</strong>, sometimes with black symbols.</p>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Stop (R1.1)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.stop,
+        caption: "Stop (R1.1): Octagonal red sign. Complete stop behind stop line or in line with sign.",
+        narration: "Stop, R 1 point 1. Octagonal red sign. Bring your vehicle to a complete stop behind the stop line. If no stop line, stop in line with the sign. At a 3 way or 4 way stop, the vehicle that stopped first moves off first. Proceed only when safe.",
+        html: `
+          <p><strong>Stop (R1.1):</strong> Octagonal red sign.</p>
+          <p>Bring your vehicle to a <strong>complete stop</strong> behind the stop line. If no stop line, stop in line with the sign.</p>
+          <p>At a 3-way or 4-way stop, the vehicle that stopped first moves off first. Proceed only when safe.</p>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Stop/Yield (R1.2)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.yield,
+        caption: "Stop/Yield (R1.2): Stop for straight/right; may turn left without stopping if safe.",
+        narration: "Stop/Yield, R 1 point 2. If proceeding straight or turning right, stop. You may turn left without stopping if it is safe and does not interfere with cross traffic.",
+        html: `
+          <p><strong>Stop/Yield (R1.2):</strong> If proceeding straight or turning right, <strong>stop</strong>. You may turn left without stopping if it is safe and does not interfere with cross traffic.</p>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "3-Way Stop (R1.3)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.stop3,
+        caption: "3-Way Stop (R1.3): All three directions stop. First to stop moves first.",
+        narration: "3 Way Stop, R 1 point 3. Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.",
+        html: `<p><strong>3-Way Stop (R1.3):</strong> Brings traffic from all three directions to a stop. The vehicle that stopped first moves off first.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "4-Way Stop (R1.4)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.stop4,
+        caption: "4-Way Stop (R1.4): All four directions stop. First to stop moves first.",
+        narration: "4 Way Stop, R 1 point 4. Brings traffic from all four directions to a stop. Bring your vehicle to a standstill behind the stop line. The vehicle that stopped first moves off first.",
+        html: `<p><strong>4-Way Stop (R1.4):</strong> Brings traffic from all four directions to a stop. Bring your vehicle to a standstill behind the stop line. The vehicle that stopped first moves off first.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Stop/Go (R1.5)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.stopGo,
+        caption: "Stop/Go (R1.5): Manually operated sign at roadworks.",
+        narration: "Stop/Go, R 1 point 5. Manually operated sign at roadworks. STOP on one side and GO on the other. Stop when STOP is displayed; proceed cautiously when GO is shown.",
+        html: `<p><strong>Stop/Go (R1.5):</strong> Manually operated sign at roadworks. STOP on one side and GO on the other. Stop when STOP is displayed; proceed cautiously when GO is shown.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Yield (R2)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.yield,
+        caption: "Yield (R2): Inverted triangle. Reduce speed, stop if necessary, proceed when safe.",
+        narration: "Yield, R 2. Inverted triangle. Indicates you must yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.",
+        html: `<p><strong>Yield (R2):</strong> Inverted triangle. Indicates you must yield to other traffic. Reduce speed and stop if necessary. Proceed only when safe.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Yield to Pedestrians (R2.1)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.pedestrianPriority,
+        caption: "Yield to Pedestrians (R2.1): Give priority to pedestrians crossing or wanting to cross.",
+        narration: "Yield to Pedestrians, R 2 point 1. Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.",
+        html: `<p><strong>Yield to Pedestrians (R2.1):</strong> Give priority to pedestrians crossing or wanting to cross the road. Be ready to stop.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Yield at Traffic Circle (R2.2)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.yieldCircle,
+        caption: "Yield at Traffic Circle (R2.2): Yield to traffic already in the circle.",
+        narration: "Yield at Traffic Circle, R 2 point 2. Yield to vehicles already in the circle or that will cross their yield line before you cross yours. The driver who reaches the yield line first may proceed first.",
+        html: `<p><strong>Yield at Traffic Circle (R2.2):</strong> Yield to vehicles already in the circle or that will cross their yield line before you cross yours. The driver who reaches the yield line first may proceed first.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "No Entry (R3)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.noEntry,
+        caption: "No Entry (R3): Round red sign with white horizontal bar. No traffic may proceed past this sign.",
+        narration: "No Entry, R 3. Round red sign with white horizontal bar. No traffic may proceed past this sign. Usually found at the end of a one way street or off ramp.",
+        html: `<p><strong>No Entry (R3):</strong> Round red sign with white horizontal bar. No traffic may proceed past this sign. Usually found at the end of a one-way street or off-ramp.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "One-Way Roadway (R4)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.oneWay,
+        caption: "One-Way Roadway (R4): Proceed only in the direction of the arrow.",
+        narration: "One Way Roadway, R 4. Arrow indicating direction of one way traffic to the left, right, or straight ahead. Proceed only in the direction of the arrow.",
+        html: `<p><strong>One-Way Roadway (R4):</strong> Arrow indicating direction of one-way traffic to the left, right, or straight ahead. Proceed only in the direction of the arrow.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Pedestrian Priority (R5)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.pedestrianPriority,
+        caption: "Pedestrian Priority (R5): Diamond shape. Max speed 15 km/h. Yield to all pedestrians.",
+        narration: "Pedestrian Priority, R 5. Diamond shape. Area set aside for pedestrians. Vehicles may only enter to deliver goods, perform work, or attend emergencies. Maximum speed 15 kilometres per hour. Yield right of way to all pedestrians.",
+        html: `
+          <p><strong>Pedestrian Priority (R5):</strong> Diamond shape. Area set aside for pedestrians.</p>
+          <p>Vehicles may only enter to deliver goods, perform work, or attend emergencies.</p>
+          <p><strong>Maximum speed: 15 km/h.</strong> Yield right of way to all pedestrians.</p>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Yield to Oncoming Traffic (R6)",
+        meta: "Page 17 • Ch 3",
+        visual: SVG.yield,
+        caption: "Yield to Oncoming Traffic (R6): Single carriageway ahead. Yield to vehicles already in carriageway.",
+        narration: "Yield to Oncoming Traffic, R 6. Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.",
+        html: `<p><strong>Yield to Oncoming Traffic (R6):</strong> Indicates a single carriageway ahead for use by vehicles from both directions. Yield to vehicles already in the carriageway.</p>`
+      },
+
+      // CHAPTER 3 CONTINUED: COMMAND, PROHIBITION, RESERVATION, COMPREHENSIVE, RESTRICTION
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Command Signs: Keep Left / Proceed Left or Right",
+        meta: "Ch 3 • Command Signs",
+        visual: SVG.keepLeft,
+        caption: "Blue circular command signs: blue circle with white arrow(s).",
+        narration: "Command signs are blue circular signs with white symbols that instruct the driver to proceed in a specified direction. Keep left: you must pass the island or obstruction on your left side. Proceed left or right: you may pass on either side of the island.",
+        html: `
+          <p><strong>Command signs</strong> are blue circular signs with white symbols indicating the direction you must proceed.</p>
+          <ul>
+            <li><strong>Keep Left:</strong> Pass the island/obstruction on your left.</li>
+            <li><strong>Keep Right:</strong> Pass the island/obstruction on your right.</li>
+            <li><strong>Proceed Left or Right:</strong> You may pass on either side of the traffic island.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Prohibition Signs: No Parking & No Stopping",
+        meta: "Ch 3 • Prohibition Signs",
+        visual: SVG.noParking,
+        caption: "No Parking: Red circle with red diagonal slash over P. No Stopping: Blue circle with red border and red cross.",
+        narration: "Prohibition signs forbid road users from performing certain actions. No Parking: This road sign forbids you from parking your vehicle in that area on a public road. No Stopping: You may not stop your vehicle at all except in an emergency or when directed by a traffic officer or traffic signal.",
+        html: `
+          <p><strong>Prohibition signs</strong> forbid certain actions.</p>
+          <h3>No Parking</h3>
+          <p>This road sign forbids you from parking your vehicle in that area on a public road.</p>
+          <h3>No Stopping</h3>
+          <p>You may not stop your vehicle at all, except in an emergency or when directed by a traffic officer or signal.</p>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Prohibition Signs: No Overtaking",
+        meta: "Ch 3 • Prohibition Signs",
+        visual: SVG.noOvertaking,
+        caption: "No Overtaking: Red-bordered rectangular sign showing two cars side by side with the left car overtaking.",
+        narration: "No Overtaking. A red and white sign showing a vehicle overtaking another vehicle. No driver may overtake another vehicle in that zone.",
+        html: `<p><strong>No Overtaking:</strong> Red-bordered sign showing an overtaking vehicle. No driver may overtake another vehicle in that zone.</p>`
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Prohibition Signs: Speed Limits (60 / 80 / 100 / 120)",
+        meta: "Ch 3 • Prohibition Signs",
+        visual: SVG.speedBadge(60),
+        caption: "Round white sign with red border and black number: maximum speed limit in km/h.",
+        narration: "Speed limit signs are round white signs with a red border and a black number indicating the maximum speed in kilometres per hour. Common limits are 60 in urban areas, 80 for towing on freeways, 100 on provincial roads, and 120 on freeways, unless otherwise indicated.",
+        html: `
+          <p><strong>Speed limit signs:</strong> Round white sign with red border and black number (km/h).</p>
+          <ul>
+            <li>Urban areas: usually <strong>60 km/h</strong></li>
+            <li>Towing on freeway: <strong>80 km/h</strong></li>
+            <li>Provincial/outlying roads: <strong>100 km/h</strong></li>
+            <li>Freeways: <strong>120 km/h</strong> (unless sign shows lower)</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Reservation Signs: Bus, Cycle & Parking Lanes",
+        meta: "Ch 3 • Reservation Signs",
+        visual: SVG.parkingInfo,
+        caption: "Reservation signs reserve a part of the roadway for a specific class of road user.",
+        narration: "Reservation signs are blue or white signs that reserve a lane or area of the road for a specific class of vehicle or road user, such as buses, cycles, or parking. No other vehicle may use the reserved area during the times indicated.",
+        html: `
+          <p><strong>Reservation signs</strong> set aside a lane or area for a specific road user.</p>
+          <ul>
+            <li><strong>Bus lane:</strong> Only buses may use the lane during shown hours.</li>
+            <li><strong>Cycle lane:</strong> Reserved for cyclists.</li>
+            <li><strong>Parking (P):</strong> Parking area for vehicles.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "Comprehensive Signs: All-Purpose & Selective Restrictions",
+        meta: "Ch 3 • Comprehensive Signs",
+        visual: SVG.noStopping,
+        caption: "Comprehensive signs combine a symbol and text to apply a restriction to all vehicles or a selected class.",
+        narration: "Comprehensive signs usually have a white rectangular background with a red circle or symbol and text explaining a restriction that applies to all vehicles or selected vehicles. Selective restriction signs show a specific vehicle symbol to show the restriction applies only to that class of vehicle.",
+        html: `
+          <p><strong>Comprehensive signs:</strong> Apply a restriction to all vehicles using a symbol and explanatory text.</p>
+          <p><strong>Selective restriction signs:</strong> Show the symbol of a specific class of vehicle (e.g. truck, bus, motorcycle) to indicate the restriction applies only to that class.</p>
+        `
+      },
+      {
+        chapter: "Chapter 3: Road Signs — Regulatory Signs",
+        title: "De-restriction Signs",
+        meta: "Ch 3 • De-restriction Signs",
+        visual: SVG.oneWay,
+        caption: "De-restriction signs cancel a previous restriction (white sign with black symbols and diagonal line through the old restriction).",
+        narration: "De restriction signs cancel a previous restriction. They are usually white rectangular signs with a black symbol of the previous restriction crossed by a diagonal line, showing that the restriction no longer applies.",
+        html: `<p><strong>De-restriction signs</strong> cancel a previous restriction (e.g. end of speed limit, end of no-overtaking zone). They are white signs with the old restriction symbol crossed by a black diagonal line.</p>`
+      },
+
+      // CHAPTER 4: WARNING SIGNS
+      {
+        chapter: "Chapter 4: Road Signs — Warning Signs",
+        title: "Warning Signs Overview",
+        meta: "Ch 4 • Warning Signs",
+        visual: SVG.warningTriangle,
+        caption: "Warning signs are triangular with a red border and white/yellow background (yellow background = temporary).",
+        narration: "Warning signs warn road users of a hazard ahead. They are generally triangular with a red border and white or yellow background. A yellow background indicates a temporary hazard, such as roadworks.",
+        html: `
+          <p><strong>Warning signs</strong> warn of hazards ahead.</p>
+          <ul>
+            <li><strong>Shape:</strong> Triangular with red border.</li>
+            <li><strong>Background:</strong> White for permanent, <strong>yellow for temporary</strong> (e.g. roadworks).</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 4: Road Signs — Warning Signs",
+        title: "Road Layout Warnings: Bends, Crossroads, Traffic Circle",
+        meta: "Ch 4 • Road Layout Warnings",
+        visual: SVG.bendRight,
+        caption: "Road layout warnings show changes in road alignment ahead.",
+        narration: "Road layout warnings indicate changes in the road ahead. Bend right: curve to the right ahead. Bend left: curve to the left ahead. Crossroads ahead: an intersection where roads cross. Traffic circle ahead: roundabout ahead. Road narrows: carriageway narrows from both sides or one side.",
+        html: `
+          <p><strong>Road layout warnings:</strong></p>
+          <ul>
+            <li><strong>Bend Right / Bend Left:</strong> Curve ahead in that direction.</li>
+            <li><strong>Double bend:</strong> Series of curves (first left or first right).</li>
+            <li><strong>Crossroads:</strong> Four-way intersection ahead.</li>
+            <li><strong>T-junction / Staggered junction:</strong> Side road joins from left/right or staggered.</li>
+            <li><strong>Traffic circle ahead:</strong> Roundabout ahead.</li>
+            <li><strong>Road narrows:</strong> Carriageway narrows ahead.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 4: Road Signs — Warning Signs",
+        title: "Direction of Movement & Road Condition Warnings",
+        meta: "Ch 4 • Movement & Road Condition",
+        visual: SVG.slippery,
+        caption: "Slippery road, uneven road, steep descent, narrow bridge, loose gravel.",
+        narration: "Direction of movement warnings show bends and curves. Road condition and surface warnings show hazards on the road surface or alignment: slippery road when wet, uneven road, steep descent, steep ascent, loose gravel, narrow bridge ahead.",
+        html: `
+          <p><strong>Direction of movement:</strong> Bends, sharp curves, double bends, hairpin bends.</p>
+          <p><strong>Road condition and surface warnings:</strong></p>
+          <ul>
+            <li>Slippery road (when wet)</li>
+            <li>Uneven road / humps</li>
+            <li>Steep descent / steep ascent (with gradient %)</li>
+            <li>Loose gravel / gravel road</li>
+            <li>Narrow bridge ahead</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 4: Road Signs — Warning Signs",
+        title: "Moving Hazards & Temporary Warnings",
+        meta: "Ch 4 • Hazards & Construction",
+        visual: SVG.roadworks,
+        caption: "Pedestrians, children, animals, roadworks, traffic signals ahead.",
+        narration: "Moving hazards include pedestrians, children, wild animals, domestic animals, and cyclists. Construction and temporary warnings include roadworks, flag person ahead, and temporary yellow-background signs. Traffic signals ahead warns of a robot ahead.",
+        html: `
+          <p><strong>Moving hazards:</strong> Pedestrians ahead, children, wild animals, domestic animals, cyclists.</p>
+          <p><strong>Construction and temporary warnings:</strong> Roadworks ahead, flag person ahead, temporary yellow-background signs, traffic signals ahead.</p>
+        `
+      },
+      {
+        chapter: "Chapter 4: Road Signs — Warning Signs",
+        title: "Hazard Marker Plates",
+        meta: "Ch 4 • Hazard Marker Plates",
+        visual: SVG.warningTriangle,
+        caption: "Hazard marker plates: rectangular plates with diagonal black and yellow or white and red stripes marking obstructions.",
+        narration: "Hazard marker plates are rectangular plates with diagonal stripes or chevrons, placed on obstructions, sharp curves, bridge abutments, or islands to warn drivers of the exact location of the hazard.",
+        html: `<p><strong>Hazard marker plates</strong> warn of obstructions or sharp curves using diagonal black/yellow or white/red stripes or chevrons.</p>`
+      },
+
+      // CHAPTER 5: INFORMATION AND GUIDANCE SIGNS
+      {
+        chapter: "Chapter 5: Road Signs — Information & Guidance Signs",
+        title: "Information Signs",
+        meta: "Ch 5 • Information Signs",
+        visual: SVG.parkingInfo,
+        caption: "Information signs: blue/white squares or rectangles giving useful information (P, H, fuel, rest area).",
+        narration: "Information signs give road users useful information. They are usually rectangular or square with white symbols on a blue background or black symbols on a white background. Examples include parking, hospital, fuel, breakdown service, and rest area.",
+        html: `
+          <p><strong>Information signs</strong> give useful information to road users.</p>
+          <ul>
+            <li>Parking (P), Hospital (H), Fuel, Breakdown service, Rest area, First aid.</li>
+            <li>Usually blue with white symbols or white with black symbols.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 5: Road Signs — Information & Guidance Signs",
+        title: "Guidance and Direction Signs",
+        meta: "Ch 5 • Guidance Signs",
+        visual: SVG.freeway,
+        caption: "Guidance signs: green or blue rectangles with white text showing destinations and route numbers.",
+        narration: "Guidance and direction signs show the direction and distance to destinations. They are usually green with white text for national routes, or blue with white text for freeways. Advance direction signs show the layout of an approaching intersection or freeway exit.",
+        html: `
+          <p><strong>Guidance and direction signs</strong> show destinations, route numbers, and distances.</p>
+          <ul>
+            <li><strong>Green background:</strong> National/provincial routes.</li>
+            <li><strong>Blue background:</strong> Freeways.</li>
+            <li>Advance direction signs show lane layout for exits/intersections.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 5: Road Signs — Information & Guidance Signs",
+        title: "Freeway Signs",
+        meta: "Ch 5 • Freeway Signs",
+        visual: SVG.freeway,
+        caption: "Freeway signs: blue or green signs with white text. Green route marker for national freeways.",
+        narration: "Freeway signs indicate freeways and their exits. Freeway entrance signs show the freeway symbol and route number. Blue signs show services and exits. Green signs show route directions. A freeway sign with a red diagonal line means end of freeway.",
+        html: `
+          <p><strong>Freeway signs:</strong></p>
+          <ul>
+            <li>Blue/green signs with white text show freeway routes and exits.</li>
+            <li><strong>End of freeway:</strong> Freeway sign crossed by a red diagonal line.</li>
+            <li>Freeways have no pedestrians, cyclists, or slow vehicles.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 5: Road Signs — Information & Guidance Signs",
+        title: "Tourism Signs",
+        meta: "Ch 5 • Tourism Signs",
+        visual: SVG.tourism,
+        caption: "Tourism signs: brown background with white text and symbols for tourist attractions.",
+        narration: "Tourism signs are brown rectangular signs with white text and symbols indicating tourist attractions, historical sites, nature reserves, and places of interest.",
+        html: `<p><strong>Tourism signs</strong> are brown with white text/symbols for attractions, reserves, and places of interest.</p>`
+      },
+
+      // CHAPTER 6: ROAD MARKINGS AND TRAFFIC SIGNALS
+      {
+        chapter: "Chapter 6: Road Markings & Traffic Signals",
+        title: "Regulatory Road Markings",
+        meta: "Ch 6 • Regulatory Markings",
+        visual: `
+          <svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="130" fill="#4b5563"/>
+            <line x1="160" y1="10" x2="160" y2="120" stroke="#facc15" stroke-width="8" stroke-dasharray="18 12"/>
+            <line x1="160" y1="10" x2="160" y2="120" stroke="#facc15" stroke-width="2"/>
+            <rect x="20" y="40" width="110" height="50" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 6"/>
+          </svg>`,
+        caption: "Yellow center lines, white edge lines, stop lines, box junctions, and zebra crossings.",
+        narration: "Regulatory road markings control traffic and parking. A solid white stop line at an intersection means you must stop behind it. A broken white line separates lanes. A solid yellow line on your side means no overtaking. A red line along the kerb means no stopping. A yellow line along the kerb means no parking. Zebra crossings give pedestrians right of way.",
+        html: `
+          <p><strong>Regulatory markings:</strong></p>
+          <ul>
+            <li><strong>Stop line:</strong> Solid white line — stop behind it.</li>
+            <li><strong>Broken white line:</strong> Lane division; may cross when safe.</li>
+            <li><strong>Solid white line:</strong> Do not cross.</li>
+            <li><strong>Yellow lines:</strong> Restrict parking/stopping/overtaking (red kerb line = no stopping; yellow kerb line = no parking).</li>
+            <li><strong>Zebra crossing:</strong> Pedestrians have right of way.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 6: Road Markings & Traffic Signals",
+        title: "Warning and Guidance Markings",
+        meta: "Ch 6 • Warning Markings",
+        visual: SVG.bendLeft,
+        caption: "Painted islands, chevrons, rumble strips, and yellow box junctions.",
+        narration: "Warning and guidance markings include painted traffic islands, chevrons on sharp curves, yellow box junctions where you may not enter unless your exit is clear, and rumble strips to alert drivers to hazards.",
+        html: `
+          <p><strong>Warning and guidance markings:</strong></p>
+          <ul>
+            <li>Painted traffic islands (white diagonal stripes).</li>
+            <li>Chevrons on sharp curves.</li>
+            <li><strong>Yellow box junction:</strong> Do not enter unless your exit is clear.</li>
+            <li>Rumble strips before hazards.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 6: Road Markings & Traffic Signals",
+        title: "Traffic Signals (Robots)",
+        meta: "Ch 6 • Traffic Signals",
+        visual: SVG.trafficSignalAhead,
+        caption: "Red = stop behind line; Green = proceed if clear; Amber = stop unless unsafe to do so; Flashing red/amber = proceed with caution.",
+        narration: "Traffic signals control traffic. Steady red: stop behind the stop line. Steady green: proceed if the way is clear. Steady amber: stop unless you are so close that stopping cannot be done safely. Flashing red: stop and proceed only when safe. Flashing amber: proceed with caution. Red arrow: no movement in direction of arrow. Green arrow: movement permitted in direction of arrow.",
+        html: `
+          <p><strong>Traffic signals:</strong></p>
+          <ul>
+            <li><strong>Red:</strong> Stop behind stop line.</li>
+            <li><strong>Green:</strong> Proceed if clear.</li>
+            <li><strong>Amber:</strong> Stop unless too close to stop safely.</li>
+            <li><strong>Flashing red:</strong> Stop and proceed only when safe.</li>
+            <li><strong>Flashing amber:</strong> Proceed with caution.</li>
+            <li><strong>Red/Green arrows:</strong> Apply only to the direction shown.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 6: Road Markings & Traffic Signals",
+        title: "Traffic Officer Hand Signals",
+        meta: "Ch 6 • Hand Signals",
+        visual: SVG.handSignalBadge,
+        caption: "Traffic officer signals override traffic signals and road signs.",
+        narration: "Traffic officer hand signals must be obeyed even if they differ from traffic signals or road signs. Arm raised vertically: all traffic must stop. Arm extended horizontally: traffic in front of the officer may proceed. Whistle and arm pointing: proceed in indicated direction.",
+        html: `
+          <p><strong>Traffic officer hand signals override signals and signs:</strong></p>
+          <ul>
+            <li><strong>Arm raised:</strong> Stop.</li>
+            <li><strong>Arm extended:</strong> Proceed in that direction/from that side.</li>
+            <li><strong>Pointing/whistle:</strong> Follow the direction indicated.</li>
+          </ul>
+        `
+      },
+
+      // CHAPTER 7: RULES OF THE ROAD
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "General Rules & Defensive Driving",
+        meta: "Ch 7 • General Rules",
+        visual: SVG.dashboard,
+        caption: "Drive on the left side of the road. Maintain control, look ahead, and obey all signs and signals.",
+        narration: "General rules: Drive on the left side of the road in South Africa. Keep both hands on the steering wheel. Do not drive while distracted. Obey all regulatory signs, markings, and traffic signals. Keep a safe following distance. Check mirrors frequently.",
+        html: `
+          <p><strong>General rules of the road:</strong></p>
+          <ul>
+            <li>Drive on the <strong>left side</strong> of the road.</li>
+            <li>Keep both hands on the steering wheel (except when signalling or changing gears).</li>
+            <li>No distracted driving; obey all signs, signals, and markings.</li>
+            <li>Maintain vehicle control at all times.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Following Distance & Mirrors / Blind Spots",
+        meta: "Ch 7 • Following Distance",
+        visual: `
+          <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="120" fill="#e2e8f0"/>
+            <rect x="20" y="42" width="70" height="34" rx="6" fill="#334155"/>
+            <circle cx="38" cy="80" r="8" fill="#111"/>
+            <circle cx="74" cy="80" r="8" fill="#111"/>
+            <rect x="200" y="42" width="70" height="34" rx="6" fill="#0b85e6"/>
+            <circle cx="218" cy="80" r="8" fill="#111"/>
+            <circle cx="254" cy="80" r="8" fill="#111"/>
+            <text x="145" y="64" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="800">2–3 SECONDS</text>
+          </svg>`,
+        caption: "2-second rule (3 seconds in poor conditions). Rear-view mirror every 5–8 seconds.",
+        narration: "Following distance: In good conditions, keep at least a 2 second gap to the vehicle in front. In wet weather or poor visibility, increase to at least 3 seconds or more. Mirrors and blind spots: Check rear view mirror every 5 to 8 seconds while driving. Check exterior mirrors before changing direction. Always check blind spots by turning your head before lane changes.",
+        html: `
+          <h3>Following Distance</h3>
+          <ul>
+            <li>Minimum <strong>2 seconds</strong> in good conditions.</li>
+            <li>At least <strong>3 seconds</strong> in rain, poor visibility, or when following heavy vehicles.</li>
+          </ul>
+          <h3>Mirrors and Blind Spots</h3>
+          <ul>
+            <li>Rear-view mirror every <strong>5–8 seconds</strong>.</li>
+            <li>Check side mirrors before turning/overtaking.</li>
+            <li>Turn head to check blind spots before lane changes.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Speed Limits Summary",
+        meta: "Ch 7 • Speed Limits",
+        visual: SVG.speedBadge(120),
+        caption: "Urban 60 km/h • Rural/Provincial 100 km/h • Freeway 120 km/h • Towing 80 km/h.",
+        narration: "Speed limits: In urban areas, the default limit is 60 kilometres per hour unless otherwise indicated. On provincial and outlying roads, the default is 100 kilometres per hour. On freeways, the maximum is 120 kilometres per hour. When towing another vehicle on a freeway, the maximum speed is 80 kilometres per hour. Always obey posted speed limit signs.",
+        html: `
+          <table class="study-table">
+            <tr><th>Road Type</th><th>Default Maximum</th></tr>
+            <tr><td>Urban / built-up areas</td><td>60 km/h</td></tr>
+            <tr><td>Provincial / rural roads</td><td>100 km/h</td></tr>
+            <tr><td>Freeways</td><td>120 km/h</td></tr>
+            <tr><td>Towing on freeway</td><td>80 km/h</td></tr>
+          </table>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Overtaking Rules",
+        meta: "Ch 7 • Overtaking",
+        visual: `
+          <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="120" fill="#cbd5e1"/>
+            <line x1="0" y1="60" x2="320" y2="60" stroke="#facc15" stroke-width="4" stroke-dasharray="16 12"/>
+            <rect x="40" y="68" width="76" height="30" rx="5" fill="#334155"/>
+            <rect x="170" y="24" width="76" height="30" rx="5" fill="#16a34a"/>
+          </svg>`,
+        caption: "Overtake only when safe, with clear visibility, and when permitted by markings/signs.",
+        narration: "Overtaking: Overtake only when it is safe and legal. Check mirrors and blind spots. Signal your intention. Ensure you have clear visibility ahead and that the road markings and signs allow overtaking. Do not overtake on a solid line, at a blind rise, on a curve, at a pedestrian crossing, or when a vehicle behind is already overtaking you. Return to the left lane only when you can see the overtaken vehicle in your mirror.",
+        html: `
+          <p><strong>Overtaking rules:</strong></p>
+          <ul>
+            <li>Overtake only when safe and permitted by signs/markings.</li>
+            <li>Check mirrors and blind spots; signal intention.</li>
+            <li>Do not overtake: on a solid line, on a blind rise/curve, at pedestrian crossings, or when being overtaken.</li>
+            <li>Return to the left only when the overtaken vehicle is visible in your rear-view mirror.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Driving Signals and Hand Signals",
+        meta: "Ch 7 • Signals",
+        visual: `
+          <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="120" fill="#f0f9ff" stroke="#0284c7" stroke-width="3"/>
+            <text x="160" y="46" text-anchor="middle" fill="#0c4a6e" font-size="18" font-weight="800">HAND SIGNALS</text>
+            <text x="160" y="78" text-anchor="middle" fill="#0369a1" font-size="14">Straight arm = Turn • Up/down = Slow/Stop</text>
+          </svg>`,
+        caption: "Use indicators for all turns/lane changes. Hand signals when indicators fail or on motorcycles.",
+        narration: "Driving signals: Always use direction indicators to signal turns and lane changes. Signal early and cancel after the manoeuvre. Hand signals: If indicators fail, or when hand signals are required, extend the right arm straight out for a right turn, rotate the arm anticlockwise for a left turn, and move the arm up and down for slowing down or stopping.",
+        html: `
+          <p><strong>Signals:</strong></p>
+          <ul>
+            <li>Use direction indicators early for turns and lane changes; cancel afterwards.</li>
+            <li><strong>Right turn:</strong> Right arm extended straight out horizontally.</li>
+            <li><strong>Left turn:</strong> Right arm rotated anti-clockwise.</li>
+            <li><strong>Slow/Stop:</strong> Right arm moved up and down.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Turning at Intersections",
+        meta: "Ch 7 • Intersections",
+        visual: SVG.crossRoad,
+        caption: "Yield to traffic already in the intersection and to pedestrians. Right-turning traffic yields to oncoming straight traffic.",
+        narration: "Turning at intersections: Reduce speed and check mirrors. Signal your intention. Yield to pedestrians and to traffic already in the intersection. When turning right, yield to oncoming traffic going straight or turning left. When turning left, keep close to the left side and yield to pedestrians. Do not enter an intersection unless your exit is clear.",
+        html: `
+          <p><strong>Turning at intersections:</strong></p>
+          <ul>
+            <li>Slow down, check mirrors, signal early.</li>
+            <li>Yield to pedestrians and traffic already in the intersection.</li>
+            <li><strong>Right turn:</strong> Yield to oncoming traffic going straight or turning left.</li>
+            <li><strong>Left turn:</strong> Keep left and yield to pedestrians.</li>
+            <li>Never enter unless your exit is clear.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Parking Rules",
+        meta: "Ch 7 • Parking",
+        visual: SVG.noParking,
+        caption: "Park within 1 metre of kerb, facing direction of traffic. Do not park where prohibited.",
+        narration: "Parking rules: Park your vehicle parallel to and within 1 metre of the kerb, facing the direction of traffic flow. Do not park in front of a driveway, on a pavement, within an intersection, on a pedestrian crossing, at a bus stop, or where signs/markings prohibit parking. Apply the parking brake, switch off engine, lock vehicle, and check surroundings before opening doors.",
+        html: `
+          <p><strong>Parking rules:</strong></p>
+          <ul>
+            <li>Park parallel and within <strong>1 metre</strong> of the kerb, facing traffic direction.</li>
+            <li>No parking: in front of driveways, on pavements, in intersections, on crossings, at bus stops, or where prohibited.</li>
+            <li>Apply parking brake, switch off engine, lock vehicle, check before opening doors.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Stopping Rules & Pedestrians' Right of Way",
+        meta: "Ch 7 • Stopping & Pedestrians",
+        visual: SVG.pedestrianCrossing,
+        caption: "Stop behind stop lines/at crossings. Yield to pedestrians at zebra crossings.",
+        narration: "Stopping rules: When required to stop, stop completely behind the stop line or before the crossing. Do not stop in an intersection, on a railway crossing, or where you obstruct traffic. Pedestrians' right of way: You must yield to pedestrians on a zebra crossing, pedestrians already crossing at an intersection, and pedestrians stepping into a pedestrian priority zone. Always be ready to stop.",
+        html: `
+          <h3>Stopping Rules</h3>
+          <ul>
+            <li>Stop behind the stop line or before the crossing.</li>
+            <li>Never stop in an intersection, on a railway crossing, or where obstructing traffic.</li>
+          </ul>
+          <h3>Pedestrians' Right of Way</h3>
+          <ul>
+            <li>Yield to pedestrians on zebra crossings and at intersections.</li>
+            <li>In pedestrian priority zones, yield to all pedestrians (max 15 km/h).</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Vehicle Lights",
+        meta: "Ch 7 • Vehicle Lights",
+        visual: `
+          <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="120" fill="#0f172a"/>
+            <circle cx="90" cy="60" r="26" fill="#fef08a" stroke="#eab308" stroke-width="4"/>
+            <circle cx="230" cy="60" r="26" fill="#bae6fd" stroke="#38bdf8" stroke-width="4"/>
+            <text x="90" y="108" text-anchor="middle" fill="#fff" font-size="13">High Beam</text>
+            <text x="230" y="108" text-anchor="middle" fill="#fff" font-size="13">Dipped Beam</text>
+          </svg>`,
+        caption: "Headlights ON between sunset and sunrise, or when visibility <150m. Dip beam for oncoming traffic.",
+        narration: "Vehicle lights: Headlights must be switched on between sunset and sunrise, and whenever visibility is less than 150 metres. Use dipped (low) beam when following another vehicle or when an oncoming vehicle approaches. Use main (high) beam only when there is no oncoming traffic and no vehicle ahead. Parking lights must be used when parked on a road at night where street lighting is insufficient. Brake lights, indicators, and number plate light must be in working order.",
+        html: `
+          <ul>
+            <li>Headlights ON between sunset/sunrise or visibility &lt; 150 m.</li>
+            <li><strong>Dipped beam:</strong> For oncoming traffic or following another vehicle.</li>
+            <li><strong>Main beam:</strong> Only when no oncoming traffic and no vehicle ahead.</li>
+            <li>Parking lights when parked at night on poorly lit roads.</li>
+            <li>All lights must be in working order.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Freeways",
+        meta: "Ch 7 • Freeways",
+        visual: SVG.freeway,
+        caption: "No pedestrians, cyclists, or slow vehicles on freeways. No stopping except emergencies. Towing max 80 km/h.",
+        narration: "Freeways: Freeways are high speed roads with separated carriageways and no at grade intersections. Pedestrians, cyclists, motorcycles under 50 cc, and slow vehicles are prohibited. No stopping or parking except in an emergency. When joining a freeway, use the acceleration lane and yield to traffic already on the freeway. When leaving, enter the deceleration lane before slowing. Maximum speed 120, or 80 when towing.",
+        html: `
+          <ul>
+            <li>High-speed divided road; no at-grade intersections.</li>
+            <li>Prohibited: pedestrians, cyclists, slow vehicles, motorcycles under 50 cc.</li>
+            <li>No stopping/parking except emergencies.</li>
+            <li>Yield when joining; use deceleration lane when exiting.</li>
+            <li>Max 120 km/h (80 km/h when towing).</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Seatbelts, Helmets and Safety",
+        meta: "Ch 7 • Safety",
+        visual: `
+          <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="120" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+            <text x="150" y="52" text-anchor="middle" fill="#065f46" font-size="22" font-weight="800">SEATBELTS & HELMETS</text>
+            <text x="150" y="84" text-anchor="middle" fill="#047857" font-size="14">Mandatory for all occupants</text>
+          </svg>`,
+        caption: "Seatbelts mandatory for driver and all passengers. Approved helmet mandatory on motorcycles.",
+        narration: "Seatbelts, helmets and safety: The driver and all passengers must wear seatbelts while the vehicle is moving, where fitted. Children under 3 must be in an approved child restraint. Motorcycle riders and passengers must wear an approved helmet. Do not carry passengers in a way that obstructs control or vision.",
+        html: `
+          <ul>
+            <li>Seatbelts compulsory for driver and all passengers where fitted.</li>
+            <li>Children under 3 require approved child restraint.</li>
+            <li>Motorcycle riders and passengers must wear approved helmets.</li>
+            <li>Do not carry passengers or loads that obstruct control or vision.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Towing",
+        meta: "Ch 7 • Towing",
+        visual: `
+          <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="120" fill="#eef2ff"/>
+            <rect x="30" y="48" width="72" height="34" rx="6" fill="#1e3a8a"/>
+            <rect x="180" y="48" width="82" height="34" rx="6" fill="#475569"/>
+            <line x1="102" y1="68" x2="180" y2="68" stroke="#111" stroke-width="5"/>
+            <text x="160" y="108" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="800">Max 80 km/h on freeway</text>
+          </svg>`,
+        caption: "Towing: secure coupling, safety chains, red/blue air lines on heavy vehicles, max 80 km/h on freeway.",
+        narration: "Towing: When towing, ensure the tow bar or coupling is securely attached and safety chains are used where applicable. The towed vehicle must have working lights and a reflective triangle if required. Do not tow more than one trailer unless permitted. Maximum speed on a freeway when towing is 80 kilometres per hour. Heavy vehicles must connect the red emergency air line before the blue service air line.",
+        html: `
+          <ul>
+            <li>Secure tow bar/coupling and safety chains.</li>
+            <li>Towed vehicle needs working lights/reflectors as required.</li>
+            <li>Max <strong>80 km/h</strong> on freeways when towing.</li>
+            <li>Heavy vehicles: connect red air line before blue air line.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Accidents",
+        meta: "Ch 7 • Accidents",
+        visual: `
+          <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="120" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+            <text x="150" y="52" text-anchor="middle" fill="#991b1b" font-size="20" font-weight="800">ACCIDENT PROCEDURE</text>
+            <text x="150" y="84" text-anchor="middle" fill="#7f1d1d" font-size="14">Stop • Warn • Assist • Report</text>
+          </svg>`,
+        caption: "Stop, switch on hazard lights, warn other traffic, assist injured, exchange details, report if required.",
+        narration: "Accidents: If involved in an accident, stop immediately. Switch on hazard warning lights and place a warning triangle if available. Do not move injured persons unless they are in danger. Assist where possible. Exchange names, addresses, vehicle registration and insurance details. Report the accident to the police within 24 hours if there is injury, death, or damage to property where details were not exchanged.",
+        html: `
+          <ol>
+            <li>Stop immediately; switch on hazard lights.</li>
+            <li>Warn other traffic (warning triangle).</li>
+            <li>Do not move injured persons unless in danger; assist where possible.</li>
+            <li>Exchange names, addresses, registration, insurance details.</li>
+            <li>Report to police within 24 hours if injury/death or details not exchanged.</li>
+          </ol>
+        `
+      },
+      {
+        chapter: "Chapter 7: Rules of the Road",
+        title: "Alcohol and Drug Limits",
+        meta: "Ch 7 • Alcohol Limit",
+        visual: SVG.alcoholBadge,
+        caption: "Blood alcohol limit: 0,05 g / 100 ml for ordinary drivers; 0,02 g / 100 ml for novice/professional drivers. Zero tolerance for drugs.",
+        narration: "Alcohol and drug limits: You may not drive a motor vehicle on a public road meanwhile the concentration of alcohol in your body is 0,05 grams per 100 millilitres of blood or more. For novice drivers and professional drivers, the limit is 0,02 grams per 100 millilitres of blood. It is an offence to drive while under the influence of intoxicating liquor or drugs, or with a breath alcohol concentration of 0,24 milligrams or more per 1000 millilitres of breath.",
+        html: `
+          <p>You may not drive a motor vehicle on a public road meanwhile the concentration of alcohol in your body is:</p>
+          <p><strong>0,05 grams per 100 ml of blood or more</strong> (ordinary drivers).</p>
+          <ul>
+            <li><strong>Novice / professional drivers:</strong> 0,02 g / 100 ml blood.</li>
+            <li><strong>Breath limit:</strong> 0,24 mg / 1000 ml breath or more.</li>
+            <li><strong>Drugs:</strong> Zero tolerance — driving under the influence is an offence.</li>
+          </ul>
+        `
+      },
+
+      // CHAPTER 8: THE DRIVING TEST (PRACTICAL)
+      {
+        chapter: "Chapter 8: The Driving Test (K53 Practical)",
+        title: "Test Overview and Scoring",
+        meta: "Ch 8 • Practical Test",
+        visual: SVG.dashboard,
+        caption: "Practical test has pre-trip inspection, yard test, and road test. Scoring is checklist-based with immediate failures for safety violations.",
+        narration: "The K 53 practical driving test consists of three parts: the pre trip inspection, the yard test, and the road test. You are scored on a checklist. Certain actions, such as causing a collision, disobeying a traffic signal or officer, or losing control of the vehicle, result in an immediate fail. You must perform all required observations, controls, and safety checks.",
+        html: `
+          <p>The practical driving test has <strong>three parts</strong>:</p>
+          <ol>
+            <li>Pre-trip inspection</li>
+            <li>The yard test</li>
+            <li>The road test</li>
+          </ol>
+          <p>Scoring is checklist-based. Immediate failure includes collision, disobeying signals/officer, or losing control.</p>
+        `
+      },
+      {
+        chapter: "Chapter 8: The Driving Test (K53 Practical)",
+        title: "Pre-Trip Inspection",
+        meta: "Ch 8 • Pre-Trip",
+        visual: SVG.dashboard,
+        caption: "Walk-around check: tyres, lights, fluids, mirrors, seatbelt, controls. Under-bonnet checks.",
+        narration: "Pre trip inspection: Before moving off, perform a walk around inspection of the vehicle. Check tyres for condition and pressure, check lights and indicators, check mirrors and windscreen, check fluid levels under the bonnet (oil, water, brake fluid, battery), and check that controls and handbrake are in working order. Adjust seat, mirrors, and steering position before starting.",
+        html: `
+          <ul>
+            <li>Walk-around: tyres, lights, indicators, mirrors, windscreen.</li>
+            <li>Under bonnet: oil, coolant, brake fluid, battery, fan belt.</li>
+            <li>Interior: seat, mirrors, seatbelt, controls, handbrake.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 8: The Driving Test (K53 Practical)",
+        title: "The Yard Test",
+        meta: "Ch 8 • Yard Test",
+        visual: `
+          <svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="130" fill="#dbeafe"/>
+            <rect x="30" y="20" width="120" height="90" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="8 6"/>
+            <rect x="180" y="20" width="110" height="90" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="8 6"/>
+            <text x="90" y="70" text-anchor="middle" fill="#1e3a8a" font-weight="800">Parallel</text>
+            <text x="235" y="70" text-anchor="middle" fill="#1e3a8a" font-weight="800">Hill Start</text>
+          </svg>`,
+        caption: "Yard test includes pre-trip, moving off, steering control, turns, parallel parking, hill start, and alley docking.",
+        narration: "The yard test tests basic vehicle control in a closed area. It includes pre trip inspection, moving off and stopping, steering control, turning, parallel parking, hill start, and alley docking. You must check mirrors, signal, observe blind spots, and maintain control without touching kerbs or cones.",
+        html: `
+          <p><strong>Yard test manoeuvres:</strong></p>
+          <ul>
+            <li>Pre-trip inspection</li>
+            <li>Moving off and stopping</li>
+            <li>Steering control and turns</li>
+            <li>Parallel parking</li>
+            <li>Hill start</li>
+            <li>Alley docking</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 8: The Driving Test (K53 Practical)",
+        title: "The Road Test",
+        meta: "Ch 8 • Road Test",
+        visual: SVG.freeway,
+        caption: "Road test: observe, signal, mirrors, blind spots, speed control, following distance, intersections, traffic signs, and lane changes.",
+        narration: "The road test takes place in real traffic. You must demonstrate defensive driving: constant observation, mirror checks, blind spot checks, correct signalling, speed control, safe following distance, correct turning at intersections, obeying all signs, signals, and markings, overtaking when safe, and smooth, controlled vehicle handling.",
+        html: `
+          <p><strong>Road test requirements:</strong></p>
+          <ul>
+            <li>Constant observation, mirror checks every 5–8 s, blind spot checks.</li>
+            <li>Correct signalling, speed control, following distance.</li>
+            <li>Obey signs, signals, markings; safe turning and overtaking.</li>
+            <li>Smooth, controlled handling at all times.</li>
+          </ul>
+        `
+      },
+
+      // CHAPTER 9: LICENCE CODES
+      {
+        chapter: "Chapter 9: South African Licence Codes",
+        title: "Licence Code Conversion Table",
+        meta: "Ch 9 • Codes",
+        visual: `
+          <svg viewBox="0 0 340 125" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="14" width="100" height="96" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <rect x="120" y="14" width="100" height="96" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <rect x="230" y="14" width="100" height="96" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="60" y="55" text-anchor="middle" fill="#0c4a6e" font-size="15" font-weight="800">Code B</text>
+            <text x="60" y="82" text-anchor="middle" fill="#0369a1" font-size="12">Old Code 7</text>
+            <text x="170" y="55" text-anchor="middle" fill="#166534" font-size="15" font-weight="800">Code EB</text>
+            <text x="170" y="82" text-anchor="middle" fill="#15803d" font-size="12">Old Code 8</text>
+            <text x="280" y="55" text-anchor="middle" fill="#991b1b" font-size="15" font-weight="800">Code C1/C</text>
+            <text x="280" y="82" text-anchor="middle" fill="#b91c1c" font-size="12">Old Code 10/13</text>
+          </svg>`,
+        caption: "Old code numbers converted to current codes: 7→B, 8→EB, 10→C1, 13→C, 14→EC.",
+        narration: "Licence code conversion: Old Code 7 corresponds to new Code B for light motor vehicles up to 3,500 kilograms. Old Code 8 corresponds to Code E B for light motor vehicles with a trailer up to 750 kilograms. Old Code 10 corresponds to Code C 1 for heavy vehicles up to 16,000 kilograms. Old Code 13 corresponds to Code C for heavy vehicles over 16,000 kilograms. Old Code 14 corresponds to Code E C for articulated heavy vehicles.",
+        html: `
+          <table class="study-table">
+            <tr><th>Old Code</th><th>New Code</th><th>Vehicle Class</th></tr>
+            <tr><td>Code 7</td><td>Code B</td><td>Light motor vehicle ≤ 3,500 kg</td></tr>
+            <tr><td>Code 8</td><td>Code EB</td><td>Light motor vehicle + trailer ≤ 750 kg</td></tr>
+            <tr><td>Code 10</td><td>Code C1</td><td>Heavy vehicle ≤ 16,000 kg</td></tr>
+            <tr><td>Code 13</td><td>Code C</td><td>Heavy vehicle &gt; 16,000 kg</td></tr>
+            <tr><td>Code 14</td><td>Code EC</td><td>Articulated heavy vehicle</td></tr>
+          </table>
+        `
+      },
+      {
+        chapter: "Chapter 9: South African Licence Codes",
+        title: "Learner's Licence Codes",
+        meta: "Ch 9 • Learner Codes",
+        visual: `
+          <svg viewBox="0 0 340 125" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="16" width="98" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="59" y="50" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="800">Code 1</text>
+            <text x="59" y="76" text-anchor="middle" fill="#1e40af" font-size="13">Motorcycles</text>
+            <rect x="121" y="16" width="98" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="170" y="50" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="800">Code 2</text>
+            <text x="170" y="76" text-anchor="middle" fill="#1e40af" font-size="13">Light Vehicles</text>
+            <rect x="232" y="16" width="98" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="281" y="50" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="800">Code 3</text>
+            <text x="281" y="76" text-anchor="middle" fill="#1e40af" font-size="13">Heavy Vehicles</text>
+          </svg>`,
+        caption: "Learner codes: 1 (motorcycles), 2 (light vehicles), 3 (heavy vehicles).",
+        narration: "Learner's licence codes: Learner Code 1 is for motorcycles, with age 16 for up to 125 cubic centimetres and 18 for larger motorcycles. Learner Code 2 is for light motor vehicles up to 3,500 kilograms, minimum age 17. Learner Code 3 is for heavy vehicles, minimum age 18.",
+        html: `
+          <ul>
+            <li><strong>Learner Code 1:</strong> Motorcycles (16 yrs ≤125 cc; 18 yrs &gt;125 cc).</li>
+            <li><strong>Learner Code 2:</strong> Light motor vehicles ≤ 3,500 kg (17 yrs).</li>
+            <li><strong>Learner Code 3:</strong> Heavy vehicles (18 yrs).</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 9: South African Licence Codes",
+        title: "Professional Driving Permit (PrDP)",
+        meta: "Ch 9 • PrDP",
+        visual: `
+          <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="14" width="296" height="92" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/>
+            <text x="160" y="50" text-anchor="middle" fill="#854d0e" font-size="22" font-weight="800">PrDP</text>
+            <text x="160" y="80" text-anchor="middle" fill="#713f12" font-size="14">Professional Driving Permit — Goods / Passengers / Dangerous Goods</text>
+          </svg>`,
+        caption: "PrDP required for professional drivers carrying goods or passengers for reward.",
+        narration: "Professional Driving Permit, P R D P: A PrDP is required for any driver who drives a vehicle for reward, including goods vehicles, passenger vehicles, and dangerous goods vehicles. Applicants must meet age, licence, medical, and criminal record requirements, and pass a background check.",
+        html: `
+          <p><strong>PrDP (Professional Driving Permit):</strong></p>
+          <ul>
+            <li>Required for drivers operating vehicles for reward (goods, passengers, dangerous goods).</li>
+            <li>Requires valid licence, minimum age, medical fitness, and clean criminal record check.</li>
+          </ul>
+        `
+      },
+
+      // CHAPTER 10: QUICK REFERENCE AND EXAM TIPS
+      {
+        chapter: "Chapter 10: Quick Reference & Exam Tips",
+        title: "Speed Limits & Stopping Distances Summary",
+        meta: "Ch 10 • Quick Reference",
+        visual: SVG.speedBadge(60),
+        caption: "Urban 60 • Provincial 100 • Freeway 120 • Towing 80. Following 2–3 seconds.",
+        narration: "Quick reference: Speed limits: urban 60 kilometres per hour, provincial 100, freeway 120, towing on freeway 80. Following distance: at least 2 seconds in good conditions, 3 seconds in poor conditions. Rear view mirror every 5 to 8 seconds. Headlights on when visibility is less than 150 metres. Parking within 1 metre of the kerb. Blood alcohol limit 0,05 grams per 100 millilitres.",
+        html: `
+          <table class="study-table">
+            <tr><th>Item</th><th>Value</th></tr>
+            <tr><td>Urban speed limit</td><td>60 km/h</td></tr>
+            <tr><td>Provincial road limit</td><td>100 km/h</td></tr>
+            <tr><td>Freeway limit</td><td>120 km/h</td></tr>
+            <tr><td>Towing on freeway</td><td>80 km/h</td></tr>
+            <tr><td>Following distance</td><td>2 seconds (3 in poor conditions)</td></tr>
+            <tr><td>Mirror check interval</td><td>Every 5–8 seconds</td></tr>
+            <tr><td>Headlights when visibility</td><td>&lt; 150 metres</td></tr>
+            <tr><td>Parking from kerb</td><td>Within 1 metre</td></tr>
+            <tr><td>Blood alcohol limit</td><td>0,05 g / 100 ml (0,02 novice/pro)</td></tr>
+          </table>
+        `
+      },
+      {
+        chapter: "Chapter 10: Quick Reference & Exam Tips",
+        title: "Day-Before-Exam Checklist",
+        meta: "Ch 10 • Checklist",
+        visual: `
+          <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="14" width="296" height="92" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+            <text x="160" y="46" text-anchor="middle" fill="#065f46" font-size="20" font-weight="800">DAY BEFORE EXAM</text>
+            <text x="160" y="78" text-anchor="middle" fill="#047857" font-size="14">Sleep • Revise Signs • Mock Test • Pack Documents</text>
+          </svg>`,
+        caption: "Rest well, revise road signs, take a mock test, pack ID, photos, fee, and proof of address.",
+        narration: "Day before exam checklist: Revise all regulatory and warning road signs. Take a full mock test under timed conditions. Review your weak areas. Pack your ID book or card, two passport photos, eye test if separate, proof of address, and testing fee. Get a good night's sleep and plan to arrive early.",
+        html: `
+          <ul>
+            <li>Revise all regulatory and warning signs.</li>
+            <li>Take a full timed mock test.</li>
+            <li>Review weak areas (especially signs — strictest section).</li>
+            <li>Pack ID, 2 photos, eye test, proof of address, fee.</li>
+            <li>Sleep well; arrive early.</li>
+          </ul>
+        `
+      },
+      {
+        chapter: "Chapter 10: Quick Reference & Exam Tips",
+        title: "What to Bring to the Testing Centre",
+        meta: "Ch 10 • Test Day",
+        visual: `
+          <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="14" width="296" height="92" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+            <text x="160" y="46" text-anchor="middle" fill="#0c4a6e" font-size="20" font-weight="800">TEST DAY ESSENTIALS</text>
+            <text x="160" y="78" text-anchor="middle" fill="#0369a1" font-size="14">ID • Photos • Eye Test • LL1 • Fee</text>
+          </svg>`,
+        caption: "Bring your ID/passport, two photos, eye test (if separate), completed LL1 form, and testing fee.",
+        narration: "What to bring to the testing centre: Your valid South African I D book, I D card, or passport. Two recent passport sized photographs. Your valid eye test from your optometrist if not done at the centre. Completed form L L 1. The applicable testing fee. Arrive early and turn off distractions.",
+        html: `
+          <ul>
+            <li>Valid SA ID book/card or passport.</li>
+            <li>Two recent passport-sized photos.</li>
+            <li>Eye test certificate (if brought separately).</li>
+            <li>Completed form LL1.</li>
+            <li>Testing fee.</li>
+            <li>Arrive early.</li>
+          </ul>
+        `
+      }
+    ];
+
+    /*************************************************************
+     APP ENGINE — AUDIO + MUTE + NAVIGATION + CHAPTER DRAWER
+     *************************************************************/
+    let currentIndex = 0;
+    let isMuted = localStorage.getItem("k53_muted") === "1";
+    let isSpeaking = false;
+    let isPaused = false;
+    let speechRate = 0.95;
+    let selectedVoice = null;
+
+    const elTitle = document.getElementById("itemTitle");
+    const elMetaLeft = document.getElementById("metaLeft");
+    const elMetaRight = document.getElementById("metaRight");
+    const elVisual = document.getElementById("visualBox");
+    const elBody = document.getElementById("studyBody");
+    const elProgress = document.getElementById("progressFill");
+    const elMuteBtn = document.getElementById("muteBtn");
+    const elPlayPause = document.getElementById("playPauseBtn");
+    const elReplay = document.getElementById("replayBtn");
+    const elSpeed = document.getElementById("speedSelect");
+    const elPrev = document.getElementById("prevBtn");
+    const elNext = document.getElementById("nextBtn");
+    const elBack = document.getElementById("backBtn");
+    const elContent = document.getElementById("screenContent");
+    const elDrawer = document.getElementById("drawer");
+    const elDrawerList = document.getElementById("drawerList");
+    const elDrawerBackdrop = document.getElementById("drawerBackdrop");
+    const elCloseDrawer = document.getElementById("closeDrawer");
+
+    function pickVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      selectedVoice =
+        voices.find(v => v.lang && v.lang.toLowerCase() === "en-za") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().includes("za")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase() === "en-gb") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+        voices[0];
+    }
+
+    if ("speechSynthesis" in window) {
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+      setTimeout(pickVoice, 400);
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+      isSpeaking = false;
+      isPaused = false;
+      updateMuteAndAudioUI();
+    }
+
+    function updateMuteAndAudioUI() {
+      if (isMuted) {
+        elMuteBtn.textContent = "🔇 MUTED";
+        elMuteBtn.classList.add("muted");
+        elPlayPause.textContent = "🔇 Muted";
+        elPlayPause.disabled = true;
+        elReplay.disabled = true;
+      } else {
+        elMuteBtn.textContent = "🔊 ON";
+        elMuteBtn.classList.remove("muted");
+        elPlayPause.disabled = false;
+        elReplay.disabled = false;
+        elPlayPause.textContent = isSpeaking && !isPaused ? "⏸ Pause" : "▶ Read Aloud";
+      }
+    }
+
+    function speakCurrentItem() {
+      if (isMuted) { stopSpeech(); return; }
+      if (!("speechSynthesis" in window)) {
+        alert("This browser does not support Speech Synthesis.");
+        return;
+      }
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      pickVoice();
+
+      const item = STUDY_ITEMS[currentIndex];
+      const textToRead = item.narration || item.title;
+      const utter = new SpeechSynthesisUtterance(textToRead);
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.lang = selectedVoice && selectedVoice.lang ? selectedVoice.lang : "en-ZA";
+      utter.rate = speechRate;
+      utter.pitch = 1;
+
+      utter.onstart = () => {
+        isSpeaking = true;
+        isPaused = false;
+        updateMuteAndAudioUI();
+      };
+      utter.onend = () => {
+        isSpeaking = false;
+        isPaused = false;
+        updateMuteAndAudioUI();
+      };
+      utter.onerror = () => {
+        isSpeaking = false;
+        isPaused = false;
+        updateMuteAndAudioUI();
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderItem(index, autoRead = true) {
+      stopSpeech();
+      currentIndex = Math.max(0, Math.min(index, STUDY_ITEMS.length - 1));
+      const item = STUDY_ITEMS[currentIndex];
+
+      elTitle.textContent = item.title;
+      elMetaLeft.textContent = `${item.chapter} • ${currentIndex + 1}/${STUDY_ITEMS.length}`;
+      elMetaRight.textContent = item.meta || "";
+      elVisual.innerHTML = (item.visual || "") +
+        (item.caption ? `<div class="visual-caption">${item.caption}</div>` : "");
+      elBody.innerHTML = item.html || "";
+
+      const pct = ((currentIndex + 1) / STUDY_ITEMS.length) * 100;
+      elProgress.style.width = pct + "%";
+
+      elPrev.disabled = currentIndex === 0;
+      elNext.disabled = currentIndex === STUDY_ITEMS.length - 1;
+      elContent.scrollTop = 0;
+
+      updateMuteAndAudioUI();
+      highlightDrawerItem();
+
+      if (autoRead && !isMuted) {
+        setTimeout(() => speakCurrentItem(), 120);
+      }
+    }
+
+    function buildDrawer() {
+      elDrawerList.innerHTML = "";
+      let lastChapter = "";
+      STUDY_ITEMS.forEach((item, idx) => {
+        if (item.chapter !== lastChapter) {
+          lastChapter = item.chapter;
+          const grp = document.createElement("div");
+          grp.className = "drawer-group";
+          grp.textContent = item.chapter;
+          elDrawerList.appendChild(grp);
+        }
+        const btn = document.createElement("button");
+        btn.className = "drawer-item";
+        btn.dataset.index = idx;
+        btn.textContent = `${idx + 1}. ${item.title}`;
+        btn.addEventListener("click", () => {
+          closeDrawer();
+          renderItem(idx, true);
+        });
+        elDrawerList.appendChild(btn);
+      });
+    }
+
+    function highlightDrawerItem() {
+      document.querySelectorAll(".drawer-item").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.index) === currentIndex);
+      });
+    }
+
+    function openDrawer() {
+      buildDrawer();
+      elDrawer.classList.add("open");
+      elDrawerBackdrop.classList.add("open");
+    }
+    function closeDrawer() {
+      elDrawer.classList.remove("open");
+      elDrawerBackdrop.classList.remove("open");
+    }
+
+    // Event listeners
+    elMuteBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      localStorage.setItem("k53_muted", isMuted ? "1" : "0");
+      if (isMuted) {
+        stopSpeech();
+      } else {
+        updateMuteAndAudioUI();
+        speakCurrentItem();
+      }
+    });
+
+    elPlayPause.addEventListener("click", () => {
+      if (isMuted || !("speechSynthesis" in window)) return;
+      if (isSpeaking && !isPaused) {
+        try { window.speechSynthesis.pause(); } catch (_) {}
+        isPaused = true;
+        elPlayPause.textContent = "▶ Resume";
+      } else if (isPaused) {
+        try { window.speechSynthesis.resume(); } catch (_) {}
+        isPaused = false;
+        elPlayPause.textContent = "⏸ Pause";
+      } else {
+        speakCurrentItem();
+      }
+    });
+
+    elReplay.addEventListener("click", () => {
+      if (isMuted) return;
+      speakCurrentItem();
+    });
+
+    elSpeed.addEventListener("change", (e) => {
+      speechRate = parseFloat(e.target.value);
+      if (isSpeaking && !isMuted) speakCurrentItem();
+    });
+
+    elPrev.addEventListener("click", () => {
+      if (currentIndex > 0) renderItem(currentIndex - 1, true);
+    });
+
+    elNext.addEventListener("click", () => {
+      if (currentIndex < STUDY_ITEMS.length - 1) renderItem(currentIndex + 1, true);
+    });
+
+    elBack.addEventListener("click", openDrawer);
+    elCloseDrawer.addEventListener("click", closeDrawer);
+    elDrawerBackdrop.addEventListener("click", closeDrawer);
+
+    // Register Service Worker for GitHub Pages offline
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // Init
+    renderItem(0, false);
+    updateMuteAndAudioUI();
+  </script>
+</body>
+</html>
